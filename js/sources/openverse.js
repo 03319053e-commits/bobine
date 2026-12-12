@@ -43,7 +43,8 @@ function map(r) {
   if (r.source === 'jamendo' || r.provider === 'jamendo') {
     const tid = /trackid=(\d+)/.exec(r.url || '')?.[1];
     if (!tid) return null;
-    const albumId = /[?&]id=(\d+)/.exec(r.audio_set?.url || '')?.[1] || null;
+    const albumId = /\/album\/(\d+)/.exec(r.audio_set?.foreign_landing_url || '')?.[1] ||
+      /[?&]id=(\d+)/.exec(r.audio_set?.url || '')?.[1] || null;
     return {
       ...base,
       key: `jamendo:${tid}`,

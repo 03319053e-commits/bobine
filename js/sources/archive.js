@@ -174,9 +174,19 @@ export async function expand(albumOrId) {
         mime: info.mime,
         cors: true,
         size,
+        file: f.name,
       });
     }
     if (!variants.length) continue;
+    // Derivatives of a lossy original can't beat it; cap their effective quality.
+    const rootV = variants.find((v) => v.file === root.name);
+    for (const v of variants) {
+      if (rootV && v !== rootV) {
+        v.derived = true;
+        if (!rootV.lossless && rootV.kbps && !v.lossless && v.kbps) v.q = Math.min(v.kbps, rootV.kbps);
+      }
+      delete v.file;
+    }
     tracks.push({
       key: `archive:${id}/${root.name}`,
       src: 'archive',

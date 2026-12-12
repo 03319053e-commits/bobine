@@ -31,10 +31,15 @@ export function rankVariants(variants, pref = 'high') {
   const playable = list.filter((v) => canPlay(v));
   const rest = list.filter((v) => !canPlay(v));
   const lossless = playable.filter((v) => v.lossless).sort((a, b) => losslessScore(b) - losslessScore(a));
-  const lossyDesc = playable.filter((v) => !v.lossless).sort((a, b) => (b.kbps || 128) - (a.kbps || 128));
+  const lossy = playable.filter((v) => !v.lossless);
+  // A server-side transcode can't sound better than the lossy file it was made
+  // from, so `q` caps its effective quality; originals win ties.
+  const quality = (v) => v.q ?? v.kbps ?? 128;
+  const lossyDesc = [...lossy].sort((a, b) => (quality(b) - quality(a)) || ((a.derived ? 1 : 0) - (b.derived ? 1 : 0)));
+  const lossyAsc = [...lossy].sort((a, b) => (a.kbps || 128) - (b.kbps || 128));
   let ordered;
   if (pref === 'lossless') ordered = [...lossless, ...lossyDesc];
-  else if (pref === 'eco') ordered = [...[...lossyDesc].reverse(), ...lossless.reverse()];
+  else if (pref === 'eco') ordered = [...lossyAsc, ...[...lossless].reverse()];
   else ordered = [...lossyDesc, ...lossless];
   return [...ordered, ...rest];
 }

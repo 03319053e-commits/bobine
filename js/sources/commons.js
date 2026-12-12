@@ -49,11 +49,12 @@ function map(p) {
   const em = ii.extmetadata || {};
   const objectName = stripHtml(em.ObjectName?.value);
   const artist = stripHtml(em.Artist?.value);
+  const origKbps = ii.size ? Math.round((ii.size * 8) / duration / 1000) : null;
   const variants = [{
     id: 'original',
     codec: orig.codec,
     lossless: !!orig.lossless,
-    kbps: ii.size ? Math.round((ii.size * 8) / duration / 1000) : null,
+    kbps: origKbps,
     est: true,
     url: cleanUrl(ii.url),
     mime: orig.mime,
@@ -65,10 +66,13 @@ function map(p) {
     const isMp3 = /audio\/mpeg/.test(d.type);
     const isOgg = /audio\/ogg/.test(d.type);
     if (!isMp3 && !isOgg) continue;
+    const kbps = Math.round(d.bandwidth / 1000);
     variants.push({
       id: d.transcodekey || (isMp3 ? 'mp3' : 'ogg'),
       codec: isMp3 ? 'MP3' : 'OGG',
-      kbps: Math.round(d.bandwidth / 1000),
+      kbps,
+      q: !orig.lossless && origKbps ? Math.min(kbps, origKbps) : kbps,
+      derived: true,
       est: true,
       url: d.src,
       mime: isMp3 ? 'audio/mpeg' : 'audio/ogg; codecs="vorbis"',

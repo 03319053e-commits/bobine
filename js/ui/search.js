@@ -319,7 +319,10 @@ export function initSearch() {
   renderFilters();
   const m = /^#q=(.+)$/.exec(location.hash);
   if (m) search(decodeURIComponent(m[1]));
-  else renderResults();
+  else {
+    $('#q').value = ''; // don't let the browser restore a stale query
+    renderResults();
+  }
 }
 
 export { playlists };
