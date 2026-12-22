@@ -2,7 +2,7 @@
 // workers are unavailable). Each call is `handler(args, emit, signal)`.
 import { getJSON, getText, getBytes, isAbort } from './http.js';
 import { norm } from './text.js';
-import { uniqBy } from './util.js';
+import { uniqBy, sleep } from './util.js';
 import { Session } from './session.js';
 import { ArtistPool, Pool, scoreItem } from './rank.js';
 import { enrichArtist, wikipediaByTitle } from './enrich.js';
@@ -16,6 +16,7 @@ import { fromStub } from './share.js';
 import { chaptersFrom } from './formats.js';
 import { SOURCES, adapterFor, audius, archive, hearthis, radio, wavlake, indie } from './sources/index.js';
 import { indieIndex } from './sources/indie.js';
+import * as air from './air.js';
 
 let session = null;
 
@@ -93,7 +94,11 @@ export function scanPage(html, base) {
   return { title, tracks, feeds };
 }
 
+const { airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo, pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows } = air;
+
 export const handlers = {
+  airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo: ({ id }) => stationInfo(id), pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows,
+
   async search(args, emit) {
     session?.abort();
     session = new Session(args, emit);
@@ -134,6 +139,9 @@ export const handlers = {
 
   async resolve({ track }) {
     if (track.variants?.length && !track.stub) return track;
+    // A station that was shared as an address: what we know about it today is better.
+    if (track.src === 'radio') { const s = await Promise.race([air.stationInfo(track.id).catch(() => null), sleep(3500)]); if (s) return { ...track, ...s, stub: false }; }
+    if (track.past && track.file) { const p = await air.pastInfo(track).catch(() => null); if (p) return { ...track, ...p, stub: false }; }
     const ad = adapterFor(track.src);
     if (!ad?.resolve) throw new Error('Unknown source');
     return { ...track, ...(await ad.resolve(track)), stub: false };
@@ -165,7 +173,7 @@ export const handlers = {
       case 'trending': return audius.trending({ genre: arg || undefined, signal });
       case 'albums': return audius.trendingAlbums({ signal });
       case 'mixes': return hearthis.popular({ signal });
-      case 'radio': return radio.byTag(arg, { signal });
+      case 'radio': return air.airFind({ f: { style: arg }, n: 40 }).then((r) => r.list, () => radio.byTag(arg, { signal }));
       case 'wavlake': return wavlake.top({ signal });
       case 'indie': return indie.sample(arg || 18);
       case 'composers': return COMPOSERS.map(({ name, short, zh, born, from, to }) => ({ name, short, zh, born, from, to }));

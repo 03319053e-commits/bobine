@@ -115,7 +115,7 @@ class PlaylistPage {
   }
   /** Links carry only names and ids; fetch the pictures quietly. */
   async hydrate(tracks) {
-    const todo = tracks.filter((x) => x.stub && ['audius', 'hearthis', 'wavlake', 'commons', 'peertube'].includes(x.src)).slice(0, 40);
+    const todo = tracks.filter((x) => x.stub && (x.past || ['audius', 'hearthis', 'wavlake', 'commons', 'peertube', 'radio'].includes(x.src))).slice(0, 40);
     let n = 0;
     const next = async () => { for (;;) { const x = todo[n++]; if (!x) return; const full = await call('resolve', { track: x }).catch(() => null); if (full) Object.assign(x, full, { title: x.title === '—' ? full.title : x.title }); } };
     await Promise.all([next(), next(), next(), next()]);

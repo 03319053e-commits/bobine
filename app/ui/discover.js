@@ -22,7 +22,7 @@ const SAMPLE = [
 export const sampleTracks = () => SAMPLE.map(fromStub).filter(Boolean);
 
 const GENRES = ['', 'Electronic', 'Hip-Hop/Rap', 'Ambient', 'Jazz', 'Classical', 'House', 'Techno', 'Lo-Fi', 'Rock', 'Folk', 'Experimental', 'Soundtrack'];
-const TAGS = ['jazz', 'classical', 'ambient', 'electronic', 'indie', 'chillout', 'blues', 'world music', 'soul', 'techno', 'piano', 'folk'];
+const TAGS = ['jazz', 'classical', 'chill', 'electronic', 'indie', 'news', 'soul', 'folk', 'latin', 'oldies', 'screen'];
 const WORDS = ['Grateful Dead', '巴赫', 'lofi', 'jazz', 'ambient', 'field recording', 'Chopin', 'synthwave'];
 
 const chips = (list, on, pick, name) => {
@@ -63,7 +63,7 @@ export function discover() {
     let tag = 'jazz';
     const radioSlot = h('div', { class: 'slot' });
     const radio = async () => { const k = tag; const list = await call('discover', { section: 'radio', arg: k }); if (k !== tag) throw new DOMException('', 'AbortError'); return h('div', { class: 'cols' }, rows(list.slice(0, 10), { tracks: () => list, origin: false })); };
-    const radioSec = lazy(section(t('radios'), h('div', null, chips(TAGS, tag, (g) => { tag = g; radioSec.run(); }, (g) => t(`t_${g}`)), radioSlot)), radioSlot, radio, () => waiting(5));
+    const radioSec = lazy(section(t('radios'), h('div', null, chips(TAGS, tag, (g) => { tag = g; radioSec.run(); }, (g) => t(`st_${g}`)), radioSlot), { tools: h('a', { class: 'btn-quiet', href: '#/radio' }, h('span', null, t('openDial'))) }), radioSlot, radio, () => waiting(5));
 
     el.replaceChildren(
       h('div', { class: 'hello' }, h('p', { class: 'hello-text' }, t('intro')), h('div', { class: 'chips' }, WORDS.map((w) => h('a', { class: 'chip', href: `#q=${encodeURIComponent(w)}` }, w)))),

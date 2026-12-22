@@ -1,6 +1,6 @@
 # Bobine
 
-一台蓝白开盘机，用来听整个开放音乐世界：同时搜索 17 个音源的曲目、专辑、艺人、现场录音、混音、电台和视频音轨，按音质完整串流，也能打开你自己的链接、播客、种子和文件。
+一台蓝白开盘机，用来听整个开放音乐世界：同时搜索 17 个音源的曲目、专辑、艺人、现场录音、混音和视频音轨，按音质完整串流；转动刻度盘，收听 226 个国家和地区正在播出的电台，或者 1934 年以来的历史广播；也能打开你自己的链接、播客、种子和文件。
 
 An open-reel deck for the open music world. [English below](#english).
 
@@ -18,6 +18,18 @@ An open-reel deck for the open music world. [English below](#english).
 - **作曲家页**：82 位作曲家，中外文名字都认得。列出代表作，汇集自由授权和公有领域的演奏，早到 1900 年代的唱片。每位作曲家的名字还被写成了一小段旋律，可以点来听。
 - **专辑页**：画出录音的“走带路径”（话筒 → Nagra → DAT → FLAC），列出同一晚的其他录音，提供种子下载。
 - **发现页**：历史上的今天、用 Nagra 录下的现场、作曲家的生日、百年前的唱片、网络厂牌、音乐人自己的网站、电台。
+
+<a id="radio"></a>
+**听广播**
+
+![广播页](docs/radio.webp)
+
+- **世界刻度盘**：一张按经度铺开的地图就是调台刻度。拖着它找台，台与台之间有沙沙声，松手就吸到最近的城市并播放。地图上的夜色和每座城市的时间都是此刻的。滚动缩放、点击、方向键也都可以。
+- **选台**：14,887 个能在网页里直接播放的电台，按 26 种风格、地区、153 种语言、当地时间（清晨、白天、傍晚、深夜）和无损来筛选，也能搜台名和城市。还不够，就直接去问 7 万条的完整目录。不知道听什么，按“随便听听”。
+- **正在放什么**：约四分之一的台会报出当前歌曲，点开能看到刚才放过的。允许读取的台有真实电平。喜欢的台排成一行预设按钮；分享一个台，对方打开就是刻度盘上的那座城市。
+- **时光频道**：14 个一直在播的历史频道，谁在这时候打开，听到的都是同一刻。1939 年 9 月 21 日华盛顿 WJSV 的一整天、1944 年 6 月 6 日 NBC 的 37 小时，会对着你现在的钟点播。
+- **拨回某一年**：3,870 段 1934 至 2024 年的广播录音，共 2,884 小时。拖动年份，地图上亮起那一年留下声音的地方；也可以看“那年今日”，或按地区、语言、类型来选。
+- **电台自己的档案**：21 家电台存在 Internet Archive 的节目。其中 WUVT-FM 从 2010 年起几乎每个小时都有录音，可以从“十年前的此刻”听起。
 
 **听**
 - 每首歌列出全部格式（最高 24 位 FLAC），播放中可以随时切换。机器上的 3¾ / 7½ / 15 ips 旋钮就是音质：省流量 / 高音质 / 无损优先。
@@ -56,7 +68,7 @@ An open-reel deck for the open music world. [English below](#english).
 | | [Jamendo](https://www.jamendo.com)、[ccMixter](https://ccmixter.org)（经 [Openverse](https://openverse.org)） | CC 授权音乐 |
 | | [open.audio](https://open.audio)（Funkwhale） | 联邦音乐库里标明授权的曲目 |
 | | [Wikimedia Commons](https://commons.wikimedia.org) | 公有领域与自由授权录音 |
-| | [Radio Browser](https://www.radio-browser.info) | 全球网络电台 |
+| | [Radio Browser](https://www.radio-browser.info) | 全球网络电台，社区维护的公有领域目录 |
 | 扩展 | [hearthis.at](https://hearthis.at) | 独立音乐人与 DJ，带波形和曲目单 |
 | | [Wavlake](https://wavlake.com) | 音乐人直接发布 |
 | | 播客（Apple Podcasts 目录） | 音乐播客与电台节目，从发布者的服务器播放 |
@@ -67,11 +79,24 @@ An open-reel deck for the open music world. [English below](#english).
 | | Internet Archive、Wikimedia Commons 影像 | 现场影像的音轨 |
 | | [Lemmy](https://join-lemmy.org)、[Mastodon](https://joinmastodon.org) | 论坛与联邦社区里带可播放链接的推荐 |
 
+历史广播：
+
+| 馆藏 | 授权 | 内容 |
+| --- | --- | --- |
+| [Shortwave Radio Audio Archive](https://shortwavearchive.com) | CC BY-NC | 各国听众录下的短波：国际广播、历史时刻、海盗电台、时号与数字台 |
+| [Other Minds Archive](https://archive.org/details/other_minds) | CC BY-NC-ND | 旧金山湾区的新音乐节目与作曲家访谈 |
+| 美国国家档案馆、[美军广播](https://archive.org/details/wwIIarchive-audio) | 公有领域 | 战时讲话、新闻、乐队与综艺 |
+| [Old Time Radio Researchers](https://www.otrr.org)、[Dimension X](https://archive.org/details/Dimension-X) | CC BY-NC-ND、公有领域 | WJSV 全天录音、水星剧场、科幻广播剧 |
+| [NBC 诺曼底登陆日](https://archive.org/details/NBCCompleteBroadcastDDay)、Internet Talk Radio | 公有领域 | 连续 37 小时的直播；1993 年互联网上最早的谈话节目 |
+| [WUVT-FM](https://archive.org/details/wuvtfm)、美国之音和另外 18 家电台 | 电台自己上传，或 CC 授权 | 按小时或按节目保存的档案 |
+
+电台的城市和时区来自 [GeoNames](https://www.geonames.org)（CC BY 4.0），中文地名来自 [Wikidata](https://www.wikidata.org)，地图来自 [Natural Earth](https://www.naturalearthdata.com)。
+
 艺人资料来自 [MusicBrainz](https://musicbrainz.org)、[Cover Art Archive](https://coverartarchive.org)、[ListenBrainz](https://listenbrainz.org)、[Wikidata](https://www.wikidata.org) 和 [Wikipedia](https://www.wikipedia.org)（CC BY-SA）。
 
 ### 收什么，不收什么
 
-只收音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开就是原始页面和授权。
+只收音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开就是原始页面和授权。直播始终从电台自己的服务器播放，这里只记地址；历史广播只收标明自由授权、公有领域或电台自己存档的录音。
 
 - **不索引盗版。** 开放档案馆里也有人把商业专辑标成“公有领域”。搜索会排除翻录合集、翻录式标题、署名为知名签约艺人的匿名上传，以及播客目录里搬运的单曲，规则见 [`app/core/trust.js`](app/core/trust.js)。规则不会百分之百准确，发现漏网的请[提 issue](https://github.com/03319053e-commits/bobine/issues)。
 - **不抽取商业平台的音轨。** 它们的条款不允许，所以只嵌入官方播放器。
@@ -118,9 +143,17 @@ node crawler/crawl.mjs --only example.com   # 只更新一个站点
 node crawler/known.mjs                      # 更新签约艺人名单
 ```
 
-也可以在 GitHub 的 Actions 里手动运行 “Refresh the index”。
+广播页的数据由另外三个脚本生成：
 
-**想加入或移除你的网站？** 提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。
+```sh
+node crawler/radio.mjs       # 电台：读 Radio Browser 目录，逐个试播，只留能在网页里播放的（十几分钟）
+node crawler/airwaves.mjs    # 历史广播：从 Internet Archive 收集目录（约四分钟）
+node crawler/land.mjs        # 刻度盘上的陆地
+```
+
+也可以在 GitHub 的 Actions 里手动运行 “Refresh the index”，选择更新哪一份。它不会自己运行。
+
+**想加入或移除你的网站或电台？** 网站请提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。电台请直接在 [Radio Browser](https://www.radio-browser.info) 上添加或更正，下次更新就会带过来。
 
 代码怎么组织、怎么加一个音源、动画为什么流畅，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（英文）。
 
@@ -134,6 +167,8 @@ Bobine is a zero-build static site that searches 17 open sources from your brows
 - **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
+- **Live radio** from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,887 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on.
+- **Past broadcasts**: 14 channels that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock. A year scale over 3,870 recordings from 1934 to 2024, and the archives of 21 stations, one of them nearly hour by hour since 2010.
 - **Play** any of a track's formats up to 24-bit FLAC. The deck's 3¾ / 7½ / 15 ips knob sets the preference. Gapless, crossfade, varispeed, tone, A–B loop, sleep timer, autoplay, offline copies where the artist allows downloads.
 - **Open your own** links, podcast feeds, playlists, torrents, magnet links and files. YouTube, SoundCloud, Mixcloud, Vimeo and Spotify links play in their official players.
 - **Share** a playlist as one link. The whole list is packed after the `#`, so it never reaches a server.
@@ -146,4 +181,4 @@ The look is inspired by classic Swiss portable recorders. Bobine is not affiliat
 
 ## License
 
-Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). [WebTorrent](https://github.com/webtorrent/webtorrent) in `vendor/`: [MIT](vendor/webtorrent.LICENSE.txt). Music and streams belong to their creators and play from the original hosts under their own licences.
+Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.

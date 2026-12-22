@@ -1,6 +1,6 @@
 # Architecture
 
-Bobine is a static page made of ES modules. No build step, no runtime dependencies except WebTorrent, which is loaded only for peer-to-peer torrents.
+Bobine is a static page made of ES modules. No build step, and two libraries that are loaded only when something needs them: WebTorrent for peer-to-peer torrents and hls.js for segmented radio streams.
 
 Two goals shaped everything: **the tape must keep turning smoothly** while hundreds of results pour in, and **anyone should be able to add a source** in one small file.
 
@@ -12,6 +12,7 @@ Two goals shaped everything: **the tape must keep turning smoothly** while hundr
 │ audio/   engine, embeds, torrents, tags  │   │ core/sources/*   adapters     │──▶ MusicBrainz …
 │ deck/    the machine, scopes, waveform   │   │ core/enrich.js   artist facts │
 │ store.js  IndexedDB + localStorage       │   │ data/index.json  crawled sites│
+│ ui/dial.js  the world as a tuning scale  │   │ core/air.js      radio, past  │
 └──────────────────────────────────────────┘   └──────────────────────────────┘
       client.js  call('album', {src, id}, {onPart, signal})   →  core/api.js
 ```
@@ -61,6 +62,22 @@ The shapes of tracks, albums and artists are written down at the top of `core/mo
 
 Before adding one, check that the service allows it: its terms, its `robots.txt` (some APIs are off limits to crawlers), and that every item states who published it or under which licence.
 
+## Radio
+
+Two questions had to be answered before there was anything to draw: *which stations really play in a web page*, and *where are they?*
+
+**The list** (`crawler/radio.mjs` → `data/radio.json`, about 770 KB compressed, loaded when the radio page is first opened). It starts from the 70,000 listings of Radio Browser. Listings of one station are merged, about 17,000 candidates are chosen so that every country, language, style and town has its share, and each is opened once the way a browser would: redirects are followed by hand, because one plain-http hop is enough for an https page to refuse a stream. (Streams on unusual ports are taken on the word of the directory's own daily check.) What survives is stored in columns, sorted by address, so that neighbours share prefixes. `core/stations.js` packs and unpacks it and is used by both sides.
+
+Each stream carries three flags: `CORS` (the page may read the samples, so the needles are real), `HLS`, and `TELLS` (its Icecast server says what is playing). Styles are a bit field, 26 groups made from a few thousand free-form tags. **Only ever append to `STYLES`**: the bits are positions in that list.
+
+**Places** (`crawler/places.mjs`). Coordinates in the listing first, unless the same point occurs again and again, which means "somewhere in this country"; then a town in the station's name; then its state. Nationwide stations have a short table of their own (`homes.mjs`), because listings tend to put them wherever the person who added them lives. If only the country is known the dot goes to the capital and the page shows the country alone.
+
+**The dial** (`ui/dial.js`) is one canvas on a Mercator sheet. The land is `data/land.bin`: horizontal lines with where they enter and leave land, 30 KB, thicker where it is night (`core/globe.js` works out the sun). It draws only while something moves: one to three milliseconds a frame for 3,700 places, since towns that fall together on screen become one dot. Letting go starts a damped spring with the speed of the hand, aimed at the nearest town with something to hear. `on.hush(x)` reports how far off station the needle is, and the engine fades the programme into noise (`audio/hiss.js`).
+
+**What is on.** Radio has no common way to ask. `songSource()` recognises the platform from the stream's address (Zeno, laut.fm, radio.co, AzuraCast, Triton, Live365, SomaFM, Radiojar, Icecast) and `readSongs()` turns each answer into the same list. To support another platform, add a line to each.
+
+**The past** (`crawler/airwaves.mjs` → `data/airwaves.json`). Only recordings with a free licence, in the public domain, or put there by the station itself. Two kinds of channel are made from them. A *clock day* (WJSV 1939, NBC on D-Day) follows the listener's own clock. A *loop* takes the time since 1970 modulo its length. `onNow()` answers both, so everybody who tunes in hears the same moment and nothing has to be coordinated. The archives of single stations are asked for live, a day or a page at a time.
+
 ## Sound
 
 `audio/engine.js` owns two pairs of `<audio>` elements and one `<video>`.
@@ -68,6 +85,7 @@ Before adding one, check that the service allows it: its terms, its `robots.txt`
 - The **CORS pair** runs through Web Audio: per-channel meters, tone, mono, fades.
 - The **plain pair** is for hosts without CORS headers. They play fine, but the browser hides the samples, so the needles are indicative and tone is unavailable. A CORS load that fails is retried plainly before anything else.
 - In each pair one element plays while the other preloads the next track. That is the whole trick behind gapless playback.
+- **Live streams** use the same two pairs. Segmented ones go through hls.js even where the browser has its own player: that one refuses the packed AAC many stations send, and hides the samples.
 - The **video element** plays film soundtracks. Showing the picture just reveals it.
 - **Official players** implement the same small interface (`play`, `pause`, `seek`, `time`, `duration`, `volume`) in `audio/embeds.js`.
 
@@ -83,7 +101,7 @@ The first version redrew one large SVG sixty times a second. Now it is drawn onc
 | --- | --- |
 | Reels | One endless `element.animate()` rotation each, on the compositor. We only steer `playbackRate` (ω = v / r), so they keep turning even when the page is busy |
 | Tape packs | `scale()`, from r = √(r₀² + p·(r₁² − r₀²)) |
-| Needles | `rotate()`, a damped spring per channel |
+| Needles | A damped spring per channel, worked out some 50 ms at a time and handed over as a short `element.animate()` |
 | Counter drums | `translateY()` |
 | Tape path | An SVG path in its own layer, redrawn only when a pack has visibly grown |
 | Waveform | Two canvases sliding against each other; nothing is repainted while playing |
@@ -98,11 +116,13 @@ Measured in headless Chrome (1440 × 900 at 2×, software rendering, tape runnin
 | Main thread | 128 | 109 |
 | of which script | 24 | 7 |
 
+The needles used to be turned by script on every frame. That looks cheap and isn't: whenever a script changes a rotation, Chrome sorts the entire page into layers again, and the bill grows with the page. Now each path is computed a fifth of a second ahead and replaced about twenty times a second, or at once when the level jumps. A new level takes effect 16 ms after it is read, so the old and the new path agree at the moment they change places and there is no jump.
+
 When nothing moves, the loop drops to seven checks a second; in a hidden tab, one.
 
 ## Offline
 
-When `sw.js` installs, it walks from `index.html` along every import, stylesheet and font reference and stores what it finds, so one visit is enough for the app to open without a connection. App files are still checked against the server first on every visit. Change `CACHE` when you release.
+When `sw.js` installs, it walks from `index.html` along every import, stylesheet and font reference and stores what it finds, so one visit is enough for the app to open without a connection. The large lists (`index`, `radio`, `airwaves`) are left out of that and kept once they have been used. App files are still checked against the server first on every visit. Change `CACHE` when you release.
 
 ## Storage and privacy
 
@@ -118,7 +138,9 @@ All text from outside is inserted as text. `ui/dom.js` drops link addresses that
 
 Audio is never copied. One request per site checks that a browser can play from it and whether it sends CORS headers.
 
+The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. None of this runs on a schedule. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
+
 ## Tests
 
-- `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, crawler. Plain Node.
-- `tests/e2e.py`: a real browser with every service faked, covering search, gapless playback, pages, sharing, local files, reload and phone layout. It also fails on any page error, policy violation or missing word.
+- `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, station names, places, the clock of the past channels, crawler. Plain Node.
+- `tests/e2e.py`: a real browser with every service faked, covering search, gapless playback, pages, the dial and the past channels, sharing, local files, reload and phone layout. It also fails on any page error, policy violation or missing word.

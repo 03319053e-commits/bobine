@@ -13,7 +13,7 @@ const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d
 const DEFAULTS = {
   lang: null, quality: 'high', volume: 0.8, muted: false, repeat: 'off', shuffle: false, autoplay: true,
   range: 1, sources: {}, losslessOnly: false,
-  lamp: false, meter: 'level', rate: 1, keepPitch: true, tone: { low: 0, mid: 0, high: 0 }, gapless: true, fade: 0, mono: false, clicks: false,
+  lamp: false, meter: 'level', rate: 1, keepPitch: true, tone: { low: 0, mid: 0, high: 0 }, gapless: true, fade: 0, mono: false, clicks: false, hiss: true,
 };
 const saved = readLS(SET_KEY, {});
 export const settings = { ...DEFAULTS, ...saved, sources: { ...(saved.sources || {}) }, tone: { ...DEFAULTS.tone, ...(saved.tone || {}) } };

@@ -7,6 +7,7 @@ import { reelPayload, shareable } from '../core/share.js';
 import { playlists, likes, tapes, follows } from '../store.js';
 import * as player from '../player.js';
 import { call } from '../client.js';
+import { clock, placeName, styleNames, langName, dateText } from './world.js';
 
 const enc = encodeURIComponent;
 
@@ -16,7 +17,7 @@ export const hints = new Map(); // what we already know about a page before it l
 const hint = (k, x) => { hints.set(k, x); if (hints.size > 600) hints.delete(hints.keys().next().value); };
 export const artistHref = (a) => { const u = `#/artist/${enc(a.name)}${a.refs?.length ? `?${a.refs.map((r) => `r=${enc(`${r.src}:${r.id}`)}`).join('&')}` : ''}`; hint(u, a); return u; };
 export const albumHref = (a) => { const u = `#/album/${enc(a.src)}/${enc(a.id)}`; hint(u, a); return u; };
-export const artistOf = (x) => (x.artist && x.artistRef && !['radio', 'local'].includes(x.src) ? { name: x.artist, refs: [x.artistRef] } : null);
+export const artistOf = (x) => (x.artist && x.artistRef && !x.past && !['radio', 'local'].includes(x.src) ? { name: x.artist, refs: [x.artistRef] } : null);
 
 // ---- toast ---------------------------------------------------------------------------
 
@@ -60,11 +61,22 @@ const origins = (x) => { const n = x.alts?.length || 0; return n ? t('originPlus
 
 // ---- rows -----------------------------------------------------------------------------------
 
+/** What stands at the front of a row: a cover, a number, the time at a station, the year of a broadcast. */
+function lead(x, o) {
+  if (o.no != null) return h('span', { class: `row-no${o.wide ? ' wide' : ''}` }, h('span', { class: 'num' }, String(o.no)), h('i', { class: 'spin-reel' }));
+  if (x.kind === 'station' && x.tz) return h('span', { class: 'art face' }, clock(x.tz), h('i', { class: 'spin-reel' }));
+  if (x.past && x.date) return h('span', { class: 'art era' }, h('b', { class: 'num' }, x.date.slice(0, 4)), h('i', { class: 'spin-reel' }));
+  return h('span', { class: `art${x.kind === 'video' ? ' wide' : ''}` }, artImg(x), h('i', { class: 'spin-reel' }));
+}
+/** Second line of a station or an old broadcast: where, what kind, which language, when. */
+const airSub = (x, o) => h('span', { class: 'row-sub' }, o.place === false || !(placeName(x) || x.artist) ? null : h('span', null, placeName(x) || x.artist), x.past && o.when !== false && x.date?.length > 4 ? h('span', { class: 'num' }, dateText(x.date, { year: o.when === 'full' })) : o.when === 'full' && x.past && x.date ? h('span', { class: 'num' }, dateText(x.date)) : null, x.styles?.length ? h('span', { class: o.place === false ? '' : 'dim' }, styleNames(x)) : null,
+  x.langs?.length && o.tongue !== false && (o.place === false || x.past) ? h('span', { class: 'dim tongue' }, x.langs.slice(0, 2).map(langName).join(', ')) : null, x.past && x.album ? h('span', { class: 'dim from' }, x.album) : null, o.origin === false || x.past ? null : h('span', { class: 'dim' }, x.origin));
+
 /** One playable thing. o: { no, sortable, remove, bare, album:false, origin:false } */
 export function trackRow(x, o = {}) {
   const who = artistOf(x);
   const liked = likes.has(x.key);
-  const sub = o.bare && x.kind !== 'show' ? null : h('span', { class: 'row-sub' },
+  const sub = (x.kind === 'station' && (x.cc || x.styles)) || x.past ? airSub(x, o) : o.bare && x.kind !== 'show' ? null : h('span', { class: 'row-sub' },
     x.artist ? (who ? h('a', { class: 'row-link', href: artistHref(who) }, x.artist) : h('span', null, x.artist)) : null,
     o.album !== false && x.album && x.album !== x.title ? (x.albumRef ? h('a', { class: 'row-link dim', href: albumHref({ ...x.albumRef, title: x.album, artist: x.artist, art: x.art }) }, x.album) : h('span', { class: 'dim' }, x.album)) : null,
     x.kind === 'show' && x.date ? h('span', { class: 'dim num' }, x.date) : null,
@@ -72,7 +84,7 @@ export function trackRow(x, o = {}) {
   const li = h('li', { class: `row${o.no != null ? ' numbered' : ''}`, dataset: { key: x.key } },
     h('button', { type: 'button', class: 'row-hit', 'data-act': 'play', 'aria-label': t('playTitle', { title: x.title }) }),
     o.sortable ? h('span', { class: 'drag', title: t('dragToReorder'), 'aria-hidden': 'true' }, icon('drag')) : null,
-    o.no != null ? h('span', { class: 'row-no' }, h('span', { class: 'num' }, String(o.no)), h('i', { class: 'spin-reel' })) : h('span', { class: `art${x.kind === 'video' ? ' wide' : ''}` }, artImg(x), h('i', { class: 'spin-reel' })),
+    lead(x, o),
     h('span', { class: 'row-text' }, h('span', { class: 'row-title' }, x.title), sub),
     iconBtn('heart', liked ? t('unlike') : t('like'), { class: `row-like${liked ? ' on' : ''}`, 'data-act': 'like', 'aria-pressed': String(liked) }),
     trackBadge(x),
@@ -89,7 +101,7 @@ export function rows(list, o = {}) {
   const ol = h('ol', { class: `rows ${o.class || ''}` });
   ol.tracks = o.tracks || (() => [...ol.children].map((el) => el.item).filter((x) => x && x.kind !== 'album'));
   ol.ctx = o;
-  list.forEach((x, i) => ol.append(trackRow(x, { ...o, no: o.numbered ? (o.trackNo ? x.trackNo : null) || i + 1 : undefined })));
+  list.forEach((x, i) => ol.append(trackRow(x, { ...o, no: o.mark ? o.mark(x, i) : o.numbered ? (o.trackNo ? x.trackNo : null) || i + 1 : undefined })));
   return ol;
 }
 
@@ -175,7 +187,7 @@ let shut = null;
 export const closeMenu = () => { shut?.(); shut = null; };
 
 /** Open a floating panel next to `anchor`. `build(panel, close)` fills it. */
-export function popover(anchor, build, { cls = '', role = 'menu', label } = {}) {
+export function popover(anchor, build, { cls = '', role = 'menu', label, start = false } = {}) {
   const same = shut?.anchor === anchor;
   closeMenu();
   if (same) return null;
@@ -185,7 +197,7 @@ export function popover(anchor, build, { cls = '', role = 'menu', label } = {}) 
   const place = () => {
     const r = anchor.getBoundingClientRect(); const vw = document.documentElement.clientWidth; const vh = innerHeight;
     const w = pop.offsetWidth; const hh = pop.offsetHeight;
-    pop.style.left = `${Math.min(vw - w - 8, Math.max(8, r.right - w))}px`;
+    pop.style.left = `${Math.min(vw - w - 8, Math.max(8, start ? r.left : r.right - w))}px`;
     pop.style.top = `${r.bottom + 6 + hh > vh - 8 ? Math.max(8, r.top - hh - 6) : r.bottom + 6}px`;
   };
   place();
@@ -243,8 +255,8 @@ export function trackMenu(anchor, x, o = {}) {
       menuItem('heart', likes.has(x.key) ? t('unlike') : t('like'), () => toggleLike(x)), rule());
     if (who) pop.append(menuLink('user', t('goArtist'), artistHref(who)));
     if (x.albumRef) pop.append(menuLink('box', t('goAlbum'), albumHref({ ...x.albumRef, title: x.album, artist: x.artist, art: x.art })));
-    if (!x.live && !['local', 'torrent'].includes(x.src)) pop.append(menuItem('similar', t('playSimilar'), () => startRadio(x)));
-    if (shareable(x)) pop.append(menuItem('share', t('shareTrack'), () => shareTracks(x.artist ? `${x.artist} - ${x.title}` : x.title, [x])));
+    if (!x.live && !x.past && !['local', 'torrent'].includes(x.src)) pop.append(menuItem('similar', t('playSimilar'), () => startRadio(x)));
+    if (shareable(x)) pop.append(menuItem('share', t('shareTrack'), () => shareOne(x)));
     if (keepable(x)) pop.append(tapes.has(x.key) ? menuItem('trash', t('dropTape'), () => { tapes.remove(x.key); toast(t('tapeGone')); }) : menuItem('save', t('keepTape'), () => saveTape(x)));
     if (x.link && /^https?:/.test(x.link)) pop.append(menuLink('out', t('openOn', { name: x.origin }), x.link, true));
     for (const a of (x.alts || []).slice(0, 3)) pop.append(menuItem('radio', t('playFrom', { name: a.origin }), () => player.playList([{ ...a.track, alts: [] }], 0)));
@@ -322,6 +334,8 @@ export async function shareTracks(name, tracks, at = 0) {
   if (ok.length < tracks.length) toast(t('sharedSome', { n: ok.length, m: tracks.length - ok.length }));
 }
 export const sharePage = (hash, title) => shareUrl(page() + hash, title);
+/** A station is shared as a spot on the dial, anything else as a playlist of one. */
+export const shareOne = (x, at = 0) => (x.src === 'radio' && x.tz ? sharePage(`#/radio?i=${encodeURIComponent(x.id)}`, x.title) : shareTracks(x.artist && !x.past && !x.live ? `${x.artist} - ${x.title}` : x.title, [x], x.live ? 0 : at));
 function linkDialog(url) {
   const input = h('input', { type: 'text', class: 'field', readOnly: true, value: url, onfocus: (e) => e.target.select() });
   const dlg = h('dialog', { class: 'sheet small' }, h('p', null, t('copyManually')), input, h('form', { method: 'dialog', class: 'sheet-foot' }, h('button', { class: 'btn' }, t('close'))));

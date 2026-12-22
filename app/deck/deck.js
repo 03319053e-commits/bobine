@@ -3,8 +3,9 @@
 // How it stays smooth: the machine is drawn once and then left alone. Only the
 // parts that move are separate layers (reels, tape packs, two meter needles, four
 // counter drums), and they move by transform alone, so a playing deck repaints
-// almost nothing. The reels turn as compositor animations whose rate we steer, so
-// they keep turning even while the page is busy with search results.
+// almost nothing. The reels turn as compositor animations whose rate we steer, and the
+// needles get their next fifth of a second handed over in one piece, so both keep
+// moving even while the page is busy with search results.
 //
 // The physics is simplified but honest:
 //  - tape pack area is proportional to tape length, so r = √(r0² + p·(r1² − r0²));
@@ -197,6 +198,21 @@ function drumValues(t) {
   return [(Math.floor(m / 10) % 10) + (m % 10 === 9 ? carry : 0), (m % 10) + carry, (Math.floor(whole / 10) % 6) + (whole % 10 === 9 ? roll : 0), (whole % 10) + roll];
 }
 
+/** Let a needle follow `v`, a level on the scale in dB, for `secs`. */
+const SPRING = 260; const DAMP = 2 * Math.sqrt(SPRING) * 0.6; const PEGS = [METER.a0 - 3, METER.a1 + 3];
+function swing(n, v, secs) {
+  const steps = Math.max(1, Math.ceil(secs / 0.004)); const h = secs / steps;
+  for (let i = 0; i < steps; i++) {
+    n.db += (v - n.db) * (1 - Math.exp(-h / (v > n.db ? 0.03 : 0.42)));
+    n.v += (SPRING * (clamp(ang(n.db), ...PEGS) - n.a) - DAMP * n.v) * h; n.a += n.v * h;
+    if (n.a < PEGS[0]) { n.a = PEGS[0]; n.v = Math.abs(n.v) * 0.3; }
+    if (n.a > PEGS[1]) { n.a = PEGS[1]; n.v = -Math.abs(n.v) * 0.3; }
+  }
+}
+const HAND = 48; const JUMP = 2.5; // ms between two new paths, unless the level jumps by this many dB
+const LEAD = 0.016; // s: a new level takes effect this much later, so the browser has time to change over without a jump
+const AHEAD = 12; const STRIDE = 0.016; // … and how far the path runs on, in case the page is late
+
 // ---- the machine ---------------------------------------------------------------------
 
 export class Deck {
@@ -216,7 +232,7 @@ export class Deck {
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.s = {
       v: 0, disp: 0, r: [PACK_MAX, PACK_MIN], drawnR: [0, 0], rate: [0, 0],
-      needle: [{ a: METER.a0, v: 0, db: -45 }, { a: METER.a0, v: 0, db: -45 }], sim: [{ t: 0, to: -40 }, { t: 0, to: -40 }],
+      needle: [0, 1].map(() => ({ at: { a: METER.a0, v: 0, db: -45 }, level: -45, run: null })), looked: 0, swinging: false, hot: false, sim: [{ t: 0, to: -40 }, { t: 0, to: -40 }],
       drums: [-1, -1, -1, -1], peak: 0, lever: 'stop', quality: 1, volume: 0.8, scrub: null, drag: null, boot: performance.now(),
     };
     // One turn per second at rate 1; we steer playbackRate. Start far from zero so it can also run backwards.
@@ -415,32 +431,9 @@ export class Deck {
     const engaged = running || waiting;
     if (engaged !== s.engaged) { s.engaged = engaged; this.host.classList.toggle('engaged', engaged); }
 
-    // the two needles
-    const test = !calm && now - s.boot > 700 && now - s.boot < 1250; // power-on self test
-    let hot = false; let still = true;
-    for (let k = 0; k < 2; k++) {
-      const n = s.needle[k];
-      let v = -45;
-      if (test) v = 6;
-      else if (st.level) v = (k ? st.level.r : st.level.l).rms + 15;
-      else if (running) {
-        const m = s.sim[k]; m.t -= dt;
-        if (m.t <= 0) { const beat = k ? s.sim[0].to : (Math.random() < 0.12 ? -18 : -9 + Math.random() * 10); m.to = beat + (Math.random() - 0.5) * 2.4; m.t = 0.07 + Math.random() * 0.2; }
-        v = m.to;
-      }
-      n.db += (v - n.db) * (1 - Math.exp(-dt / (v > n.db ? 0.03 : 0.42)));
-      const to = clamp(ang(n.db), METER.a0 - 3, METER.a1 + 3);
-      const K = 260; const C = 2 * Math.sqrt(K) * 0.6; const steps = Math.ceil(dt / 0.004); const h = dt / steps;
-      for (let i = 0; i < steps; i++) {
-        n.v += (K * (to - n.a) - C * n.v) * h; n.a += n.v * h;
-        if (n.a < METER.a0 - 3) { n.a = METER.a0 - 3; n.v = Math.abs(n.v) * 0.3; }
-        if (n.a > METER.a1 + 3) { n.a = METER.a1 + 3; n.v = -Math.abs(n.v) * 0.3; }
-      }
-      const a = Math.round(n.a * 20) / 20;
-      if (a !== n.drawn) { n.drawn = a; E.needles[k].style.transform = `rotate(${a}deg)`; still = false; }
-      if (n.db > 1.5) hot = true;
-    }
-    s.peak = hot ? 0.25 : s.peak - dt;
+    const level = st.level; const since = now - s.looked;
+    if (since > HAND - 5 || (since > 12 && level && s.needle.some((n, k) => Math.abs(clamp((k ? level.r : level.l).rms + 15, -34, 6) - clamp(n.level, -34, 6)) > JUMP))) this._needles(level, now, running, calm);
+    s.peak = s.hot ? 0.25 : s.peak - dt;
     this._lamp(E.peak, 'peakOn', s.peak > 0);
     this._lamp(E.pilot, 'pilotOn', running || (waiting && Math.floor(now / 380) % 2 === 0));
     if (this.mode && this.mode !== 'level') this.scope.draw(st, now, running);
@@ -450,8 +443,37 @@ export class Deck {
     for (let i = 0; i < 4; i++) if (Math.abs(vals[i] - s.drums[i]) > 0.001) { s.drums[i] = vals[i]; E.drums[i].style.transform = `translate3d(0,${(-vals[i] / (DRUMS[i][1] + 1)) * 100}%,0)`; }
 
     // Nothing moving? Look again in a moment instead of sixty times a second.
-    if (!running && !waiting && s.v === 0 && still && !s.scrub && !s.drag && s.disp === p && now - s.boot > 2600) { this.sleeping = setTimeout(() => { this.sleeping = null; this.last = performance.now(); requestAnimationFrame(this._tick); }, 140); return; }
+    if (!running && !waiting && s.v === 0 && !s.swinging && !s.scrub && !s.drag && s.disp === p && now - s.boot > 2600) { this.sleeping = setTimeout(() => { this.sleeping = null; this.last = performance.now(); requestAnimationFrame(this._tick); }, 140); return; }
     requestAnimationFrame(this._tick);
+  }
+
+  /** Look at the level, work out where each needle goes from here, and hand that to the browser. Turning
+   *  them by hand would make it sort the whole page into layers again on every single frame. */
+  _needles(level, now, running, calm) {
+    const s = this.s; const gone = Math.min((now - s.looked) / 1000, LEAD + AHEAD * STRIDE); s.looked = now; s.hot = false; s.swinging = false;
+    const test = !calm && now - s.boot > 700 && now - s.boot < 1250; // power-on self test
+    s.needle.forEach((n, k) => {
+      let v = -45;
+      if (test) v = 6;
+      else if (level) v = (k ? level.r : level.l).rms + 15;
+      else if (running) {
+        const m = s.sim[k]; m.t -= gone;
+        if (m.t <= 0) { const beat = k ? s.sim[0].to : (Math.random() < 0.12 ? -18 : -9 + Math.random() * 10); m.to = beat + (Math.random() - 0.5) * 2.4; m.t = 0.07 + Math.random() * 0.2; }
+        v = m.to;
+      }
+      // Up to now, and a moment longer, the needle is on the path it was given last time.
+      const p = n.at; swing(p, n.level, Math.max(0.001, gone - LEAD)); const from = p.a; const path = [[0, from]];
+      const go = (level2, secs) => { swing(p, level2, secs); path.push([path[path.length - 1][0] + secs, p.a]); };
+      for (let i = 0; i < 2; i++) go(n.level, LEAD / 2);
+      n.at = { ...p }; n.level = v; if (p.db > 1.5) s.hot = true;
+      const el = this.el.needles[k]; const old = n.run; const rest = () => { if (!old) return; n.shown = from; el.style.transform = `rotate(${from.toFixed(2)}deg)`; old.cancel(); n.run = null; };
+      if (this.mode && this.mode !== 'level') { rest(); return; } // the other faces have no needles
+      for (let i = 0; i < AHEAD; i++) go(v, STRIDE);
+      const here = old ? from : n.shown ?? METER.a0; if (path.every(([, x]) => Math.abs(x - here) < 0.05)) { rest(); return; }
+      s.swinging = true; const secs = path[path.length - 1][0];
+      n.run = el.animate(path.map(([t, x]) => ({ offset: Math.min(1, t / secs), transform: `rotate(${x.toFixed(2)}deg)` })), { duration: secs * 1000, fill: 'both' });
+      n.run.startTime = document.timeline.currentTime; old?.cancel();
+    });
   }
 
   _lamp(pair, key, on) { if (this.s[key] !== on) { this.s[key] = on; for (const el of pair) el.classList.toggle('on', on); } }

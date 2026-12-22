@@ -7,8 +7,10 @@ import { rankVariants, badgeText, detailText, canPlay } from '../core/quality.js
 import { settings, saveSettings, likes } from '../store.js';
 import * as player from '../player.js';
 import { Wave } from '../deck/wave.js';
-import { artistHref, albumHref, artistOf, openPicker, shareTracks, toggleLike, popover, markPlaying, trackMenu } from './parts.js';
+import { artistHref, albumHref, artistOf, openPicker, shareOne, toggleLike, popover, markPlaying, trackMenu } from './parts.js';
 import { showPicture, pictureOn } from './monitor.js';
+import { clock, timeText, placeName } from './world.js';
+import { songList, initOnAir } from './onair.js';
 
 const { engine } = player;
 let wave = null;
@@ -33,9 +35,12 @@ export function renderNow() {
   if (!x) { setLabel('BOBINE'); by.textContent = t('idleHint'); renderVariants(); return; }
   setLabel(x.title || '—');
   const who = artistOf(x);
-  by.append(who ? h('a', { href: artistHref(who) }, x.artist) : x.artist || (x.live ? t('station') : ''));
+  if (x.live && x.cc) by.append(h('span', null, placeName(x)), x.tz ? h('span', { class: 'now-clock', title: t('localTime') }, clock(x.tz, 'tiny'), timeText(x.tz)) : '');
+  else if (x.past && x.cc) by.append(placeName(x));
+  else by.append(who ? h('a', { href: artistHref(who) }, x.artist) : x.artist || (x.live ? t('station') : ''));
+  if (x.live && x.song) from.append(h('button', { type: 'button', class: 'linkish now-song', id: 'now-song', 'aria-haspopup': 'dialog', title: t('songsTitle'), onclick: (e) => songList(e.currentTarget) }, [x.song.artist, x.song.title].filter(Boolean).join(' – ')));
   if (x.album && x.album !== x.title) from.append(x.albumRef ? h('a', { class: 'now-album', href: albumHref({ ...x.albumRef, title: x.album, artist: x.artist, art: x.art }) }, x.album) : h('span', { class: 'now-album' }, x.album));
-  from.append(x.link && /^https?:/.test(x.link) ? h('a', { href: x.link, target: '_blank', rel: 'noopener', title: t('openOn', { name: x.origin }) }, x.origin) : h('span', null, x.origin || ''));
+  from.append(x.link && /^https?:/.test(x.link) ? h('a', { href: x.link, target: '_blank', rel: 'noopener', title: t('openOn', { name: x.live ? t('stationSite') : x.origin }) }, x.live && x.src === 'radio' ? t('stationSite') : x.origin) : h('span', null, x.origin || ''));
   if (x.license) from.append(h('span', { class: 'lic' }, x.license));
   if (x.chapters?.length) from.append(h('button', { type: 'button', class: 'linkish', id: 'now-chapter', onclick: (e) => cues(e.currentTarget) }, t('cueSheet', { n: x.chapters.length })));
   renderVariants();
@@ -77,7 +82,7 @@ function tick() {
   if (dragging) return;
   const p = ok ? clamp(at / d, 0, 1) : 0;
   wave.progress(live ? 1 : p);
-  if (engine.playing && engine.analysable && ok) wave.record(p, Math.max(engine.levels.l.rms, engine.levels.r.rms));
+  if (live && engine.playing && engine.analysable) wave.roll(Math.max(engine.levels.l.rms, engine.levels.r.rms)); else if (engine.playing && engine.analysable && ok) wave.record(p, Math.max(engine.levels.l.rms, engine.levels.r.rms));
   const sec = Math.floor(at);
   if (sec !== last.sec) {
     last.sec = sec;
@@ -158,7 +163,7 @@ export function initNow() {
   seek.addEventListener('pointerleave', () => { hovering = null; tip.classList.remove('on'); });
   $('#now-like').addEventListener('click', () => { const x = player.current(); if (x) toggleLike(x); });
   $('#now-add').addEventListener('click', (e) => { const x = player.current(); if (x) openPicker(e.currentTarget, [x]); });
-  $('#now-share').addEventListener('click', () => { const x = player.current(); if (x) shareTracks(x.artist ? `${x.artist} - ${x.title}` : x.title, [x], x.live ? 0 : engine.currentTime); });
+  $('#now-share').addEventListener('click', () => { const x = player.current(); if (x) shareOne(x, engine.currentTime); });
   $('#now-more').addEventListener('click', (e) => { const x = player.current(); if (x) trackMenu(e.currentTarget, x); });
   $('#console-btn').addEventListener('click', (e) => consolePanel(e.currentTarget));
   $('#mini-play').addEventListener('click', () => player.togglePlay());
@@ -171,6 +176,7 @@ export function initNow() {
   const { bus } = player;
   let key = null;
   bus.addEventListener('track', () => { const x = player.current(); last.sec = -1; last.cue = -2; renderNow(); if (x?.key !== key || x?.wave?.url !== wave.track?.wave?.url) { key = x?.key; wave.set(x); } mini(); markPlaying(); });
+  bus.addEventListener('song', () => renderNow()); initOnAir();
   bus.addEventListener('variant', renderVariants); bus.addEventListener('picture', renderVariants);
   bus.addEventListener('state', () => { mini(); markPlaying(); });
   bus.addEventListener('loop', () => { const l = engine.loop; wave.setLoop(l ? l.a : engine.loopA ?? null, l ? l.b : null, engine.duration); });

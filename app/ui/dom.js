@@ -27,7 +27,7 @@ export function fill(el, kids) { for (const k of kids.flat(3)) if (k != null && 
 // ---- icons: one hand, 16 × 16, round caps -------------------------------------
 
 const P = {
-  plus: '<path d="M8 3v10M3 8h10"/>', x: '<path d="M4 4l8 8M12 4l-8 8"/>', dots: '<path class="f" d="M3.4 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM8 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM12.6 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z"/>',
+  plus: '<path d="M8 3v10M3 8h10"/>', minus: '<path d="M3 8h10"/>', x: '<path d="M4 4l8 8M12 4l-8 8"/>', dots: '<path class="f" d="M3.4 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM8 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM12.6 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z"/>',
   drag: '<path d="M3 5h10M3 8h10M3 11h10"/>', play: '<path class="f" d="M5 2.8l8.4 5.2L5 13.2z"/>', pause: '<path class="f" d="M4 3h3v10H4zM9 3h3v10H9z"/>', next: '<path class="f" d="M2.5 3.4l6 4.6-6 4.6zM8 3.4l6 4.6-6 4.6z"/>',
   heart: '<path d="M8 13.2S2.4 9.9 2.4 6.1A2.9 2.9 0 018 4.9a2.9 2.9 0 015.6 1.2c0 3.8-5.6 7.1-5.6 7.1z"/>', share: '<path d="M6.5 9.5l3-3M5 8.2L3.6 9.6a2.4 2.4 0 003.4 3.4l1.4-1.4M11 7.8l1.4-1.4a2.4 2.4 0 00-3.4-3.4L7.6 4.4"/>',
   back: '<path d="M10 3L5 8l5 5"/>', fwd: '<path d="M6 3l5 5-5 5"/>', down: '<path d="M3.5 6l4.5 4.5L12.5 6"/>', check: '<path d="M3 8.5l3.2 3.2L13 5"/>', search: '<circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4L14 14"/>',

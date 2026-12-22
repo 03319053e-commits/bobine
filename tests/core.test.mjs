@@ -282,3 +282,74 @@ test('Faircamp pages', () => {
   assert.equal(dedupe([{ url: 'https://s.example/tape/', albums: [a] }, { url: 'https://s.example/', albums: [a] }]).length, 1);
   assert.equal(siteName('<style>/* the <h1> title */</style><!-- <h1>no</h1> --><title>Band - Faircamp</title>', 'https://b.example/'), 'Band');
 });
+
+// ---- radio ---------------------------------------------------------------------------------
+
+test('radio tags fall into styles, whatever the language', async () => {
+  const { stylesOf, styleList } = await import('../app/core/stations.js'); const s = (tags, name) => styleList(stylesOf(tags, name));
+  assert.deepEqual(s('smooth jazz,lounge'), ['jazz', 'chill']); assert.deepEqual(s('noticias,hablada'), ['news', 'talk']); assert.deepEqual(s('', '武汉交通广播'), ['city']);
+  assert.deepEqual(s('classic hits,western-europe'), ['oldies']); assert.deepEqual(s('música clásica'), ['classical']); assert.deepEqual(s('', 'Радио Шансон'), ['folk']); assert.deepEqual(s('usa,california', 'KXYZ'), []);
+  assert.ok(s('pop,rock,news,jazz,classical,dance').length <= 4);
+});
+
+test('station names lose their technical tails, and listings of one station meet', async () => {
+  const { cleanName, nameKey } = await import('../app/core/stations.js');
+  assert.equal(cleanName('__80 EXITOS'), '80 EXITOS'); assert.equal(cleanName('CNR-1 中国之声（HLS）'), 'CNR-1 中国之声'); assert.equal(cleanName('Radio Paradise Main Mix 320 MP3'), 'Radio Paradise Main Mix'); assert.equal(cleanName('KEXP 90.3 FM (AAC 64k)'), 'KEXP 90.3 FM'); assert.equal(cleanName('Radio 24'), 'Radio 24');
+  assert.equal(nameKey('Radio Helsinki (128k)'), nameKey('helsinki FM')); assert.notEqual(nameKey('Radio 1'), nameKey('Radio 2'));
+});
+
+test('languages are recognised by code, by name and by misspelling', async () => {
+  const { langsOf } = await import('../app/core/stations.js');
+  assert.deepEqual(langsOf('', 'spa,eng'), ['es', 'en']); assert.deepEqual(langsOf('português (brasil)'), ['pt']); assert.deepEqual(langsOf('mandarin,cantonese'), ['zh', 'yue']); assert.deepEqual(langsOf('язык: русский'), ['ru']); assert.deepEqual(langsOf('multiculti'), []);
+});
+
+test('the station file reads back what was packed', async () => {
+  const { packIds, packStreams, unpack, styleBit } = await import('../app/core/stations.js');
+  const ids = ['766a0b33-3936-458b-ab92-db8500dccaf9', '042d3140-227c-4fac-9387-4903b692d5f2']; const v = (url, o) => ({ url, codec: 'MP3', kbps: 128, cors: true, hls: false, ...o });
+  const j = { made: '2026-12-23', total: 9, zones: ['Europe/Helsinki', 'Asia/Tokyo'], lands: ['FI', 'JP'], places: [['Helsinki', '赫尔辛基', 'FI', 60.17, 24.94, 0], ['Tokyo', '东京', 'JP', 35.69, 139.69, 1]],
+    st: { id: packIds(ids), name: ['A', 'B'], cc: [0, 1], place: [1, 2], zone: [-1, -1], lang: ['fi sv', ''], style: [styleBit('jazz'), 0], plays: [3, 8], streams: packStreams([[v('https://a.example/x'), v('https://a.example/xy', { codec: 'AAC', hls: true, tells: true })], [v('https://a.example/z,1', { cors: false, kbps: null })]]) } };
+  const { stations: [b, a], places } = unpack(j); assert.equal(b.name, 'B'); assert.equal(b.id, ids[1]); assert.deepEqual(b.streams[0], { url: 'https://a.example/z,1', codec: 'MP3', kbps: null, cors: false, hls: false, tells: false });
+  assert.equal(a.soft, true); assert.equal(a.place.zh, '赫尔辛基'); assert.deepEqual(a.langs, ['fi', 'sv']); assert.equal(a.streams[1].url, 'https://a.example/xy'); assert.equal(a.streams[1].hls && a.streams[1].tells, true); assert.equal(places[0].list[0], a);
+});
+
+test('platforms are recognised from the stream address, and their answers read', async () => {
+  const { songSource, readSongs } = await import('../app/core/air.js'); const k = (u, t) => songSource(u, t)?.kind;
+  assert.equal(k('https://stream.zeno.fm/6n6ewddtad0uv'), 'zeno'); assert.equal(k('https://80s.stream.laut.fm/80s'), 'laut'); assert.equal(k('https://s2.radio.co/s22ae5a8a6/listen'), 'radioco'); assert.equal(k('https://onair.example/listen/armisa/radio.mp3'), 'azura'); assert.equal(k('https://listen.radioking.com/listen/1/2'), undefined);
+  assert.match(songSource('https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/').url, /mountName=JOY_TURK&/); assert.equal(k('https://a.example/x'), undefined); assert.equal(songSource('https://a.example/x.mp3', true).path, '/x.mp3');
+  assert.deepEqual(readSongs('icecast', { icestats: { source: [{ listenurl: 'http://a:8000/y', title: 'no' }, { listenurl: 'http://a:8000/x', title: 'Bow Wow Wow - I want candy' }] } }, '/x')[0], { title: 'I want candy', artist: 'Bow Wow Wow', at: null, ends: null });
+  assert.equal(readSongs('triton', '<nowplaying-info mountName="K" timestamp="1797975224" type="track"><property name="cue_title"><![CDATA[Mr. Jones]]></property><property name="track_artist_name"><![CDATA[Counting Crows]]></property></nowplaying-info>')[0].artist, 'Counting Crows');
+});
+
+test('a day of 1944 follows the clock; a loop is the same for everybody', async () => {
+  const { onNow } = await import('../app/core/air.js'); const at = (h, m = 0) => new Date(2026, 11, 23, h, m); const r = { title: '' };
+  const day = { clock: true, parts: [{ at: 6 * 3600, secs: 3600, r }, { at: 7 * 3600, secs: 17 * 3600, r }, { at: 24 * 3600, secs: 3600, r }] };
+  assert.deepEqual(onNow(day, 0, at(6, 30)), { k: 0, at: 1800 }); assert.deepEqual(onNow(day, 0, at(23, 59)).k, 1); assert.deepEqual(onNow(day, 0, at(0, 10)), { k: 2, at: 600 }); assert.equal(onNow(day, 0, at(3)).off, true); assert.equal(onNow(day, 0, at(3)).until, 6 * 3600);
+  const loop = { clock: false, length: 300, parts: [{ secs: 100, r }, { secs: 200, r }] }; assert.deepEqual(onNow(loop, 450e3), { k: 1, at: 50 }); assert.deepEqual(onNow(loop, 750e3), { k: 1, at: 50 });
+});
+
+test('the sun is where the almanac says', async () => {
+  const { sun, mercator, latitude } = await import('../app/core/globe.js');
+  const june = sun(Date.UTC(2026, 5, 21, 12)); assert.ok(Math.abs(june.lat - 23.43) < 0.05, june.lat); assert.ok(Math.abs(june.lon) < 1.2, june.lon); const dec = sun(Date.UTC(2026, 11, 23, 0)); assert.ok(Math.abs(dec.lat + 23.42) < 0.05); assert.ok(Math.abs(Math.abs(dec.lon) - 180) < 1.2); assert.ok(Math.abs(latitude(mercator(60.17)) - 60.17) < 1e-9);
+});
+
+test('dates are found in titles, and only taken out where they are a label', async () => {
+  const { dated, fileDate } = await import('../crawler/dates.mjs');
+  assert.deepEqual(dated('Radio Moscow: December 3, 1978'), { date: '1978-12-03', rest: 'Radio Moscow' }); assert.deepEqual(dated('Radio Moscow (8 August 1970)'), { date: '1970-08-08', rest: 'Radio Moscow' }); assert.equal(dated('1991 cassette of shortwave IDs').rest, '1991 cassette of shortwave IDs');
+  assert.deepEqual(dated('Fall of the Berlin Wall (1989)'), { date: '1989', rest: 'Fall of the Berlin Wall' }); assert.equal(dated('Ecuadorian Music circa 1976-1978').rest, 'Ecuadorian Music circa 1976-1978'); assert.equal(dated('Voice of Greece').date, null);
+  assert.equal(fileDate('RadioBerlinInternational-9.730MHz-02October1990-0045UTC.mp3'), '1990-10-02'); assert.equal(fileDate('AllIndiaRadio-11.74MHz-06Jan13.mp3'), '2013-01-06');
+});
+
+test('a shared old broadcast keeps its year, and a shared station its address', () => {
+  const x = { kind: 'show', src: 'archive', id: 'm77', file: 'a b.mp3', title: 'Radio Moscow', artist: 'Moscow, Russia', duration: 5, past: 'world', date: '1977-12-23', variants: [] };
+  const y = fromStub(JSON.parse(JSON.stringify(toStub(x)))); assert.equal(y.past, 'world'); assert.equal(y.date, '1977-12-23'); assert.equal(y.key, 'archive:m77/a b.mp3'); assert.equal(y.kind, 'show'); assert.equal(y.stub, true);
+  const hour = fromStub(JSON.parse(JSON.stringify(toStub({ ...x, id: 'WUVTFM_1', file: undefined, past: 'hour' })))); assert.equal(hour.key, 'archive:WUVTFM_1'); assert.equal(hour.file, '');
+  assert.equal(fromStub(['i', 'm77', 'T', '', 5, 'a.mp3', '<b>', '1977']).past, undefined); assert.equal(fromStub(['i', 'm77', 'T', '', 5, 'a.mp3', 'world', 'soon']).date, null);
+  const s = fromStub(JSON.parse(JSON.stringify(toStub({ kind: 'station', src: 'radio', id: 'u', title: 'R', artist: '', variants: [{ url: 'https://a.example/x', codec: 'MP3', kbps: 128 }] })))); assert.equal(s.stub, true); assert.equal(s.variants[0].url, 'https://a.example/x'); assert.equal(s.live, true);
+});
+
+test('nationwide stations sit where they are made, unless the name says otherwise', async () => {
+  const { gazetteer } = await import('../crawler/places.mjs'); const city = (id, name, cc, admin, seat, pop, lat, lon) => [id, name, name, name, lat, lon, 'P', seat, cc, '', admin, '', '', '', pop, '', '', 'Europe/Paris', ''].join('\t');
+  const { locate } = gazetteer([city(1, 'Paris', 'FR', '11', 'PPLC', 2138551, 48.85, 2.35), city(2, 'Lyon', 'FR', '84', 'PPLA', 522969, 45.75, 4.85), city(3, 'Nevers', 'FR', '27', 'PPLA2', 43988, 46.99, 3.16)].join('\n'), 'FR.11\tÎle-de-France\tIle-de-France\t1\nFR.84\tAuvergne-Rhône-Alpes\tAuvergne-Rhone-Alpes\t2\nFR.27\tBourgogne\tBourgogne\t3', 'FR\tFRA\t250\tFR\tFrance\tParis\t547030\t66987244');
+  const at = (name, o) => { const r = locate({ name, countrycode: 'FR', ...o }); return [r.town?.name || r.state?.name || r.land?.cc, r.how]; };
+  assert.deepEqual(at('RMC Info Talk Sport', { geo_lat: 46.99, geo_long: 3.16 }), ['Paris', 'home']); assert.deepEqual(at('NRJ Lyon'), ['Lyon', 'name']); assert.deepEqual(at('Radio Bidule', { geo_lat: 46.98, geo_long: 3.15 }), ['Nevers', 'geo']); assert.deepEqual(at('Radio Bidule'), ['FR', 'land']);
+});

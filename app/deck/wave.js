@@ -65,7 +65,7 @@ export class Wave {
     this.track = track;
     this.peaks = null;
     this.trace = track && !track.live ? new Float32Array(BARS) : null;
-    this.host.classList.toggle('live', !!track?.live);
+    this.host.classList.toggle('live', !!track?.live); this.host.classList.remove('rolling'); this.tape = null;
     this.paint(); this.chapters(); this.progress(0, true);
     if (!track?.wave) return;
     try {
@@ -88,8 +88,17 @@ export class Wave {
     if (now - (this.painted || 0) > 400) { this.painted = now; this.paint(); }
   }
 
+  /** Live: the last half minute as it went past the heads, the newest at the right. */
+  roll(db) {
+    if (!this.w) this.size(); const n = Math.floor(this.w / 3); if (this.tape?.length !== n) this.tape = new Float32Array(n);
+    this.tape.copyWithin(0, 1); this.tape[n - 1] = clamp((db + 42) / 36, 0.03, 1); this.host.classList.add('rolling');
+    const g = this.base.getContext('2d'); const { width: W, height: H } = this.base; const k = this.k; g.clearRect(0, 0, W, H); g.fillStyle = this.live ||= getComputedStyle(this.host).getPropertyValue('--cobalt').trim();
+    for (let i = 0; i < n; i++) { const v = this.tape[i]; if (!v) continue; const hh = Math.max(k * 1.5, v ** 1.25 * H * 0.94); g.globalAlpha = 0.25 + 0.75 * (i / n); g.fillRect(i * 3 * k, (H - hh) / 2, 2 * k, hh); }
+    g.globalAlpha = 1;
+  }
+
   paint() {
-    if (!this.w) this.size();
+    if (!this.w) this.size(); this.live = null;
     const css = getComputedStyle(this.host);
     this.draw(this.base, css.getPropertyValue('--w-base'), true);
     this.draw(this.fill, css.getPropertyValue('--w-fill'), false);

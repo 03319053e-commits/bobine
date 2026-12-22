@@ -2,10 +2,12 @@
 //
 // Four media elements in two pairs. The `cors` pair runs through Web Audio, so we
 // can meter, shape and fade the sound; the `plain` pair is for hosts that don't
-// send CORS headers (most radio, some CDNs). Each pair has a spare element, which
+// send CORS headers (some radio, some CDNs). Each pair has a spare element, which
 // preloads the next track so it can start the moment this one ends. Official
 // embedded players (YouTube, Mixcloud…) plug in behind the same interface.
 import { clamp } from '../core/util.js';
+import { attach, detach, scripted, native } from './hls.js';
+import { Hiss } from './hiss.js';
 
 // 0.05 s of silence, used to unlock media elements inside the first user gesture.
 const SILENCE = 'data:audio/wav;base64,' + (() => {
@@ -38,6 +40,8 @@ export class Engine extends EventTarget {
     this.state = 'idle'; this.loaded = false; this.wantPlay = false;
     this.lastTime = 0; this.token = 0;
     this.loop = null;         // { a, b } in seconds
+    this.near = 1;            // how clearly the station comes in while the dial is turning
+    this.hiss = new Hiss(this);
     this.levels = { l: { rms: -90, peak: -90 }, r: { rms: -90, peak: -90 } };
   }
 
@@ -47,7 +51,7 @@ export class Engine extends EventTarget {
     if (cors) el.crossOrigin = 'anonymous';
     el.setAttribute('playsinline', '');
     if (!film) { el.hidden = true; document.body.append(el); }
-    const slot = { el, cors, gain: null, key: null, seek: null, triedPlain: false };
+    const slot = { el, cors, gain: null, key: null, seek: null, from: null, hls: null, triedPlain: false };
     for (const type of ['play', 'playing', 'pause', 'waiting', 'ended', 'error', 'loadedmetadata', 'durationchange', 'timeupdate', 'canplay']) el.addEventListener(type, (e) => this._on(slot, e));
     return slot;
   }
@@ -89,14 +93,14 @@ export class Engine extends EventTarget {
     this.monoNode = node('Gain', { channelCount: 2, channelCountMode: 'explicit' });
     this.master = node('Gain');
     const split = c.createChannelSplitter(2);
-    this.anL = node('Analyser', { fftSize: 1024, smoothingTimeConstant: 0 });
-    this.anR = node('Analyser', { fftSize: 1024, smoothingTimeConstant: 0 });
+    this.anL = node('Analyser', { fftSize: 2048, smoothingTimeConstant: 0 }); // 43 ms: nothing slips between two looks of the meter
+    this.anR = node('Analyser', { fftSize: 2048, smoothingTimeConstant: 0 });
     this.spectrum = node('Analyser', { fftSize: 2048, smoothingTimeConstant: 0.72, minDecibels: -82, maxDecibels: -18 });
     for (const s of this.slots) { if (!s.cors) continue; s.gain = node('Gain'); c.createMediaElementSource(s.el).connect(s.gain); s.gain.connect(this.bus); }
     this.bus.connect(this.low); this.low.connect(this.mid); this.mid.connect(this.high); this.high.connect(this.monoNode);
     this.monoNode.connect(split); split.connect(this.anL, 0); split.connect(this.anR, 1);
     this.monoNode.connect(this.master); this.master.connect(c.destination);
-    this.bufL = new Float32Array(1024); this.bufR = new Float32Array(1024); this.bins = new Uint8Array(1024);
+    this.bufL = new Float32Array(2048); this.bufR = new Float32Array(2048); this.bins = new Uint8Array(1024);
     this.ctx = c;
     if (this.tone) this.setTone(this.tone);
     this.setMono(this.mono);
@@ -111,7 +115,7 @@ export class Engine extends EventTarget {
 
   /** Latest level of each channel in dBFS, or null when it can't be read. */
   level() {
-    if (!this.analysable || this.slot.el.paused) return null;
+    if (!this.hiss.x && (!this.analysable || this.slot.el.paused)) return null;
     this.anL.getFloatTimeDomainData(this.bufL);
     this.anR.getFloatTimeDomainData(this.bufR);
     const read = (b, o) => { let sum = 0; let peak = 0; for (let i = 0; i < b.length; i++) { const x = b[i]; sum += x * x; const a = x < 0 ? -x : x; if (a > peak) peak = a; } o.rms = db(Math.sqrt(sum / b.length)); o.peak = db(peak); };
@@ -120,7 +124,7 @@ export class Engine extends EventTarget {
   }
 
   /** For the scope: raw samples (after a level() call) or frequency bins. */
-  samples() { return this.analysable ? [this.bufL, this.bufR] : null; }
+  samples() { return this.analysable ? [this.bufL.subarray(1024), this.bufR.subarray(1024)] : null; }
   frequencies() { if (!this.analysable) return null; if (!this.tapped) { this.monoNode.connect(this.spectrum); this.tapped = true; } this.spectrum.getByteFrequencyData(this.bins); return this.bins; }
 
   // ---- loading -----------------------------------------------------------------
@@ -134,7 +138,10 @@ export class Engine extends EventTarget {
     this._emit('variant', variant);
   }
 
-  _pick(variant) { if (variant.film && variant.cors !== false && this.film) return [this.film]; return this.ctx && variant.cors !== false && !variant.live ? this.cors : this.plain; }
+  _pick(variant) {
+    if (variant.film && variant.cors !== false && this.film) return [this.film];
+    return this.ctx && variant.cors !== false && !(variant.live && this.deaf > 1) ? this.cors : this.plain;
+  }
 
   _start(variant, at, fade = 0) {
     if (variant.embed) { this._quiet(); this._external(variant, at); return; }
@@ -147,14 +154,22 @@ export class Engine extends EventTarget {
     const old = this.slot;
     if (fade > 0 && old !== slot && !old.el.paused) this._fadeOut(old, fade); else this._quiet(slot);
     this.slot = slot;
-    slot.triedPlain = !slot.cors;
+    slot.triedPlain = !slot.cors && !variant.hls;
     slot.seek = at > 0 ? at : null;
-    if (!ready) { slot.key = key; slot.el.src = variant.url; slot.el.load(); }
+    if (!ready) { slot.key = key; this._source(slot, variant); }
     this._shape(slot, fade);
     this.loaded = true;
     this._set('loading');
     if (this.wantPlay) this._play();
     if (ready) { if (slot.seek != null) slot.el.currentTime = slot.seek; else if (slot.el.currentTime > 0.05) slot.el.currentTime = 0; slot.seek = null; this._emit('meta'); }
+  }
+
+  /** Point an element at a file, or let hls.js feed it. */
+  _source(slot, variant) {
+    detach(slot); slot.from = null; slot.heard = false; slot.quiet = 0;
+    if (!variant.hls || !scripted) { slot.el.src = variant.url; slot.el.load(); return; }
+    slot.el.removeAttribute('src');
+    attach(slot, variant.url, { fail: () => { if (slot === this.slot && slot.key === variant.url) this._fail(); }, title: (song) => { if (slot === this.slot) this._emit('song', song); } });
   }
 
   /** Fetch the next track into the spare element. */
@@ -175,7 +190,7 @@ export class Engine extends EventTarget {
     if (slot.gain) {
       const t = this.ctx.currentTime;
       slot.gain.gain.cancelScheduledValues(t);
-      if (fade > 0) { slot.gain.gain.setValueAtTime(0.0001, t); slot.gain.gain.linearRampToValueAtTime(1, t + fade); } else slot.gain.gain.setValueAtTime(1, t);
+      if (fade > 0) { slot.gain.gain.setValueAtTime(0.0001, t); slot.gain.gain.linearRampToValueAtTime(1, t + fade); } else slot.gain.gain.setValueAtTime(this.near, t);
     }
     this._applyVolume();
   }
@@ -188,6 +203,7 @@ export class Engine extends EventTarget {
 
   _empty(slot) {
     slot.el.pause();
+    detach(slot);
     if (slot.key || (slot.el.src && slot.el.src !== SILENCE)) { slot.key = null; slot.el.removeAttribute('src'); slot.el.load(); }
   }
   /** Stop everything except `keep` and whatever is fading out; stale preloads go too. */
@@ -280,6 +296,7 @@ export class Engine extends EventTarget {
     if (!this.loaded) return this.lastTime || 0;
     if (this.slot.seek != null) return this.slot.seek;
     const t = this.slot.el.currentTime;
+    if (this.track?.live) return this.slot.from == null ? 0 : Math.max(0, t - this.slot.from); // count from when it came on
     return Number.isFinite(t) ? t : 0;
   }
   get duration() {
@@ -295,10 +312,15 @@ export class Engine extends EventTarget {
   setMuted(on) { this.muted = on; this._applyVolume(); this._emit('volume', this.volume); }
   /** A slow ramp used by the sleep timer; `k` multiplies the volume. */
   duck(k) { this.ducked = k; this._applyVolume(); }
+  /** The dial is turning: `x` is how far the needle is from the nearest station (0…1). */
+  detune(x, hiss = true) {
+    this.near = this.track?.live ? 1 - x : 1; this.hiss.set(hiss ? x : 0);
+    if (this.slot.gain) this.slot.gain.gain.setTargetAtTime(this.near, this.ctx.currentTime, 0.05); else this._applyVolume();
+  }
   _applyVolume() {
     const v = this.muted ? 0 : taper(this.volume) * (this.ducked ?? 1);
     if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.015);
-    for (const s of this.slots) s.el.volume = s.cors && this.ctx ? 1 : v;
+    for (const s of this.slots) s.el.volume = s.cors && this.ctx ? 1 : v * this.near;
     this.ext?.volume(this.muted ? 0 : this.volume * (this.ducked ?? 1));
   }
 
@@ -313,7 +335,7 @@ export class Engine extends EventTarget {
 
   _on(slot, e) {
     const el = slot.el;
-    if (slot !== this.slot || this.ext || el.src === SILENCE || !el.src || !slot.key) {
+    if (slot !== this.slot || this.ext || el.src === SILENCE || !(el.src || slot.hls) || !slot.key) {
       if (e.type === 'error' && slot !== this.slot) slot.key = null; // a failed preload is simply forgotten
       return;
     }
@@ -329,8 +351,9 @@ export class Engine extends EventTarget {
       case 'timeupdate':
         if (el.currentTime > 0) this.lastTime = el.currentTime;
         if (this.loop && el.currentTime >= this.loop.b) el.currentTime = this.loop.a;
+        if (this.track?.live && slot.cors && !slot.heard && this.near === 1 && this.ctx?.state === 'running') this._listen(slot);
         break;
-      case 'playing': this._set('playing'); break;
+      case 'playing': if (slot.from == null) slot.from = el.currentTime; this._set('playing'); break;
       case 'play': if (el.readyState < 3) this._set('loading'); break;
       case 'canplay':
         if (this.wantPlay && el.paused) this._play();
@@ -343,6 +366,17 @@ export class Engine extends EventTarget {
       default: break;
     }
   }
+
+  /** Some browsers hand a live stream to Web Audio as pure silence. When nothing at all has come
+   *  through after five seconds, play it the plain way; if that keeps happening, begin that way. */
+  _listen(slot) {
+    if (!this.level()) return;
+    if (Math.max(this.levels.l.peak, this.levels.r.peak) > -120) { slot.heard = true; this.deaf = 0; return; }
+    if (++slot.quiet < 8 || this.currentTime < 5 || (this.variant.hls && !native)) return;
+    this.deaf = (this.deaf || 0) + 1; this._plainly(0);
+  }
+  /** The same address once more, without Web Audio in between. */
+  _plainly(at) { this._empty(this.slot); this._start({ ...this.variant, cors: false, hls: false }, at); this._emit('variant', this.variant); }
 
   /** Give up on a copy that never starts, or that stops arriving. */
   _watch() {
@@ -362,12 +396,9 @@ export class Engine extends EventTarget {
     const at = this.track?.live ? 0 : this.lastTime;
     const slot = this.slot;
     // A CORS load can fail only because the host omits CORS headers: retry it plainly.
-    if (!this.ext && slot.cors && !slot.triedPlain && this.variant?.url) {
-      slot.triedPlain = true;
-      const v = { ...this.variant, cors: false };
-      this._empty(slot);
-      this._start(v, at);
-      this._emit('variant', this.variant);
+    // The same goes for a segmented stream the script may not read, if the browser knows HLS itself.
+    if (!this.ext && !slot.triedPlain && this.variant?.url && (slot.hls || this.variant.hls ? native : slot.cors)) {
+      this._plainly(at);
       return;
     }
     const next = this.fallbacks.shift();

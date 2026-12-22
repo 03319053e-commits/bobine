@@ -5,7 +5,7 @@
 
 CHROME=/path/to/chrome uses an installed browser instead.
 """
-import asyncio, http.server, io, json, math, os, re, struct, sys, threading, zlib
+import asyncio, base64, http.server, io, json, math, os, re, struct, sys, threading, zlib
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
 from playwright.async_api import async_playwright
@@ -36,6 +36,7 @@ def png(w, h):
 
 
 SONG, WAVEFORM = wav(5), png(180, 45)
+HUSH = bytearray(wav(40, rate=8000)); HUSH[44:] = bytes(len(HUSH) - 44); HUSH = bytes(HUSH) # forty seconds of nothing
 user = {'id': 'u1', 'name': 'Tape Friends', 'handle': 'tape', 'follower_count': 900, 'track_count': 3, 'bio': 'We like tape.', 'is_verified': False}
 track = lambda i, t: {'id': f't{i}', 'title': t, 'user': user, 'duration': 5, 'permalink': f'/tape/{i}', 'play_count': 100 - i, 'is_streamable': True, 'is_downloadable': True, 'genre': 'Ambient', 'artwork': None, 'release_date': '2024-01-02'}
 TRACKS = [track(1, 'Hiss and Hum'), track(2, 'Leader Tape'), track(3, 'Splice')]
@@ -45,15 +46,32 @@ FILES = [f for i in (1, 2) for f in ({'name': f'd1t0{i}.flac', 'source': 'origin
 INDEX = {'v': 1, 'built': '2026-12-22', 'sites': [{'u': 'https://band.example/', 'n': 'Site Band', 'k': 1}], 'albums': [{'s': 0, 'p': 'ep/', 'b': 'ep/', 't': 'Own Site EP', 'c': 'ep/c.png', 'n': 2}], 'tracks': [[0, 'One', 0, 5, '1.mp3'], [0, 'Two', 0, 5, '2.mp3']]}
 META = {'metadata': {**ITEM, 'lineage': 'Schoeps mk4 > Nagra IV-S @ 7.5ips > DAT > FLAC', 'taper': 'A. Taper', 'description': 'A fine night.'}, 'files': FILES}
 
+# Four stations in three towns, and a small shelf of old broadcasts.
+AIR = 'https://air.example/'; LIVE = wav(40, rate=8000)
+STATIONS = {'v': 1, 'made': '2026-12-23', 'total': 70000, 'zones': ['Europe/Helsinki', 'Asia/Tokyo', 'America/Sao_Paulo'], 'lands': ['FI', 'JP', 'BR'],
+    'places': [['Helsinki', '赫尔辛基', 'FI', 60.17, 24.94, 0], ['Tokyo', '东京', 'JP', 35.69, 139.69, 1], ['Rio de Janeiro', '里约热内卢', 'BR', -22.91, -43.2, 2]],
+    'st': {'id': base64.b64encode(b''.join(bytes([i] * 16) for i in range(1, 5))).decode(), 'name': ['Jazz Helsinki', 'Uutiset', 'Tokyo Jazz', 'Rádio Samba'], 'cc': [0, 0, 1, 2], 'place': [0, 0, 2, 4], 'zone': [-1] * 4, 'lang': ['fi', 'fi', 'ja', 'pt'],
+           'style': [1 << 9, 1, 1 << 9, 1 << 16], 'plays': [90, 80, 70, 60], 'streams': ['0,1,128,1,air.example/jazz.mp3', '12,1,96,1,news.mp3', '0,1,128,1,tokyo.stream.laut.fm/tokyo', '0,1,128,0,air.example/samba.mp3']}}
+PAST = {'v': 1, 'made': '2026-12-23', 'sets': [{'id': 'sraa', 'name': 'Shortwave Radio Audio Archive', 'lic': 'CC BY-NC', 'link': 'https://shortwavearchive.com'}, {'id': 'nbc', 'name': 'NBC', 'lic': 'Public domain', 'link': 'https://archive.org'}], 'kinds': ['world', 'event', 'music'], 'zones': ['Europe/Moscow', 'America/New_York'],
+    'places': [['Moscow', '莫斯科', 'RU', 55.75, 37.6, 0], ['New York City', '纽约', 'US', 40.7, -74, 1]],
+    'rec': {'item': ['m77', 'm78', 'b89'], 'file': ['a.mp3', 'b.mp3', 'c.mp3'], 'title': ['Radio Moscow', 'Radio Moscow Mailbag', 'Fall of the Berlin Wall'], 'date': ['1977-12-23', '1978', '1989'], 'secs': [5, 5, 5], 'set': [0, 0, 0], 'kind': [0, 0, 1], 'lang': ['en', 'en', ''], 'place': [0, 0, -1]},
+    'clocks': [{'id': 'dday', 'set': 1, 'date': '1944-06-06', 'place': 1, 'item': 'day44', 'parts': [[h * 60, 3600, f'Programme {h}', f'{h}.mp3'] for h in range(24)]}],
+    'stations': [{'id': 'wuvtfm', 'name': 'WUVT-FM', 'place': 1, 'langs': 'en', 'keep': 'hours', 'n': 900, 'from': '2020-01-01', 'to': '2025-12-31'}]}
+
 
 async def fake(route):
     r = route.request; u = urlparse(r.url); q = {k: v[0] for k, v in parse_qs(u.query).items()}
     if u.path == '/data/index.json':
         await route.fulfill(status=200, headers={'content-type': 'application/json'}, body=json.dumps(INDEX)); return
+    if u.path == '/data/radio.json': await route.fulfill(status=200, headers={'content-type': 'application/json'}, body=json.dumps(STATIONS)); return
+    if u.path == '/data/airwaves.json': await route.fulfill(status=200, headers={'content-type': 'application/json'}, body=json.dumps(PAST)); return
     if u.hostname == '127.0.0.1' or u.scheme in ('data', 'blob'):
         await route.continue_(); return
     head = {'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-length'}
     js = lambda d: route.fulfill(status=200, headers={**head, 'content-type': 'application/json'}, body=json.dumps(d))
+    if u.hostname in ('air.example', 'tokyo.stream.laut.fm'): await route.fulfill(status=200, headers={**({} if 'samba' in u.path else head), 'content-type': 'audio/wav'}, body=HUSH if 'hush' in u.path else LIVE); return
+    if u.hostname == 'api.laut.fm': await js({'title': 'So What', 'artist': {'name': 'Tape Trio'}, 'started_at': '2026-12-23T00:00:00Z', 'ends_at': '2099-01-01T00:00:00Z'}); return
+    if 'radio-browser' in (u.hostname or ''): await js([{'stationuuid': 'x', 'homepage': 'https://station.example/', 'favicon': '', 'votes': 3}] if 'byuuid' in u.path else []); return
     if u.hostname == 'api.audius.co':
         if u.path.endswith('/stream'):
             rng = re.match(r'bytes=(\d+)-(\d*)', r.headers.get('range', '')); a = int(rng[1]) if rng else 0; z = int(rng[2]) if rng and rng[2] else len(SONG) - 1
@@ -73,6 +91,10 @@ async def fake(route):
     if u.hostname == 'en.wikipedia.org': await js({'query': {'pages': [{'title': 'Johann Sebastian Bach', 'thumbnail': {'source': 'https://upload.wikimedia.org/bach.png'}, 'extract': 'A composer of the late Baroque.', 'canonicalurl': 'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach'}]}}); return
     if u.hostname == 'upload.wikimedia.org': await route.fulfill(status=200, headers={**head, 'content-type': 'image/png'}, body=png(60, 80)); return
     if u.hostname == 'archive.org':
+        if u.path.startswith(('/download/m7', '/download/day44', '/download/WUVT')): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
+        if u.path.startswith('/metadata/WUVT'): await js({'metadata': {'identifier': 'w', 'title': 'WUVT'}, 'files': [{'name': 'x.mp3', 'source': 'original', 'format': 'VBR MP3', 'length': '5'}]}); return
+        if u.path == '/advancedsearch.php' and 'collection:wuvtfm' in q.get('q', ''):
+            d = re.findall(r'WUVTFM_(\d{8})_', q['q'])[1]; await js({'response': {'numFound': 24, 'docs': [{'identifier': f'WUVTFM_{d}_{h:02}00Z'} for h in range(24)]}}); return
         if u.path == '/advancedsearch.php':
             s = q.get('q', ''); await js({'response': {'numFound': 1, 'docs': [] if 'mediatype:collection' in s or 'georgeblood' in s else [ITEM, RIP] if 'tape' in s or 'hiss' in s else [ITEM]}}); return
         if u.path == '/metadata/show77': await js(META); return
@@ -101,7 +123,7 @@ async def run(base):
         problems = []
 
         async def fresh(sw='block', **o):
-            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale='zh-CN', permissions=['clipboard-read', 'clipboard-write'], service_workers=sw, **o)
+            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale='zh-CN', timezone_id='Europe/Helsinki', permissions=['clipboard-read', 'clipboard-write'], service_workers=sw, **o)
             await c.route('**/*', fake); pg = await c.new_page()
             pg.on('pageerror', lambda e: problems.append(str(e)[:300]))
             pg.on('console', lambda m: problems.append(m.text[:300]) if 'Content Security Policy' in m.text or 'missing text' in m.text else None)
@@ -154,6 +176,47 @@ async def run(base):
         await page.goto(base + '#/composers'); check('everybody has a box', await until(page, "document.querySelectorAll('.tile.composer .stave').length > 75"))
         await page.goto(base + '#q=tape&t=shows'); check('shows arrive', await until(page, "document.querySelectorAll('.rows .row').length >= 1 && document.querySelector('.crawl-say').textContent.startsWith('找到')", 9000))
         check('re-uploaded songs stay out of the podcasts', await page.evaluate("[...document.querySelectorAll('.rows .row')].map(r => r.textContent).join().includes('抖音') || document.querySelectorAll('.rows .row').length > 1") is False, await page.inner_text('.results'))
+
+        print('radio')
+        await page.goto(base + '#/radio'); here = "document.querySelector('.here-name')?.textContent"
+        check('the needle starts at home', await until(page, f"{here} === '赫尔辛基' && document.querySelectorAll('.here .row').length === 2"), await page.evaluate(here))
+        check('every station is listed', await page.evaluate("document.querySelectorAll('.air-list .row').length") == 4)
+        await page.click('.styles .chip:has-text("爵士")'); check('a style narrows the list', await until(page, "document.querySelectorAll('.air-list .row').length === 2 && location.hash === '#/radio?s=jazz'"))
+        await page.click('.pickbtn >> nth=0'); await until(page, "document.querySelectorAll('.pick-list .menu-item').length >= 3"); await page.fill('.picker input', 'jap'); await page.press('.picker input', 'Enter')
+        check('a country moves the dial there', await until(page, f"{here} === '东京' && document.querySelectorAll('.air-list .row').length === 1"), await page.evaluate(here))
+        await page.click('.here .row-hit'); check('live radio plays, with real meters', await until(page, "bobine.player.engine.state === 'playing' && bobine.player.engine.analysable && bobine.player.engine.level()?.l.rms > -40"), await st())
+        check('it says where, and what time it is there', await page.evaluate("/日本东京/.test(document.querySelector('#now-artist').textContent) && !!document.querySelector('#now-artist .clock') && /\\d\\d:\\d\\d/.test(document.querySelector('#now-artist').textContent)"))
+        check('and which song', await until(page, "document.querySelector('#now-song')?.textContent === 'Tape Trio – So What'", 4000))
+        await page.click('#now-share'); await page.wait_for_timeout(250); link = await page.evaluate('navigator.clipboard.readText()'); check('a station is shared as a spot on the dial', '#/radio?i=03030303-' in link, link)
+        c5, p5 = await fresh(); await p5.goto(link); check('and the link turns the dial there, cued', await until(p5, f"{here} === '东京' && bobine.player.current()?.title === 'Tokyo Jazz' && bobine.player.engine.state === 'cued' && document.querySelector('.here .row-title')?.textContent === 'Tokyo Jazz'"), await p5.evaluate(here))
+        await p5.keyboard.press(' '); check('one key and it plays', await until(p5, "bobine.player.engine.state === 'playing' && bobine.player.engine.analysable")); await c5.close()
+        await page.click('.air-head .btn-quiet'); await until(page, "document.querySelectorAll('.air-list .row').length === 4")
+        await page.fill('.air-q', 'samba'); check('looking for a name turns the dial to it', await until(page, f"{here} === '里约热内卢' && document.querySelectorAll('.air-list .row').length === 1"), await page.evaluate(here)); await page.fill('.air-q', ''); await until(page, "document.querySelectorAll('.air-list .row').length === 4")
+        await page.click('.pickbtn >> nth=0'); await until(page, "document.querySelectorAll('.pick-list .menu-item').length >= 3"); await page.fill('.picker input', 'jap'); await page.press('.picker input', 'Enter'); await until(page, f"{here} === '东京' && document.querySelectorAll('.air-list .row').length === 1"); await page.click('.air-head .btn-quiet'); await until(page, "document.querySelectorAll('.air-list .row').length === 4")
+        await page.focus('.dial'); await page.keyboard.press('ArrowLeft'); check('an arrow key tunes to the next town and plays it', await until(page, f"{here} !== '东京' && bobine.player.current()?.town?.zh === {here} && bobine.player.engine.state === 'playing'", 8000), await st())
+        box = await page.locator('.dial').bounding_box(); x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2; before = (await st())['title']; await page.mouse.move(x, y + 60); await page.mouse.down()
+        for k in range(8): await page.mouse.move(x + 8 * k, y + 60); await page.wait_for_timeout(20)
+        check('between stations there is noise', await page.evaluate('bobine.player.engine.hiss.x > 0.3 && bobine.player.engine.near < 0.7')); await page.wait_for_timeout(200); await page.mouse.up()
+        check('letting go falls back to the station', await until(page, 'bobine.player.engine.near === 1 && bobine.player.engine.hiss.x === 0') and (await st())['title'] == before, await st())
+        await page.focus('.dial'); await page.keyboard.press('ArrowLeft'); await page.wait_for_timeout(60); await page.click('.air-list .row:has-text("Tokyo") .row-hit'); await page.wait_for_timeout(1900); check('a station chosen while the dial is turning is the one that stays', (await st())['title'] == 'Tokyo Jazz' and await page.evaluate(here) == '东京', await st())
+        await page.evaluate("bobine.player.playList([{ ...bobine.player.current() }], 0)"); await page.click('.air-list .row:has-text("Samba") .row-hit'); check('a host without permission still plays', await until(page, "bobine.player.current()?.title === 'Rádio Samba' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable"), await st())
+
+        await page.evaluate("bobine.player.playList([{ ...bobine.player.current(), key: 'radio:hush', title: 'Hush', variants: [{ id: 'live', codec: 'WAV', url: 'https://air.example/hush.wav', mime: '', cors: true, live: true }] }], 0)")
+        await until(page, "bobine.player.engine.state === 'playing' && bobine.player.engine.analysable"); check('a stream that Web Audio only hears as silence is played plainly', await until(page, "bobine.player.current()?.title === 'Hush' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable", 12000), await st())
+
+        print('the past')
+        await page.click('.mode >> nth=1'); check('channels are running', await until(page, "document.querySelectorAll('.channel').length >= 2 && /Programme \\d+/.test(document.querySelector('.channel .era-what').textContent)"))
+        check('recordings are listed', await until(page, "document.querySelectorAll('.air-list .row').length === 3"))
+        await page.evaluate("(()=>{const r=document.querySelector('.band-range');r.value=1977;r.dispatchEvent(new Event('input'))})()"); check('the year scale picks a year', await until(page, "document.querySelectorAll('.air-list .row').length === 1 && location.hash.includes('y=1977')"))
+        words = "/\\b(null|undefined|NaN)\\b|\\[object/.test(document.querySelector('#view').innerText)"; check('nothing unfinished in the text', not await page.evaluate(words))
+        await page.click('.air-list .row-hit'); check('an old broadcast plays', await until(page, "bobine.player.current()?.title === 'Radio Moscow' && bobine.player.engine.state === 'playing'"))
+        await page.click('#now-share'); await page.wait_for_timeout(250); link = await page.evaluate('navigator.clipboard.readText()'); c6, p6 = await fresh(); await p6.goto(link); check('a shared broadcast keeps its place and year', await until(p6, "bobine.player.current()?.title === 'Radio Moscow' && bobine.player.current().town?.zh === '莫斯科' && document.querySelector('.art.era b')?.textContent === '1977'"), link)
+        await p6.keyboard.press(' '); check('and plays', await until(p6, "bobine.player.engine.state === 'playing'")); await c6.close()
+        await page.goto(base + '#/radio/channel/coldwar'); check('a channel that loops', await until(page, "document.querySelectorAll('.channel-page .row').length === 3 && /1977 年 12 月 23 日/.test(document.querySelector('.channel-page .row').textContent)") and not await page.evaluate(words), await page.inner_text('#view'))
+        await page.goto(base + '#/radio/channel/dday'); check('a channel shows its day', await until(page, "document.querySelectorAll('.day-hours button').length === 24 && document.querySelectorAll('.row.airing').length === 1"))
+        await page.click('.channel-page .acts .btn-quiet >> nth=0'); check('from the top', await until(page, "bobine.player.current()?.title === 'Programme 0' && bobine.player.engine.state === 'playing' && bobine.player.queue.items.length === 24"))
+        await page.goto(base + '#/radio/station/wuvtfm?d=2025-03-04'); check('an archive opens on a day', await until(page, "document.querySelectorAll('.hour:not(:disabled)').length > 15"))
+        await page.click('.hour:not(:disabled) >> nth=2'); check('an hour plays', await until(page, "/^WUVT-FM 2025-03-04/.test(bobine.player.current()?.title) && bobine.player.engine.state === 'playing' && !!document.querySelector('.hour.on')"), await st())
 
         print('playlists and sharing')
         await page.goto(base + '#/album/archive/show77'); await until(page, "document.querySelectorAll('.album .row, .page .row').length >= 2")

@@ -22,7 +22,7 @@ export function toStub(t) {
   const code = CODES[t.src];
   if (!code) return null;
   switch (t.src) {
-    case 'archive': return [...base(code), t.file];
+    case 'archive': return t.past ? [...base(code), t.file || '', t.past, t.date || 0] : [...base(code), t.file];
     case 'jamendo': return t.albumId ? [...base(code), t.albumId] : base(code);
     case 'ccmixter': return [...base(code), v.url || t.extra || ''];
     case 'radio': return [...base(code), t.extra || [v.url, v.codec, v.kbps || 0]];
@@ -55,15 +55,17 @@ export function fromStub(arr) {
   switch (src) {
     case 'audius': t.variants = audiusVariants(t.id); break;
     case 'archive':
-      t.file = String(extra || ''); t.key = `archive:${t.id}/${t.file}`;
+      t.file = String(extra || ''); t.key = t.file ? `archive:${t.id}/${t.file}` : `archive:${t.id}`;
       t.art = `https://archive.org/services/img/${encodeURIComponent(t.id)}`; t.link = `https://archive.org/details/${encodeURIComponent(t.id)}`;
-      t.albumRef = { src: 'archive', id: t.id }; break;
+      t.albumRef = { src: 'archive', id: t.id };
+      if (/^[a-z]{2,9}$/.test(arr[6] || '')) Object.assign(t, { kind: 'show', past: arr[6], date: /^\d{4}(-\d\d){0,2}$/.test(arr[7] || '') ? arr[7] : null, art: null, albumRef: null }); // an old broadcast
+      break;
     case 'jamendo': t.albumId = extra ? String(extra) : null; t.art = jamendoCover(t.albumId); t.link = `https://www.jamendo.com/track/${t.id}`; t.variants = jamendoVariants(t.id); t.stub = false; break;
     case 'ccmixter': t.extra = extra; t.variants = ccmixterVariants(extra); t.stub = false; break;
     case 'commons': t.link = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.id)}`; break;
     case 'commonsvideo': t.key = `commons-video:${t.id}`; break;
     case 'archivevideo': t.key = `archive-video:${t.id}`; t.art = `https://archive.org/services/img/${encodeURIComponent(t.id)}`; break;
-    case 'radio': { const [u, codec, kbps] = Array.isArray(extra) ? extra : []; t.extra = [u, codec, kbps]; t.live = true; t.duration = null; t.variants = radioVariants(u, codec, kbps); t.stub = false; break; }
+    case 'radio': { const [u, codec, kbps] = Array.isArray(extra) ? extra : []; t.extra = [u, codec, kbps]; t.live = true; t.duration = null; t.variants = radioVariants(u, codec, kbps); break; } // still a stub: the list of stations knows more
     case 'podcast': { const u = httpsOnly(extra); if (u) { const ext = extOf(new URL(u).pathname) || 'mp3'; t.variants = [{ id: ext, codec: ext === 'm4a' ? 'AAC' : ext.toUpperCase(), kbps: null, url: u, mime: MIME_BY_EXT[ext] || 'audio/mpeg', cors: false }]; t.stub = false; } break; }
     case 'funkwhale': t.variants = [{ id: 'mp3', codec: 'MP3', kbps: null, url: `https://open.audio/api/v2/listen/${t.id}/`, mime: 'audio/mpeg', cors: true }]; t.stub = false; break;
     case 'peertube': t.origin = t.id.split('/')[0]; t.link = `https://${t.origin}/w/${t.id.split('/')[1]}`; break;

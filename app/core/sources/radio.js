@@ -1,10 +1,11 @@
-// Radio Browser: a community directory of internet radio. Only HTTPS, non-HLS
-// streams that passed the directory's last check are kept.
+// Radio Browser: a community directory of internet radio. Only HTTPS streams that
+// passed the directory's last check are kept.
 import { getJSON, isAbort } from '../http.js';
 import { httpsOnly } from '../util.js';
 
 const HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info', 'https://all.api.radio-browser.info'];
 let preferred = 0;
+export const directory = (path, o) => api(path, o);
 async function api(path, { signal } = {}) {
   let last;
   for (let i = 0; i < HOSTS.length; i++) {
@@ -25,15 +26,15 @@ function codecOf(c) {
 }
 const MIME = { AAC: 'audio/aac', MP3: 'audio/mpeg', OGG: 'audio/ogg', OPUS: 'audio/ogg; codecs="opus"', FLAC: 'audio/ogg; codecs="flac"' };
 
-export function radioVariants(url, codec, kbps) {
+export function radioVariants(url, codec, kbps, hls = /\.m3u8(\?|$)/i.test(url || '')) {
   const u = httpsOnly(url);
   if (!u) return [];
   const c = codecOf(codec);
-  return [{ id: 'live', codec: c || 'STREAM', kbps: kbps || null, lossless: c === 'FLAC', url: u, mime: c ? MIME[c] : '', cors: false, live: true }];
+  return [{ id: 'live', codec: c || 'STREAM', kbps: kbps || null, lossless: c === 'FLAC', url: u, mime: hls || !c ? '' : MIME[c], cors: false, ...(hls ? { hls: true } : {}), live: true }];
 }
 
 function map(s) {
-  const variants = radioVariants(s.url_resolved || s.url, s.codec, s.bitrate);
+  const variants = radioVariants(s.url_resolved || s.url, s.codec, s.bitrate, !!s.hls);
   if (!variants.length) return null;
   const tags = String(s.tags || '').split(',').map((x) => x.trim()).filter(Boolean);
   return {
@@ -45,7 +46,7 @@ function map(s) {
     plays: s.clickcount || 0, variants,
   };
 }
-const usable = (s) => s && s.lastcheckok === 1 && !s.hls && /^https:\/\//.test(s.url_resolved || '');
+const usable = (s) => s && s.lastcheckok === 1 && /^https:\/\//.test(s.url_resolved || '');
 const COMMON = 'hidebroken=true&is_https=true&order=clickcount&reverse=true';
 
 function collect(lists, max) {

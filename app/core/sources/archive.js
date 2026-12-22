@@ -325,8 +325,10 @@ export default {
 
   async resolve(stub) {
     const tracks = tracksOf(stub.id, await loadMeta(stub.id));
-    const hit = tracks.find((t) => t.file === stub.file) || tracks.find((t) => t.title === stub.title);
+    const copy = stub.file && `/${stub.file.split('/').map(encodeURIComponent).join('/')}`; // the file named may be one of a track's several copies
+    const hit = tracks.find((t) => t.file === stub.file) || tracks.find((t) => copy && t.variants.some((v) => v.url?.endsWith(copy))) || tracks.find((t) => t.title === stub.title) || (stub.file ? null : tracks[0]);
     if (!hit) throw new Error('Track not found in item');
+    if (stub.past) return { ...hit, ...stub, duration: hit.duration, variants: hit.variants, wave: hit.wave, dl: hit.dl, stub: false }; // a broadcast keeps the name it was listed under
     return { ...hit, stub: false };
   },
 };

@@ -17,6 +17,8 @@ import { libraryPage, playlistPage, queuePage } from './ui/library.js';
 import { initOpen, openUrl, drawOpen } from './ui/open.js';
 import { initSettings, drawSettings } from './ui/settings.js';
 import { composersPage } from './ui/composers.js';
+import { radioPage } from './ui/radio.js';
+import { pastPage, channelPage, keepPage } from './ui/past.js';
 
 const { engine, bus } = player;
 setLang(detect(settings.lang));
@@ -46,7 +48,7 @@ function deckWords() {
 }
 deck.attach(() => {
   const x = player.current();
-  return { t: engine.currentTime, d: engine.duration, live: !!x?.live, rate: engine.rate, state: x ? engine.state : 'idle', level: engine.level(), samples: () => engine.samples(), freq: () => engine.frequencies() };
+  return { t: engine.currentTime, d: engine.duration, live: !!x?.live, rate: engine.rate, state: x ? engine.state : 'idle', get level() { return engine.level(); }, samples: () => { engine.level(); return engine.samples(); }, freq: () => engine.frequencies() };
 });
 deck.setQuality(Math.max(0, PREFS.indexOf(settings.quality)));
 deck.setVolume(settings.volume);
@@ -63,14 +65,14 @@ let onReel = null;
 bus.addEventListener('track', () => {
   const x = player.current(); deck.wake();
   if (x && x.key !== onReel) { if (onReel) deck.splice(); onReel = x.key; }
-  // The paper label on the reels: a concert's date, a year, or the maker's name.
-  deck.setSticker(x?.date?.length >= 10 && x.genre === 'live' ? x.date.slice(2).replace(/-/g, '.') : x?.date?.slice(0, 4));
+  // The paper label on the reels: a concert's date, a year, the town of a station, or the maker's name.
+  deck.setSticker(x?.live && x.cc ? (x.town?.en && /^[\w .'-]{2,9}$/.test(x.town.en) ? x.town.en : `FM ${x.cc}`) : x?.date?.length >= 10 && (x.genre === 'live' || x.past) ? x.date.slice(2).replace(/-/g, '.') : x?.date?.slice(0, 4));
 });
 bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sampleTracks(), 0); });
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage })) router.define(name, make);
+for (const [name, make] of Object.entries({ discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
 
 let lastSearch = null;
 function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }

@@ -11,6 +11,7 @@ import { composerIn, pieceBonus } from './composers.js';
 import { portrait } from './enrich.js';
 import { mediaFrom, urlsIn } from './links.js';
 import { SOURCES, adapterFor } from './sources/index.js';
+import { heard } from './air.js';
 
 const SPAM = /\b(casino|escort|porn|xxx|viagra|onlyfans)\b|微信|加v|看片|[黄磺]片|约炮|博彩|棋牌|_c[oó]m\b/i;
 export const TYPES = ['tracks', 'albums', 'artists', 'playlists', 'stations', 'shows', 'videos', 'posts'];
@@ -79,6 +80,7 @@ export class Session {
     try {
       const r = await src.search(q, { signal: this.signal, page, range: this.range, cursor: st.cursor || undefined });
       if (this.signal.aborted) return 0;
+      if (r.stations) r.stations = r.stations.map((s) => heard(s.id) || s); // the radio page's list, once loaded, knows more
       const n = this.absorb(r, src.id);
       st.n += n;
       if (!alt) { st.more = !!r.more; st.page = page; st.cursor = r.cursor || null; }

@@ -88,7 +88,7 @@ export async function playAt(i, { autoplay = true, at = 0, fade = 0 } = {}) {
   }
 }
 
-export function playList(tracks, index = 0, { from = null, shuffle = false } = {}) {
+export function playList(tracks, index = 0, { from = null, shuffle = false, at = 0 } = {}) {
   if (!tracks.length) return;
   straight = null;
   failStreak = 0;
@@ -96,7 +96,7 @@ export function playList(tracks, index = 0, { from = null, shuffle = false } = {
   queue.items = tracks.map((x) => ({ ...x }));
   if (settings.shuffle && !shuffle) saveSettings({ shuffle: false });
   if (shuffle) { straight = queue.items.slice(); queue.items = shuffled(queue.items); index = 0; saveSettings({ shuffle: true }); }
-  playAt(index);
+  playAt(index, { at });
 }
 
 export function enqueue(tracks, { next = false } = {}) {
@@ -168,7 +168,7 @@ export function next({ auto = false, fade = 0 } = {}) {
   if (auto && settings.repeat === 'one') { engine.seek(0); engine.play(); return; }
   const i = nextIndex(auto);
   if (i > queue.index || (i === 0 && (settings.repeat === 'all' || queue.items.length > 1) && (!auto || settings.repeat === 'all') && !(settings.autoplay && settings.repeat === 'off'))) { playAt(i, { fade }); return; }
-  if (settings.autoplay && settings.repeat === 'off' && !current()?.live) { extend(auto); return; }
+  if (settings.autoplay && settings.repeat === 'off' && !current()?.live && !current()?.past) { extend(auto); return; }
   if (!auto) playAt(0);
 }
 
@@ -329,8 +329,11 @@ addEventListener('visibilitychange', () => { if (document.visibilityState === 'h
 
 function describe(track) {
   if (!('mediaSession' in navigator)) return;
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: track.title || '', artist: track.artist || '', album: track.album || track.origin || 'Bobine', artwork: [{ src: artFor(track), sizes: '512x512' }] }); } catch { /* older browsers */ }
+  const s = track.live && track.song;
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: s ? s.title : track.title || '', artist: s ? [s.artist, track.title].filter(Boolean).join(' — ') : track.artist || '', album: track.album || track.origin || 'Bobine', artwork: [{ src: artFor(track), sizes: '512x512' }] }); } catch { /* older browsers */ }
 }
+/** A station has moved on to another song. */
+export function nowSong(song) { const x = current(); if (!x?.live) return; x.song = song; describe(x); emit('song', x); }
 if ('mediaSession' in navigator) {
   const ms = navigator.mediaSession;
   const set = (a, fn) => { try { ms.setActionHandler(a, fn); } catch { /* unsupported */ } };

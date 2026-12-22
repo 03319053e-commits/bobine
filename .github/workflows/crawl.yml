@@ -1,24 +1,35 @@
-# Rebuilds data/index.json and data/known.json. Runs only when somebody presses the button.
+# Rebuilds the lists in data/. Runs only when somebody presses the button.
 name: Refresh the index
 on:
   workflow_dispatch:
     inputs:
+      what:
+        description: Which list
+        type: choice
+        options: [sites, radio, airwaves]
+        default: sites
       only:
-        description: One host to update (leave empty for all)
+        description: One host to update (sites only, leave empty for all)
         required: false
 permissions:
   contents: write
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node crawler/known.mjs
-      - env: { ONLY: '${{ inputs.only }}' }
+      - if: inputs.what == 'sites'
+        run: node crawler/known.mjs
+      - if: inputs.what == 'sites'
+        env: { ONLY: '${{ inputs.only }}' }
         run: if [ -n "$ONLY" ]; then node crawler/crawl.mjs --only "$ONLY"; else node crawler/crawl.mjs; fi
+      - if: inputs.what == 'radio'
+        run: node crawler/radio.mjs
+      - if: inputs.what == 'airwaves'
+        run: node crawler/airwaves.mjs
       - run: node --test tests/*.test.mjs
       - run: |
           git config user.name "github-actions[bot]"

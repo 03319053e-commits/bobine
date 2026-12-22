@@ -1,4 +1,5 @@
 // Words. The engravings on the machine (NIVEAU, LAMPE, IPS…) stay as they are.
+import * as radio from './i18n-radio.js';
 
 const zh = {
   // navigation and search
@@ -32,7 +33,6 @@ const zh = {
   composers: '作曲家', composer: '作曲家', composersNote: '按年代排。点开看代表作，以及自由授权和公有领域的演奏录音。', allComposers: '全部作曲家', birthdays: '作曲家的生日', today: '今天', bornToday: '今天是{name}诞辰 {n} 周年。', bornNext: '下一个生日：{name}，{day}。', staveNote: '盒子上的旋律，是用音符拼出来的名字。', motif: '听听用音符拼出来的名字', motifShort: '名字写成的旋律', works: '代表作', worksAndTakes: '全部作品与演奏', performances: '演奏录音', performanceAlbums: '整张专辑', era_early: '早期音乐', era_baroque: '巴洛克', era_classical: '古典', era_romantic: '浪漫主义', era_modern: '近现代',
   indieTitle: '音乐人自己的网站', indieNote: '由 Bobine 的爬虫从音乐人自建站点收录。', oldTitle: '{year} 年及更早的唱片', oldNote: '已进入公有领域的 78 转老唱片，每次随机取一批。', netlabelTitle: '网络厂牌', netlabelNote: '以自由授权发行的专辑。', radios: '电台', mixesTitle: '最近流行的混音', mixesNote: '来自 hearthis.at，很多带曲目单。', sampleReel: '试听带', sampleDesc: '24 位 FLAC、320k MP3、1977 年的调音台录音和瑞士电台，听听差别。', totalDuration: '共 {d}',
   g_Electronic: '电子', 'g_Hip-Hop/Rap': '嘻哈', g_Ambient: '氛围', g_Jazz: '爵士', g_Classical: '古典', g_House: '浩室', g_Techno: 'Techno', 'g_Lo-Fi': 'Lo-Fi', g_Rock: '摇滚', g_Folk: '民谣', g_Experimental: '实验', g_Soundtrack: '原声',
-  t_jazz: '爵士', t_classical: '古典', t_ambient: '氛围', t_electronic: '电子', t_indie: '独立', t_chillout: '放松', t_blues: '布鲁斯', 't_world music': '世界音乐', t_soul: '灵魂', t_techno: 'Techno', t_piano: '钢琴', t_folk: '民谣',
 
   // artist and album
   topTracks: '热门曲目', byYear: '按年份翻现场', byYearNote: '现场音乐档案里有 {n} 场录音。选一年看看。', nightsN: '{n} 个晚上，{m} 份录音', noShows: '{y} 年没有录音。', albumsLives: '专辑与现场', discography: '唱片目录', discographyNote: '官方发行的唱片，仅供查阅，大多不能免费完整播放。点一张会在开放音源里找它。', neighbours: '相近的艺人', foundIn: '在这些地方找到', officialPages: '官方页面', elsewhere: '在其他平台', fromWikipedia: '摘自维基百科（CC BY-SA）', readMore: '展开', readLess: '收起', born: '{y} 年出生', since: '{y} 年起', mb_Person: '个人', mb_Group: '乐队', mb_Orchestra: '管弦乐团', mb_Choir: '合唱团', mb_Character: '虚拟角色', mb_Other: '其他',
@@ -89,7 +89,6 @@ const en = {
   composers: 'Composers', composer: 'Composer', composersNote: 'By period. Open one for the best-known works and recordings that are freely licensed or in the public domain.', allComposers: 'All composers', birthdays: 'Composers’ birthdays', today: 'Today', bornToday: '{name} was born {n} years ago today.', bornNext: 'Next: {name}, {day}.', staveNote: 'The tune on each box spells the name in notes.', motif: 'Hear the name spelled in notes', motifShort: 'The name as a tune', works: 'Best-known works', worksAndTakes: 'All works and recordings', performances: 'Recordings', performanceAlbums: 'Full albums', era_early: 'Early music', era_baroque: 'Baroque', era_classical: 'Classical', era_romantic: 'Romantic', era_modern: 'Twentieth century',
   indieTitle: 'Musicians’ own websites', indieNote: 'Gathered from artist-run sites by the Bobine crawler.', oldTitle: 'Records from {year} and earlier', oldNote: 'Public-domain 78s, a different handful each time.', netlabelTitle: 'Netlabels', netlabelNote: 'Albums released under free licences.', radios: 'Radio', mixesTitle: 'Popular mixes', mixesNote: 'From hearthis.at, many with a tracklist.', sampleReel: 'Test tape', sampleDesc: 'A 24-bit FLAC, a 320k MP3, a 1977 soundboard and Swiss radio. Hear the difference.', totalDuration: '{d} in total',
   g_Electronic: 'Electronic', 'g_Hip-Hop/Rap': 'Hip-hop', g_Ambient: 'Ambient', g_Jazz: 'Jazz', g_Classical: 'Classical', g_House: 'House', g_Techno: 'Techno', 'g_Lo-Fi': 'Lo-fi', g_Rock: 'Rock', g_Folk: 'Folk', g_Experimental: 'Experimental', g_Soundtrack: 'Soundtrack',
-  t_jazz: 'Jazz', t_classical: 'Classical', t_ambient: 'Ambient', t_electronic: 'Electronic', t_indie: 'Indie', t_chillout: 'Chillout', t_blues: 'Blues', 't_world music': 'World', t_soul: 'Soul', t_techno: 'Techno', t_piano: 'Piano', t_folk: 'Folk',
 
   topTracks: 'Top tracks', byYear: 'Concerts by year', byYearNote: 'The Live Music Archive has {n} recordings. Pick a year.', nightsN: '{n} {n|night|nights}, {m} {m|recording|recordings}', noShows: 'No recordings from {y}.', albumsLives: 'Albums and concerts', discography: 'Discography', discographyNote: 'Official releases, for reference. Most aren’t free to stream in full. Press one to look for it in the open sources.', neighbours: 'Similar artists', foundIn: 'Found in', officialPages: 'Official pages', elsewhere: 'Elsewhere', fromWikipedia: 'From Wikipedia (CC BY-SA)', readMore: 'Read more', readLess: 'Show less', born: 'born {y}', since: 'since {y}', mb_Person: 'Solo artist', mb_Group: 'Band', mb_Orchestra: 'Orchestra', mb_Choir: 'Choir', mb_Character: 'Character', mb_Other: 'Other',
   artistEmpty: 'The open sources have nothing by {name} yet.', searchName: 'Search {name}', keepAlbum: 'Keep', keptAlbum: 'Kept', source: 'Source', getTorrent: 'Get torrent', torrentHint: 'Download the whole item with a BitTorrent client, or drop the file back here to play it', magnet: 'Magnet link',
@@ -112,6 +111,7 @@ const en = {
   aboutP1: 'Bobine only lists music published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
 };
 
+Object.assign(zh, radio.zh); Object.assign(en, radio.en);
 const packs = { zh, en };
 let cur = 'zh';
 export const lang = () => cur;
