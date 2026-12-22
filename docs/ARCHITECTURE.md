@@ -82,13 +82,15 @@ The first version redrew one large SVG sixty times a second. Now it is drawn onc
 | Tape path | An SVG path in its own layer, redrawn only when a pack has visibly grown |
 | Waveform | Two canvases sliding against each other; nothing is repainted while playing |
 
-Measured in headless Chrome (1440 × 900 at 2×, software rendering, tape running), milliseconds of work per second:
+Measured in headless Chrome (1440 × 900 at 2×, software rendering, tape running, median of four alternating runs), in milliseconds of work per second. Both versions hold 60 frames a second there; the second one just has far less to do:
 
 | | version 1 | version 2 |
 | --- | --- | --- |
-| Rasterising | 462 | 2 |
-| Script | 62 | 18 |
-| Painting | 44 | 9 |
+| All browser processes together | 750 | 453 |
+| Rasterising | 497 | 2 |
+| Painting | 48 | 4 |
+| Main thread | 128 | 109 |
+| of which script | 24 | 7 |
 
 When nothing moves, the loop drops to seven checks a second; in a hidden tab, one.
 
