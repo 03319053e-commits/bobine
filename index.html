@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LYEqTdH9YNc4PEFGlfmdxg8PqIajS2I1LA9a2wwhkqE=' 'wasm-unsafe-eval' https://www.youtube.com https://w.soundcloud.com https://widget.mixcloud.com https://player.vimeo.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob: wss:; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://w.soundcloud.com https://player-widget.mixcloud.com https://player.vimeo.com https://open.spotify.com https://bandcamp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Bobine — 开盘机音乐播放器</title>
-  <meta name="description" content="一台蓝白开盘机风格的网页播放器：同时搜索 Audius、Internet Archive、Jamendo、Wikimedia Commons 和全球网络电台，按音质完整串流，歌单可以生成链接分享。">
+  <meta name="description" content="一台蓝白开盘机风格的网页播放器。从 17 个开放音源里搜索曲目、专辑、艺人、现场录音、混音、电台和视频音轨，按音质完整串流；也能打开链接、播客、播放列表和种子，歌单用一条链接就能分享。">
   <meta name="theme-color" content="#E6EBF4">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -12,99 +13,103 @@
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bobine — open-reel music player">
-  <meta property="og:description" content="Search open music sources, stream full tracks in FLAC, MP3 or Ogg, and share playlists as links.">
+  <meta property="og:description" content="Search the open music world, stream full tracks up to 24-bit FLAC, and share playlists as links.">
   <meta property="og:image" content="https://03319053e-commits.github.io/bobine/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
+  <script>try{var s=JSON.parse(localStorage.getItem('bobine.settings.v1')||'{}');if(s.lamp)document.documentElement.dataset.lamp='night'}catch(e){}</script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <script type="module" src="app/main.js"></script>
 </head>
 <body>
-  <div class="app">
-    <section class="console" data-i18n-aria="player" aria-label="播放器">
-      <div class="deck-wrap" id="deck-wrap">
-        <div class="deck" id="deck"></div>
-      </div>
-      <div class="now" id="now">
-        <div class="dymo" id="dymo"><span class="dymo-text" id="dymo-text">BOBINE</span></div>
+  <a class="skip" href="#q" data-t="searchLabel">搜索音乐</a>
+  <div class="app" id="app">
+    <section class="console" data-t-aria="player" aria-label="播放器">
+      <div class="deck-wrap"><div class="deck boot" id="deck"></div></div>
+      <div class="now">
+        <div class="now-top">
+          <div class="dymo" id="dymo"><span class="dymo-text" id="dymo-text">BOBINE</span></div>
+          <div class="now-acts">
+            <button type="button" class="icon-btn" id="now-like" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.2S2.4 9.9 2.4 6.1A2.9 2.9 0 018 4.9a2.9 2.9 0 015.6 1.2c0 3.8-5.6 7.1-5.6 7.1z"/></svg></button>
+            <button type="button" class="icon-btn" id="now-add" disabled data-t-aria="addToPlaylist" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+            <button type="button" class="icon-btn" id="now-share" disabled data-t-aria="share" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 8.2L3.6 9.6a2.4 2.4 0 003.4 3.4l1.4-1.4M11 7.8l1.4-1.4a2.4 2.4 0 00-3.4-3.4L7.6 4.4"/></svg></button>
+            <button type="button" class="icon-btn" id="console-btn" aria-haspopup="dialog" data-t-aria="console" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11M8 2.5v11M12 2.5v11"/><path class="f" d="M2.4 8.6h3.2v2.2H2.4zM6.4 4.4h3.2v2.2H6.4zM10.4 9.8h3.2V12h-3.2z"/></svg></button>
+            <button type="button" class="icon-btn" id="now-more" disabled aria-haspopup="menu" data-t-aria="more" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path class="f" d="M3.4 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM8 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM12.6 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z"/></svg></button>
+          </div>
+        </div>
         <div class="now-meta">
-          <p class="now-artist" id="now-artist" data-i18n="idleHint">选一首歌开始播放</p>
+          <p class="now-artist" id="now-artist" data-t="idleHint">选一首开始播放</p>
           <p class="now-from" id="now-from"></p>
         </div>
         <div class="timeline" id="timeline">
-          <span class="t-el" id="t-el">0:00</span>
-          <div class="strip">
-            <div class="strip-track"><div class="strip-fill" id="strip-fill"></div></div>
-            <input type="range" id="seek" min="0" max="1000" step="1" value="0" data-i18n-aria="seek" aria-label="播放进度" disabled>
+          <span class="num" id="t-el">0:00</span>
+          <div class="wave" id="wave">
+            <canvas class="w-base" aria-hidden="true"></canvas>
+            <div class="w-clip" aria-hidden="true"><canvas class="w-fill"></canvas></div>
+            <div class="w-loop" hidden></div>
+            <div class="w-marks" aria-hidden="true"></div>
+            <input type="range" id="seek" min="0" max="1000" step="1" value="0" disabled data-t-aria="seek" aria-label="播放进度">
+            <span class="w-tip num" id="wave-tip" aria-hidden="true"></span>
           </div>
-          <span class="t-rem" id="t-rem">–:––</span>
+          <span class="num t-rem" id="t-rem">–:––</span>
         </div>
-        <div class="now-row">
-          <div class="variants" id="variants" role="radiogroup" data-i18n-aria="quality" aria-label="音质"></div>
-          <div class="now-actions">
-            <button class="btn-quiet" id="now-add" type="button" disabled>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-              <span data-i18n="addToPlaylistBtn">加入歌单</span>
-            </button>
-            <button class="btn-quiet" id="now-share" type="button" disabled>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 8.2L3.6 9.6a2.4 2.4 0 003.4 3.4l1.4-1.4M11 7.8l1.4-1.4a2.4 2.4 0 00-3.4-3.4L7.6 4.4"/></svg>
-              <span data-i18n="share">分享</span>
-            </button>
-          </div>
-        </div>
+        <div class="variants" id="variants" role="radiogroup" data-t-aria="quality" aria-label="音质"></div>
       </div>
     </section>
 
     <main class="library" id="library">
       <header class="lib-top">
         <form class="search" id="search-form" role="search">
-          <label class="vh" for="q" data-i18n="searchLabel">搜索音乐</label>
           <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6L17 17"/></svg>
-          <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-i18n-placeholder="searchPlaceholder" placeholder="搜索曲目、艺人、专辑或电台">
-          <button type="submit" class="search-go" data-i18n="searchBtn">搜索</button>
+          <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" data-t-aria="searchLabel" aria-label="搜索音乐" data-t-ph="searchPlaceholder" placeholder="搜索音乐，或粘贴链接">
+          <button type="submit" class="btn search-go" data-t="search">搜索</button>
+          <ul class="suggest" id="suggest" role="listbox" data-t-aria="searchLabel" hidden></ul>
         </form>
         <div class="lib-tools">
-          <button type="button" class="tool" id="lang-btn" data-i18n="langSwitch" data-i18n-aria="langSwitchLabel">EN</button>
-          <button type="button" class="tool" id="about-btn" data-i18n="about">关于</button>
+          <button type="button" class="icon-btn" id="open-btn" data-t-aria="openPanel" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 12.4V4h3.7l1.4 1.6h6.1v1.6M2.4 12.4L4.6 7.2h10l-2.2 5.2z"/></svg></button>
+          <button type="button" class="icon-btn" id="settings-btn" data-t-aria="settings" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.9v1.9M8 12.2v1.9M1.9 8h1.9M12.2 8h1.9M3.7 3.7L5 5M11 11l1.3 1.3M12.3 3.7L11 5M5 11l-1.3 1.3"/></svg></button>
+          <button type="button" class="tool" id="lang-btn" data-t="langSwitch">EN</button>
         </div>
+        <div class="how">
+          <div class="range" id="range" role="radiogroup" data-t-aria="rangeLabel" aria-label="搜索范围">
+            <i class="range-ink" aria-hidden="true"></i>
+            <button type="button" role="radio" data-r="0" data-t="range_core" data-t-title="range_core_note">常用</button>
+            <button type="button" role="radio" data-r="1" data-t="range_extended" data-t-title="range_extended_note">扩展</button>
+            <button type="button" role="radio" data-r="2" data-t="range_deep" data-t-title="range_deep_note">深度爬取</button>
+          </div>
+          <button type="button" class="flip" id="lossless" aria-pressed="false" data-t-title="losslessTitle"><i class="bat" aria-hidden="true"></i><span data-t="losslessOnly">无损</span></button>
+          <button type="button" class="tool" id="sources" aria-haspopup="dialog" data-t="sourcesLabel">音源</button>
+        </div>
+        <nav class="tabs" id="tabs">
+          <a href="#/" data-tab="discover" data-t="discover">发现</a>
+          <a href="#q=" data-tab="search" data-t="search">搜索</a>
+          <a href="#/queue" data-tab="queue"><span data-t="queue">队列</span><span class="num" id="queue-count"></span></a>
+          <a href="#/library" data-tab="library" data-t="library">我的</a>
+          <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
+        </nav>
       </header>
-      <div class="filters" id="filters" role="group" data-i18n-aria="sourcesLabel" aria-label="音源"></div>
-      <nav class="tabs" role="tablist" id="tabs">
-        <button role="tab" id="tab-search" aria-controls="pane-search" aria-selected="true" data-tab="search"><span data-i18n="tabSearch">搜索</span></button>
-        <button role="tab" id="tab-queue" aria-controls="pane-queue" aria-selected="false" tabindex="-1" data-tab="queue"><span data-i18n="tabQueue">队列</span><span class="tab-count" id="queue-count"></span></button>
-        <button role="tab" id="tab-reels" aria-controls="pane-reels" aria-selected="false" tabindex="-1" data-tab="reels"><span data-i18n="tabReels">歌单</span><span class="tab-count" id="reels-count"></span></button>
-        <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
-      </nav>
-      <section class="pane" id="pane-search" role="tabpanel" aria-labelledby="tab-search"></section>
-      <section class="pane" id="pane-queue" role="tabpanel" aria-labelledby="tab-queue" hidden></section>
-      <section class="pane" id="pane-reels" role="tabpanel" aria-labelledby="tab-reels" hidden></section>
+      <h1 class="vh" id="page-name">Bobine</h1>
+      <div class="view" id="view" tabindex="-1"></div>
     </main>
   </div>
+
+  <section class="monitor" id="monitor" hidden data-t-aria="picture" aria-label="画面">
+    <div class="screen"><video id="film" playsinline hidden></video><div class="embed" id="embed" hidden></div></div>
+    <div class="monitor-bar"><span class="monitor-name" aria-hidden="true">BOBINE</span><span class="monitor-note" id="embed-note"></span>
+      <button type="button" class="icon-btn" id="monitor-size" data-t-aria="monitorSize" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3h3.5v3.5M6.5 13H3V9.5M13 3L9 7M3 13l4-4"/></svg></button>
+      <button type="button" class="icon-btn" id="monitor-close" data-t-aria="monitorClose" title=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+  </section>
 
   <div class="mini" id="mini" hidden>
     <span class="mini-reel" aria-hidden="true"></span>
     <button type="button" class="mini-title" id="mini-title"></button>
-    <button type="button" class="mini-btn" id="mini-play" data-i18n-aria="playBtn" aria-label="播放">
-      <svg viewBox="0 0 20 20" aria-hidden="true" class="i-play"><path d="M6 4l10 6-10 6z"/></svg>
-      <svg viewBox="0 0 20 20" aria-hidden="true" class="i-pause"><path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/></svg>
-    </button>
-    <button type="button" class="mini-btn" id="mini-next" data-i18n-aria="next" aria-label="下一首">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4l8 6-8 6zM11 4l8 6-8 6z"/></svg>
-    </button>
+    <button type="button" class="mini-btn" id="mini-play" data-t-aria="play" aria-label="播放"><svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M5 2.8l8.4 5.2L5 13.2z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+    <button type="button" class="mini-btn" id="mini-next" data-t-aria="next" aria-label="下一首"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.4l6 4.6-6 4.6zM8 3.4l6 4.6-6 4.6z"/></svg></button>
   </div>
 
-  <dialog class="about" id="about">
-    <div class="about-body">
-      <h2 data-i18n="aboutTitle">关于 Bobine</h2>
-      <p data-i18n="aboutP1"></p>
-      <p data-i18n="aboutP2"></p>
-      <p data-i18n="aboutP3"></p>
-      <p class="about-keys" data-i18n="aboutKeys"></p>
-      <p class="about-links"><a href="https://github.com/03319053e-commits/bobine" target="_blank" rel="noopener" data-i18n="aboutSource">源代码</a></p>
-      <form method="dialog"><button class="btn" data-i18n="close">关闭</button></form>
-    </div>
-  </dialog>
-
-  <div class="popover" id="popover" role="menu" hidden></div>
+  <dialog class="sheet" id="open" data-t-aria="openPanel"></dialog>
+  <dialog class="sheet" id="settings" data-t-aria="settings"></dialog>
+  <div class="veil" id="veil" hidden><i class="spin-reel static" aria-hidden="true"></i><p data-t="veil">松手，装带</p></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">Bobine needs JavaScript to play music. 需要开启 JavaScript 才能使用。</p></noscript>
 </body>

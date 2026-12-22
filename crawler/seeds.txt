@@ -1,0 +1,12 @@
+# What the crawler reads. One "kind address" per line.
+#   links        a page that lists artist sites; every outside link is tried
+#   faircamp     one artist or label site made with Faircamp
+#   feed         an album published as an RSS feed by its maker
+#   incompetech  Kevin MacLeod's catalogue
+# To have your own site added or removed, open an issue. A "Disallow" for
+# BobineCrawler in robots.txt also works, and is checked on every run.
+
+links https://simonrepp.com/faircamp/
+links https://faircamp.webr.ing/
+incompetech https://incompetech.com/music/royalty-free/pieces.json
+# feed https://example.com/my-album.xml

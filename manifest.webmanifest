@@ -1,7 +1,7 @@
 {
   "name": "Bobine",
   "short_name": "Bobine",
-  "description": "A blue-and-white open-reel music player for open music sources.",
+  "description": "A blue-and-white open-reel deck for the open music world.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
