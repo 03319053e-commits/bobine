@@ -100,6 +100,10 @@ Measured in headless Chrome (1440 × 900 at 2×, software rendering, tape runnin
 
 When nothing moves, the loop drops to seven checks a second; in a hidden tab, one.
 
+## Offline
+
+When `sw.js` installs, it walks from `index.html` along every import, stylesheet and font reference and stores what it finds, so one visit is enough for the app to open without a connection. App files are still checked against the server first on every visit. Change `CACHE` when you release.
+
 ## Storage and privacy
 
 Settings are in `localStorage`, so the first paint already knows them. Playlists, likes, history, the queue and offline tapes are in IndexedDB. Nothing is sent anywhere.

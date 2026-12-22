@@ -3,10 +3,30 @@
    2. Keep a copy of the app itself, so it opens without a connection.
    App files are always checked against the server first, so an update shows up on
    the next visit instead of waiting for a cache to expire. */
-const CACHE = 'bobine-app-4';
+const CACHE = 'bobine-app-5';
 const SCOPE = self.registration.scope;
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(stock().catch(() => {})); });
+
+/** Put the app on the shelf after the very first visit. Its files are found by following
+    the references from the start page, so there is no list to keep up to date. The big
+    index and the torrent library are left for when they are needed. */
+async function stock() {
+  const cache = await caches.open(CACHE);
+  const seen = new Set();
+  const LATER = /\/(data\/index\.json|vendor\/|docs\/|sw\.js)|og\.png$/;
+  const REF = /(?:from|import)\s*\(?\s*'(\.[^']+)'|new (?:URL|Worker)\(\s*(?:new URL\()?'([^']+)'|(?:href|src)="([^":#]+)"|url\(\s*["']?([^"')]+)/g;
+  const take = async (url) => {
+    if (seen.has(url) || !url.startsWith(SCOPE) || LATER.test(url)) return;
+    seen.add(url);
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const text = /\.(js|css)$/.test(url) || url === SCOPE ? await res.clone().text() : '';
+    await cache.put(url, res);
+    await Promise.all([...text.matchAll(REF)].map((m) => m[1] || m[2] || m[3] || m[4]).filter((r) => r && !/^(data|https?|blob|mailto):/.test(r)).map((r) => take(new URL(r, url).href.replace(/[?#].*$/, ''))));
+  };
+  await take(SCOPE);
+}
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('bobine-app') && k !== CACHE) await caches.delete(k);
   await self.clients.claim();

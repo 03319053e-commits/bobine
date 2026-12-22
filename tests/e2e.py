@@ -100,8 +100,8 @@ async def run(base):
         b = await p.chromium.launch(headless=True, args=['--autoplay-policy=no-user-gesture-required'], **kw)
         problems = []
 
-        async def fresh(**o):
-            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale='zh-CN', permissions=['clipboard-read', 'clipboard-write'], service_workers='block', **o)
+        async def fresh(sw='block', **o):
+            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale='zh-CN', permissions=['clipboard-read', 'clipboard-write'], service_workers=sw, **o)
             await c.route('**/*', fake); pg = await c.new_page()
             pg.on('pageerror', lambda e: problems.append(str(e)[:300]))
             pg.on('console', lambda m: problems.append(m.text[:300]) if 'Content Security Policy' in m.text or 'missing text' in m.text else None)
@@ -183,6 +183,11 @@ async def run(base):
         c3, p3 = await fresh(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); await p3.goto(base + '#q=tape'); await until(p3, "document.querySelectorAll('.results .row').length >= 3")
         check('nothing wider than the screen', await p3.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         await p3.tap('.results .row .row-hit'); check('the small bar appears', await until(p3, "!document.querySelector('#mini').hidden")); await c3.close()
+
+        print('offline')
+        c4, p4 = await fresh(sw='allow'); await p4.goto(base)
+        check('one visit is enough to keep the app', await until(p4, "caches.keys().then(async (k) => { const name = k.find((x) => x.startsWith('bobine')); if (!name) return false; const c = await caches.open(name); const n = (await c.keys()).map((r) => r.url); return !!navigator.serviceWorker.controller && n.length > 50 && ['app/core/session.js', 'app/ui/library.js', 'css/deck.css', 'data/known.json'].every((f) => n.some((u) => u.endsWith(f))); })", 12000))
+        await c4.set_offline(True); await p4.reload(); check('it opens without a connection', await until(p4, "!!bobine.router.current() && !!document.querySelector('.d-reel')")); await c4.close()
 
         check('no page errors, policy violations or missing words', not problems, problems[:4])
         await b.close()
