@@ -56,7 +56,7 @@ PAST = {'v': 1, 'made': '2026-12-23', 'sets': [{'id': 'sraa', 'name': 'Shortwave
     'places': [['Moscow', '莫斯科', 'RU', 55.75, 37.6, 0], ['New York City', '纽约', 'US', 40.7, -74, 1]],
     'rec': {'item': ['m77', 'm78', 'b89'], 'file': ['a.mp3', 'b.mp3', 'c.mp3'], 'title': ['Radio Moscow', 'Radio Moscow Mailbag', 'Fall of the Berlin Wall'], 'date': ['1977-12-23', '1978', '1989'], 'secs': [5, 5, 5], 'set': [0, 0, 0], 'kind': [0, 0, 1], 'lang': ['en', 'en', ''], 'place': [0, 0, -1]},
     'clocks': [{'id': 'dday', 'set': 1, 'date': '1944-06-06', 'place': 1, 'item': 'day44', 'parts': [[h * 60, 3600, f'Programme {h}', f'{h}.mp3'] for h in range(24)]}],
-    'stations': [{'id': 'wuvtfm', 'name': 'WUVT-FM', 'place': 1, 'langs': 'en', 'keep': 'hours', 'n': 900, 'from': '2020-01-01', 'to': '2025-12-31'}]}
+    'stations': [{'id': 'wuvtfm', 'name': 'WUVT-FM', 'place': 1, 'langs': 'en', 'keep': 'hours', 'n': 900, 'from': '2015-01-01', 'to': '2025-12-31'}]}
 
 
 async def fake(route):
@@ -94,7 +94,7 @@ async def fake(route):
         if u.path.startswith(('/download/m7', '/download/day44', '/download/WUVT')): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
         if u.path.startswith('/metadata/WUVT'): await js({'metadata': {'identifier': 'w', 'title': 'WUVT'}, 'files': [{'name': 'x.mp3', 'source': 'original', 'format': 'VBR MP3', 'length': '5'}]}); return
         if u.path == '/advancedsearch.php' and 'collection:wuvtfm' in q.get('q', ''):
-            d = re.findall(r'WUVTFM_(\d{8})_', q['q'])[1]; await js({'response': {'numFound': 24, 'docs': [{'identifier': f'WUVTFM_{d}_{h:02}00Z'} for h in range(24)]}}); return
+            d = re.findall(r'WUVTFM_(\d{8})', q['q'])[1]; await js({'response': {'numFound': 24, 'docs': [{'identifier': f'WUVTFM_{d}{h:02}' if d < '2017' else f'WUVTFM_{d}_{h:02}00Z'} for h in range(24)]}}); return
         if u.path == '/advancedsearch.php':
             s = q.get('q', ''); await js({'response': {'numFound': 1, 'docs': [] if 'mediatype:collection' in s or 'georgeblood' in s else [ITEM, RIP] if 'tape' in s or 'hiss' in s else [ITEM]}}); return
         if u.path == '/metadata/show77': await js(META); return
@@ -217,6 +217,8 @@ async def run(base):
         await page.click('.channel-page .acts .btn-quiet >> nth=0'); check('from the top', await until(page, "bobine.player.current()?.title === 'Programme 0' && bobine.player.engine.state === 'playing' && bobine.player.queue.items.length === 24"))
         await page.goto(base + '#/radio/station/wuvtfm?d=2025-03-04'); check('an archive opens on a day', await until(page, "document.querySelectorAll('.hour:not(:disabled)').length > 15"))
         await page.click('.hour:not(:disabled) >> nth=2'); check('an hour plays', await until(page, "/^WUVT-FM 2025-03-04/.test(bobine.player.current()?.title) && bobine.player.engine.state === 'playing' && !!document.querySelector('.hour.on')"), await st())
+
+        await page.goto(base + '#/radio/station/wuvtfm?d=2016-12-22'); check('older recordings go by the hour on the wall', await until(page, "document.querySelectorAll('.hour:not(:disabled)').length === 24 && document.querySelector('.hour').dataset.key === 'archive:WUVTFM_2016122200'"), await page.inner_text('#view'))
 
         print('playlists and sharing')
         await page.goto(base + '#/album/archive/show77'); await until(page, "document.querySelectorAll('.album .row, .page .row').length >= 2")

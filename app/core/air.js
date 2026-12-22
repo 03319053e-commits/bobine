@@ -255,18 +255,25 @@ const one = (v) => String([].concat(v ?? '')[0]);
 const FREE = 'licenseurl:(*creativecommons* OR *publicdomain*)';
 const cc = (u) => { const m = /licenses\/([a-z-]+)/.exec(u || ''); return m && m[1] !== 'publicdomain' ? `CC ${m[1].toUpperCase()}` : /publicdomain|zero/.test(u || '') ? 'Public domain' : null; };
 const next = (date) => new Date(Date.parse(`${date}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
-const HOURS = { wuvtfm: { pre: 'WUVTFM_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)Z?$/ }, 'Radio-VOA-Global-English': { pre: 'VOA_Global_English_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)\d\d$/, file: true, free: true }, 'Radio-VOA-Africa': { pre: 'VOA_Africa_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)\d\d$/, file: true, free: true } };
-/** One day, by the station's own calendar, of a channel that is recorded around the clock: [{ at (ms), date, hour, track }] */
-export async function pastDay({ id, date }, _e, signal) {
+// WUVT's names changed in April 2017: before that they carry the hour on the station's wall, since then Greenwich
+// time. Either way they follow from the hour, so they are known before the Archive has answered.
+const wuvt = (date) => { const ymd = date.replace(/-/g, ''); if (date < '2017-04-23') return Array.from({ length: 24 }, (_, i) => `WUVTFM_${ymd}${pad2(i)}`); const t0 = Date.parse(`${date}T00:00:00Z`); return Array.from({ length: 34 }, (_, i) => new Date(t0 + i * 36e5)).filter((t) => t < Date.now() - 54e5).map((t) => `WUVTFM_${t.toISOString().slice(0, 10).replace(/-/g, '')}_${pad2(t.getUTCHours())}00Z`); };
+const HOURS = { wuvtfm: { names: wuvt, pre: 'WUVTFM_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)Z?$/, wall: /_(\d{4})(\d\d)(\d\d)(\d\d)$/ }, 'Radio-VOA-Global-English': { pre: 'VOA_Global_English_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)\d\d$/, file: true, free: true }, 'Radio-VOA-Africa': { pre: 'VOA_Africa_', at: /_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)\d\d$/, file: true, free: true } };
+/** One day, by the station's own calendar, of a channel that is recorded around the clock: [{ date, hour, track }].
+ *  `quick` answers at once, from what the names must be; an hour or two of it may not exist. */
+export async function pastDay({ id, date, quick = false }, _e, signal) {
   const h = HOURS[id]; const j = await past(); const s = j.stations.find((x) => x.id === id); if (!h || !s) throw new Error('Not found');
   const p = j.places[s.place]; const tz = p?.tz || 'UTC'; const f = new Intl.DateTimeFormat('sv-SE', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-  const day = (d) => `${h.pre}${d.replace(/-/g, '')}_*`; const before = new Date(Date.parse(`${date}T00:00:00Z`) - 864e5).toISOString().slice(0, 10); // the clocks there and in Greenwich disagree about midnight
-  const { docs } = await search(`collection:${id} AND identifier:(${[before, date, next(date)].map(day).join(' OR ')})`, { rows: 90, sort: 'identifier asc', signal });
+  const day = (d) => `${h.pre}${d.replace(/-/g, '')}*`; const before = new Date(Date.parse(`${date}T00:00:00Z`) - 864e5).toISOString().slice(0, 10); // the clocks there and in Greenwich disagree about midnight
+  if (quick && !h.names) return [];
+  const { docs } = quick ? { docs: h.names(date).map((identifier) => ({ identifier })) } : await search(`collection:${id} AND identifier:(${[before, date, next(date)].map(day).join(' OR ')})`, { rows: 90, sort: 'identifier asc', signal });
+  const seen = new Set();
   return docs.map((d) => {
-    const m = h.at.exec(d.identifier); if (!m) return null; const at = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]); const [on, hour] = f.format(at).split(' '); if (on !== date) return null;
-    return { at, date: on, hour, track: { kind: 'show', key: `archive:${d.identifier}`, src: 'archive', id: d.identifier, title: `${s.name} ${on} ${hour}`, artist: [p?.en, p && land(p.cc)].filter(Boolean).join(', '), album: null, cc: p?.cc, tz: null, town: p ? { en: p.en, zh: p.zh } : null, langs: s.langs.split(' '), date: on, past: 'hour', duration: null, art: null, link: `${ARCHIVE}/details/${enc(d.identifier)}`, license: h.free ? 'Public domain' : null, origin: 'Internet Archive',
+    const m = h.at.exec(d.identifier); const w = !m && h.wall?.exec(d.identifier); if (!m && !w) return null;
+    const [on, hour] = m ? f.format(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])).split(' ') : [`${w[1]}-${w[2]}-${w[3]}`, `${w[4]}:00`]; if (on !== date || seen.has(hour)) return null; seen.add(hour);
+    return { date: on, hour, track: { kind: 'show', key: `archive:${d.identifier}`, src: 'archive', id: d.identifier, title: `${s.name} ${on} ${hour}`, artist: [p?.en, p && land(p.cc)].filter(Boolean).join(', '), album: null, cc: p?.cc, tz: null, town: p ? { en: p.en, zh: p.zh } : null, langs: s.langs.split(' '), date: on, past: 'hour', duration: null, art: null, link: `${ARCHIVE}/details/${enc(d.identifier)}`, license: h.free ? 'Public domain' : null, origin: 'Internet Archive',
       ...(h.file ? { variants: [{ id: 'mp3', codec: 'MP3', kbps: null, lossless: false, url: down(d.identifier, `${d.identifier}.mp3`), mime: 'audio/mpeg', cors: true }], dl: false } : { stub: true, variants: [] }) } };
-  }).filter(Boolean);
+  }).filter(Boolean).sort((a, b) => (a.hour < b.hour ? -1 : 1));
 }
 /** The programmes of a station, newest first, by year. */
 export async function pastShows({ id, year, page = 1 }, _e, signal) {

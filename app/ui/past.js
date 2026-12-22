@@ -162,10 +162,16 @@ export function keepPage(route) {
   let date = ''; let day = [];
   const localDate = (ms) => new Intl.DateTimeFormat('sv-SE', { timeZone: s.names?.tz || 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
   async function load(d) {
-    date = d; const my = ++turn; E.date.value = d; E.prev.disabled = d <= s.from; E.next.disabled = d >= s.to; note(`#/radio/station/${enc(id)}?d=${d}`); E.hours.replaceChildren(waiting(3));
-    let r; try { r = await call('pastDay', { id, date: d }); } catch { if (my === turn) E.hours.replaceChildren(message(t('loadFailed', { name: 'Internet Archive' }), { label: t('retry'), run: () => load(d) })); return null; } if (my !== turn) return null;
-    day = r; const cells = []; for (let k = 0; k < 24; k++) { const i = cover(k * 60); cells.push(h('button', { type: 'button', class: 'hour num', dataset: { key: i < 0 ? '' : r[i].track.key }, disabled: i < 0, 'aria-label': t('playHour', { time: `${pad2(k)}:00` }), onclick: () => play(i, k * 60) }, `${pad2(k)}`, h('small', null, ':00'))); }
-    E.hours.replaceChildren(r.length ? h('div', { class: 'hours' }, cells) : message(t('noTapeThatDay'))); light(); return r;
+    date = d; const my = ++turn; E.at = d; E.date.value = d; E.prev.disabled = d <= s.from; E.next.disabled = d >= s.to; note(`#/radio/station/${enc(id)}?d=${d}`); E.hours.replaceChildren(waiting(3)); day = [];
+    const cells = Array.from({ length: 24 }, (_, k) => h('button', { type: 'button', class: 'hour num', 'aria-label': t('playHour', { time: `${pad2(k)}:00` }), onclick: () => play(cover(k * 60), k * 60) }, pad2(k), h('small', null, ':00')));
+    const draw = (r) => {
+      day = r; if (!r.length) { E.hours.replaceChildren(message(t('noTapeThatDay'))); return; }
+      cells.forEach((b, k) => { const i = cover(k * 60); b.disabled = i < 0; b.dataset.key = i < 0 ? '' : r[i].track.key; }); if (!cells[0].isConnected) E.hours.replaceChildren(h('div', { class: 'hours' }, cells)); light();
+    };
+    // The Archive's search can take twenty seconds. Where the names are predictable there is no need to wait for it.
+    const soon = await call('pastDay', { id, date: d, quick: true }).catch(() => []); if (my !== turn) return null; if (soon.length) draw(soon);
+    const sure = call('pastDay', { id, date: d }).then((r) => { if (my === turn) draw(r); return r; }, () => { if (my === turn && !soon.length) E.hours.replaceChildren(message(t('loadFailed', { name: 'Internet Archive' }), { label: t('retry'), run: () => load(d) })); return null; });
+    const r = soon.length ? soon : await sure; return my === turn ? r : null;
   }
   /** The hours of the tape that is playing. */
   const light = () => { const k = player.current()?.key; E.hours?.querySelectorAll('.hour').forEach((b) => b.classList.toggle('on', !!k && b.dataset.key === k)); };
@@ -180,24 +186,28 @@ export function keepPage(route) {
     const now = new Date().getFullYear(); const spans = []; for (let y = 1; y <= 25; y++) { const d = localDate(back(y).getTime()); if (d >= s.from && d <= s.to) spans.push(y); }
     frame(section(t('thisMoment'), h('div', { class: 'chips' }, spans.map((y) => h('button', { type: 'button', class: 'chip', onclick: () => then(y) }, t('yearsAgo', { n: y }), h('span', { class: 'dim num' }, String(now - y))))), { note: t('thisMomentNote') }),
       section(t('byDate'), h('div', null, h('div', { class: 'day-pick' }, E.prev, E.date, E.next), E.hours), { note: t('stationTime') }));
-    const d0 = q.get('d'); load(d0 && d0 >= s.from && d0 <= s.to ? d0 : spans.length ? localDate(back(spans[0]).getTime()) : s.to);
+    E.go = load; const d0 = q.get('d'); load(d0 && d0 >= s.from && d0 <= s.to ? d0 : spans.length ? localDate(back(spans[0]).getTime()) : s.to);
   }
 
   // Programmes, by year.
   function showsPage() {
     const y0 = +s.from.slice(0, 4); const y1 = +s.to.slice(0, 4); const slot = h('div', { class: 'slot' }); const ruler = h('div', { class: 'ruler', role: 'group', 'aria-label': t('yearScale') }); const years = []; for (let y = y1; y >= Math.max(y0, y1 - 60); y--) years.push(y);
     const load2 = async (y, page = 1, into = null) => {
-      const my = ++turn; for (const b of ruler.children) b.setAttribute('aria-pressed', String(+b.dataset.y === y)); if (!into) { note(`#/radio/station/${enc(id)}?y=${y}`); slot.replaceChildren(waiting(6)); }
+      const my = ++turn; E.at = String(y); for (const b of ruler.children) b.setAttribute('aria-pressed', String(+b.dataset.y === y)); if (!into) { note(`#/radio/station/${enc(id)}?y=${y}`); slot.replaceChildren(waiting(6)); }
       let r; try { r = await call('pastShows', { id, year: y, page }); } catch { if (my === turn) slot.replaceChildren(message(t('loadFailed', { name: 'Internet Archive' }), { label: t('retry'), run: () => load2(y) })); return; } if (my !== turn) return;
       if (into) into.append(...rows(r.list, { place: false, tongue: false }).children); else { into = rows(r.list, { place: false, tongue: false }); slot.replaceChildren(r.list.length ? h('div', { class: 'cols' }, into) : message(t('nothingThatYear'))); }
       slot.querySelector('.more-foot')?.remove(); if (r.more) slot.append(h('div', { class: 'more-foot' }, btn(t('moreRecordings'), { class: 'ghost', onclick: () => load2(y, page + 1, into) }))); markPlaying();
     };
     ruler.append(...years.map((y) => h('button', { type: 'button', class: `yr${y % 5 === 0 ? ' five' : ''}`, dataset: { y }, 'aria-pressed': 'false', onclick: () => load2(y) }, String(y))));
-    frame(section(t('byYear'), h('div', null, ruler, slot))); load2(+q.get('y') || y1);
+    E.go = (v) => load2(+v); frame(section(t('byYear'), h('div', null, ruler, slot))); load2(+q.get('y') || y1);
   }
   async function draw() { let w; try { w = await openPast(); } catch { el.replaceChildren(message(t('radioFailed'), { label: t('retry'), run: draw })); return; } s = w.stations.find((x) => x.id === id); if (!s) { go('#/radio/past', { replace: true }); return; } const p = w.names.find((n) => n[0] === s.town?.en && n[2] === s.town?.cc); s = { ...s, cc: s.town?.cc, names: { tz: p?.[3] } }; pg.title = s.name; if (s.keep === 'hours') hoursPage(); else showsPage(); }
   player.bus.addEventListener('track', light);
-  const pg = { el, tab: 'radio', title: '', relabel: draw, dispose() { turn++; player.bus.removeEventListener('track', light); } };
+  const pg = {
+    el, tab: 'radio', title: '', relabel: draw,
+    show(r) { const v = r.query?.get(s?.keep === 'hours' ? 'd' : 'y'); if (E.go && v && v !== E.at && v >= s.from.slice(0, v.length) && v <= s.to) E.go(v); }, // another day of a page that is already here
+    dispose() { turn++; player.bus.removeEventListener('track', light); },
+  };
   draw();
   return pg;
 }
