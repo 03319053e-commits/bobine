@@ -174,6 +174,14 @@ export const ZH_COMPOSERS = Object.fromEntries(COMPOSERS.flatMap((c) => c.typed.
 /** A work of this composer by its Chinese name: 月光 → "Clair de Lune" for Debussy. */
 export const workOf = (c, zh) => c.works.find((w) => { const k = w.zh.replace(/[\s“”]/g, ''); return k === zh || (zh.length > 1 && k.includes(zh)); })?.en || null;
 
+/** Is this the composer's music? "Enrico Caruso, Puccini" is; a folk song by the Chopin Conservatory Quintette is not. */
+export function isBy(item, c) {
+  const names = c.typed.map(norm);
+  const text = ` ${norm(`${item.title || ''} ${item.album || ''}`)} `;
+  if (names.some((n) => text.includes(` ${n} `))) return true;
+  return String(item.artist || '').split(/\s*[,;/&|]\s*| and | - /).some((p) => { const n = norm(p); return names.includes(n) || names.includes(n.split(' ').pop()) && n.split(' ').length <= 4; });
+}
+
 // ---- ranking ---------------------------------------------------------------------
 
 const PIECE = /\b(bwv|kv|k\.?\s?\d{2,3}|op(us)?\.?\s?\d+|hob|rv\.?\s?\d+|d\.?\s?\d{3}|woo|sonat\w*|suites?|fug(ue|a|e)s?|prelud\w*|pr[ée]lude\w*|concert(o|i|os)|symphon\w*|sinfoni\w*|arias?|cantata\w*|partita\w*|toccata\w*|nocturn\w*|[ée]tudes?|waltz\w*|valses?|mazurk\w*|ballades?|quartet\w*|quintet\w*|trio|variation\w*|variatio|mass|requiem|minuet|menuet|gavotte|sarabande|allemande|courante|gigue|choral\w*|scherzo|rondo|impromptu\w*|overture|ouverture|polonaise|rhapsod\w*|lieder|caprice\w*|adagio|allegro|andante|largo|presto|invention\w*|bagatelle\w*|chaconne|passacaglia|gymnop\w*|gnossienne\w*|arabesque\w*|in [a-h](\s?[-♭♯]?\s?(flat|sharp))?\s?(major|minor|moll|dur))\b/i;

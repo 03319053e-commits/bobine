@@ -1,12 +1,12 @@
 // Everything the page can ask for. Runs inside the worker (or on the page if
 // workers are unavailable). Each call is `handler(args, emit, signal)`.
 import { getJSON, getText, getBytes, isAbort } from './http.js';
-import { norm, matchScore } from './text.js';
+import { norm } from './text.js';
 import { uniqBy } from './util.js';
 import { Session } from './session.js';
 import { ArtistPool, Pool, scoreItem } from './rank.js';
 import { enrichArtist, wikipediaByTitle } from './enrich.js';
-import { COMPOSERS, composerOf, pieceBonus } from './composers.js';
+import { COMPOSERS, composerOf, isBy, pieceBonus } from './composers.js';
 import { translate } from './lang.js';
 import { knownArtists } from './trust.js';
 import { recognise, mediaFrom, fileTrack } from './links.js';
@@ -43,7 +43,7 @@ async function performances(c, signal, emit) {
   await Promise.allSettled(SOURCES.filter((s) => HOLDINGS.includes(s.id)).flatMap((s) => (['funkwhale', 'openverse', 'commons'].includes(s.id) ? [c.name, c.short] : [c.short]).map(async (q) => {
     const r = await s.search(q, { signal, range: 1 });
     for (const [pool, list] of [[tracks, r.tracks], [albums, r.albums]]) (list || []).forEach((x, i) => {
-      if (matchScore(c.short, x.title, x.artist, x.album || '') < 0.3) return;
+      if (!isBy(x, c)) return;
       const s2 = scoreItem(x, queries, i, list.length); s2.score += pieceBonus(x, c); pool.add(x, s2);
     });
     emit({ recordings: { tracks: tracks.list(120), albums: albums.list(120) } });

@@ -15,7 +15,7 @@ import { scanPage, rowsToTracks, feedAlbum } from '../app/core/api.js';
 import { SOURCES } from '../app/core/sources/index.js';
 import { SOURCE_INFO } from '../app/core/sources/info.js';
 import { isRip, isMasked, namesKnown, titledKnown, trustItem, trustEpisode } from '../app/core/trust.js';
-import { COMPOSERS, composerOf, composerIn, formOf, pieceBonus } from '../app/core/composers.js';
+import { COMPOSERS, composerOf, composerIn, formOf, isBy, pieceBonus } from '../app/core/composers.js';
 import { translateLocal } from '../app/core/lang.js';
 import { readFileSync } from 'node:fs';
 import { parseRobots, allowed } from '../crawler/polite.mjs';
@@ -241,6 +241,12 @@ test('Chinese titles are looked up under their usual names', () => {
   for (const [q, want] of Object.entries(is)) assert.equal(translateLocal(q), want, q);
   for (const q of ['周杰伦', '小宇宙', '夏日时光', 'Chopin']) assert.equal(translateLocal(q), null, q);
   assert.equal(formOf('第二十一钢琴协奏曲'), 'Piano Concerto 21'); assert.equal(formOf('十二首练习曲'), 'Etude');
+});
+
+test('music by a composer, not by an ensemble named after one', () => {
+  const chopin = composerOf('Chopin'); const by = (title, artist, album) => isBy({ title, artist, album }, chopin);
+  assert.ok(by('Nocturne in E flat', 'Mischa Elman, Chopin') && by('Etudes', 'F. Chopin') && by('Prelude No. 4', 'Aaron Dunn', 'The Complete Chopin Collection') && by('Valse', 'Frédéric Chopin; Alfred Cortot'));
+  assert.ok(!by('Idzie Maciek, Idzie', 'Chopin Conservatory Quintette') && !by('Na Wawel', 'Chopin Male Quartet'));
 });
 
 test('for a composer, a piece beats a beat', () => {
