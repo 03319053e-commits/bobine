@@ -5,6 +5,7 @@
 //   node crawler/known.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { norm } from '../app/core/text.js';
+import { COMPOSERS } from '../app/core/composers.js';
 import { AGENT } from './polite.mjs';
 
 const RANGES = ['all_time', 'year', 'half_yearly', 'quarter', 'month', 'this_year'];
@@ -30,6 +31,7 @@ for (const range of RANGES) {
 }
 for (const line of (await readFile(new URL('known-extra.txt', import.meta.url), 'utf8')).split('\n')) if (line && !line.startsWith('#')) for (const n of line.split(/[,，、]/)) names.add(norm(n));
 for (const f of FREE) names.delete(f);
+for (const c of COMPOSERS) for (const n of c.typed) names.delete(norm(n)); // nobody has Bach under contract
 names.delete('');
 const list = [...names].filter((n) => n.length > 1 && !['various artists', 'unknown artist', 'unknown', 'traditional'].includes(n)).sort();
 await writeFile(new URL('../data/known.json', import.meta.url), JSON.stringify({ source: 'ListenBrainz sitewide statistics (CC0) and crawler/known-extra.txt', names: list }));

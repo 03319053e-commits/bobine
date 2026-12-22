@@ -16,6 +16,7 @@ import { albumPage, flyCover } from './ui/album.js';
 import { libraryPage, playlistPage, queuePage } from './ui/library.js';
 import { initOpen, openUrl, drawOpen } from './ui/open.js';
 import { initSettings, drawSettings } from './ui/settings.js';
+import { composersPage } from './ui/composers.js';
 
 const { engine, bus } = player;
 setLang(detect(settings.lang));
@@ -69,7 +70,7 @@ bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sam
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage })) router.define(name, make);
+for (const [name, make] of Object.entries({ discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage })) router.define(name, make);
 
 let lastSearch = null;
 function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }

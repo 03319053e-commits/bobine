@@ -1,11 +1,12 @@
 // Everything the page can ask for. Runs inside the worker (or on the page if
 // workers are unavailable). Each call is `handler(args, emit, signal)`.
 import { getJSON, getText, getBytes, isAbort } from './http.js';
-import { norm } from './text.js';
+import { norm, matchScore } from './text.js';
 import { uniqBy } from './util.js';
 import { Session } from './session.js';
-import { ArtistPool, scoreItem } from './rank.js';
-import { enrichArtist } from './enrich.js';
+import { ArtistPool, Pool, scoreItem } from './rank.js';
+import { enrichArtist, wikipediaByTitle } from './enrich.js';
+import { COMPOSERS, composerOf, pieceBonus } from './composers.js';
 import { translate } from './lang.js';
 import { knownArtists } from './trust.js';
 import { recognise, mediaFrom, fileTrack } from './links.js';
@@ -22,7 +23,7 @@ let session = null;
 async function findRefs(name, known, signal, emit) {
   const pool = new ArtistPool();
   // For a famous name, an account that merely has the same name proves nothing.
-  const famous = (await knownArtists()).has(norm(name));
+  const famous = !!composerOf(name) || (await knownArtists()).has(norm(name));
   const sure = (a) => !famous || a.verified || a.refs.some((r) => /^c:/.test(r.id));
   const srcs = SOURCES.filter((s) => s.types.includes('artists') && s.range <= 2);
   await Promise.allSettled(srcs.map(async (s) => {
@@ -32,6 +33,21 @@ async function findRefs(name, known, signal, emit) {
     if (fresh.length) { known.push(...fresh); emit(fresh); }
   }));
   return pool.best()?.item || null;
+}
+
+/** A composer has no account anywhere: gather performances from the catalogues that hold them. */
+const HOLDINGS = ['archive', 'commons', 'funkwhale', 'openverse', 'loc', 'indie'];
+async function performances(c, signal, emit) {
+  const tracks = new Pool(); const albums = new Pool(); const queries = [{ q: c.name, w: 1 }, { q: c.short, w: 0.97 }];
+  for (const p of [tracks, albums]) p.setCap(0.66);
+  await Promise.allSettled(SOURCES.filter((s) => HOLDINGS.includes(s.id)).flatMap((s) => (['funkwhale', 'openverse', 'commons'].includes(s.id) ? [c.name, c.short] : [c.short]).map(async (q) => {
+    const r = await s.search(q, { signal, range: 1 });
+    for (const [pool, list] of [[tracks, r.tracks], [albums, r.albums]]) (list || []).forEach((x, i) => {
+      if (matchScore(c.short, x.title, x.artist, x.album || '') < 0.3) return;
+      const s2 = scoreItem(x, queries, i, list.length); s2.score += pieceBonus(x, c); pool.add(x, s2);
+    });
+    emit({ recordings: { tracks: tracks.list(120), albums: albums.list(120) } });
+  })));
 }
 
 async function fetchList(url, signal) {
@@ -88,6 +104,8 @@ export const handlers = {
   async searchCancel() { session?.abort(); session = null; },
 
   async artist({ name, refs = [], lang }, emit, signal) {
+    const c = composerOf(name);
+    if (c) emit({ about: { composer: { zh: c.zh, short: c.short, from: c.from, to: c.to, works: c.works } } });
     const known = refs.slice();
     const pull = async (ref) => {
       const ad = adapterFor(ref.src);
@@ -97,7 +115,9 @@ export const handlers = {
     await Promise.all([
       ...refs.map(pull),
       findRefs(name, known, signal, (fresh) => fresh.forEach((r) => pull(r))).catch(() => null),
-      enrichArtist(name, { lang, signal, emit: (x) => emit({ about: x }) }).catch(() => emit({ about: { info: null } })),
+      enrichArtist(c?.name || name, { lang, signal, bio: !c, emit: (x) => emit({ about: x }) }).catch(() => emit({ about: { info: null } })),
+      c && performances(c, signal, emit),
+      c && wikipediaByTitle(c.name, lang, { signal }).then((w) => w && emit({ about: { wiki: w } })).catch(() => {}),
     ]);
     // Refs discovered late are still loading; wait for the network to go quiet.
     await new Promise((r) => setTimeout(r, 50));
@@ -148,6 +168,7 @@ export const handlers = {
       case 'radio': return radio.byTag(arg, { signal });
       case 'wavlake': return wavlake.top({ signal });
       case 'indie': return indie.sample(arg || 18);
+      case 'composers': return COMPOSERS.map(({ name, short, zh, born, from, to }) => ({ name, short, zh, born, from, to }));
       default: throw new Error('Unknown section');
     }
   },

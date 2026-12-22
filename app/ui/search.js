@@ -1,7 +1,7 @@
 // Search: one ranked answer from every source, growing as they reply. Tabs narrow
 // it to tracks, albums, artists and so on; the bar on top shows who is being asked.
 import { $, h, icon, iconBtn, btn, sync, narrow } from './dom.js';
-import { t, compact } from '../i18n.js';
+import { t, compact, lang } from '../i18n.js';
 import { call } from '../client.js';
 import { settings, saveSettings, recent, likes, playlists, history as heard } from '../store.js';
 import { hasLossless } from '../core/quality.js';
@@ -12,6 +12,7 @@ import * as player from '../player.js';
 import { trackRow, postRow, albumTile, artistTile, shelf, section, message, waiting, artImg, boxArt, artistHref, albumHref, albumBadge, playAlbum, popover, toggleFollow, markPlaying, toast } from './parts.js';
 import { go, note, current, forget } from './router.js';
 import { follows } from '../store.js';
+import { composerName } from './composers.js';
 
 const TYPES = ['tracks', 'albums', 'artists', 'playlists', 'stations', 'shows', 'videos', 'posts'];
 const RANGES = ['core', 'extended', 'deep'];
@@ -95,7 +96,7 @@ class SearchPage {
     const say = phase === 'search' ? t('asking', { done, all: list.length, n: count })
       : phase === 'crawl' ? t('crawling', { hosts: net.hosts, requests: net.requests, queued: net.queued, n: count })
         : t('found', { n: count, hosts: net.hosts });
-    const full = `${say}${alt ? ` ${t('alsoSearched', { q: alt })}` : ''}`;
+    const full = `${say}${alt ? `${lang() === 'zh' ? '。' : '. '}${t('alsoSearched', { q: alt })}` : ''}`;
     if (this.say.textContent !== full) this.say.textContent = full;
     this.stopBtn.hidden = phase !== 'crawl';
     this.wideBtn.hidden = phase !== 'done' || this.range >= 2;
@@ -145,6 +146,7 @@ class SearchPage {
       parts.empty = h('div'); this.body.append(parts.empty);
     }
     this.renderBest(best);
+    if (this.playAny) this.playAny.disabled = !this.list('tracks').length && !this.list('albums').length;
     let any = false;
     for (const type of TYPES) {
       const p = parts[type]; const list = this.list(type);
@@ -170,10 +172,12 @@ class SearchPage {
 
   renderBest(b) {
     const slot = this.boxes.best;
-    const sig = `${b?.key || ''}${b?.refs?.length || ''}${b?.famous ? '!' : ''}`;
+    const sig = `${b?.key || ''}${b?.refs?.length || ''}${b?.famous ? '!' : ''}${b?.composer ? b.art || '-' : ''}`;
     if (sig === slot.key) return;
     slot.key = sig;
     if (!b) { slot.replaceChildren(); return; }
+    // For a composer, records matter more than accounts that share the name.
+    if (b.composer) { slot.replaceChildren(this.composerCard(b)); this.body.insertBefore(this.boxes.albums.sec, this.boxes.artists.sec); return; }
     const person = b.kind === 'artist';
     const facts = person ? [b.role === 'label' ? t('label') : null, b.followers ? t('followersN', { n: compact(b.followers) }) : null, b.count ? t(b.refs.some((r) => /^c:/.test(r.id)) ? 'recordingsN' : 'worksN', { n: compact(b.count) }) : null, b.loc] : [b.artist, b.date, b.count ? t('tracksN', { n: b.count }) : null];
     slot.replaceChildren(h('section', { class: 'best', 'aria-label': t('bestMatch') },
@@ -181,6 +185,16 @@ class SearchPage {
       h('div', { class: 'best-text' }, h('a', { class: 'best-name', href: person ? artistHref(b) : albumHref(b) }, b.name || b.title), h('p', { class: 'facts' }, facts.filter(Boolean).map((f) => h('span', null, f)), person ? null : albumBadge(b)), b.famous ? h('p', { class: 'best-note' }, t('famousNote')) : h('p', { class: 'facts dim' }, (b.origins || [b.origin]).filter(Boolean).map((o) => h('span', null, o)))),
       h('div', { class: 'best-acts' }, b.famous ? h('a', { class: 'btn', href: artistHref(b) }, icon('user'), h('span', null, t('goArtist'))) : person ? btn(t('playTop'), { onclick: () => playArtist(b) }, 'play') : btn(t('playAll'), { onclick: () => playAlbum(b) }, 'play'),
         person ? h('button', { type: 'button', class: 'btn-quiet', onclick: (e) => { const on = toggleFollow(b); e.currentTarget.textContent = t(on ? 'following' : 'follow'); } }, t(follows.has(b.key) ? 'following' : 'follow')) : null)));
+  }
+
+  /** A composer: who, when, and the works to start from. */
+  composerCard(b) {
+    const c = b.composer; const zh = lang() === 'zh'; const href = artistHref(b);
+    return h('section', { class: 'best', 'aria-label': t('bestMatch') }, h('div', { class: 'face-art' }, artImg(b)),
+      h('div', { class: 'best-text' }, h('a', { class: 'best-name', href }, composerName({ ...c, name: b.name })), h('p', { class: 'facts' }, zh && c.zh ? h('span', null, b.name) : null, h('span', { class: 'num' }, `${c.from}–${c.to}`), h('span', null, t('composer'))),
+        h('p', { class: 'links' }, c.works.slice(0, 5).map((w) => h('a', { href: workHref(c, w), title: w.full }, zh ? w.zh : w.full)), h('a', { class: 'dim', href }, t('worksAndTakes')))),
+      h('div', { class: 'best-acts' }, this.playAny = btn(t('playTop'), { disabled: true, onclick: () => { player.engine.unlock(); const l = this.list('tracks'); if (l.length) player.playList(l, 0, { from: { title: b.name, href } }); else if (this.list('albums').length) playAlbum(this.list('albums')[0]); } }, 'play'),
+        h('button', { type: 'button', class: 'btn-quiet', onclick: (e) => { const on = toggleFollow(b); e.currentTarget.textContent = t(on ? 'following' : 'follow'); } }, t(follows.has(b.key) ? 'following' : 'follow'))));
   }
 
   // ---- one kind --------------------------------------------------------------------------------
@@ -218,6 +232,7 @@ class SearchPage {
   dispose() { this.io.disconnect(); if (live === this) { live = null; call('searchCancel').catch(() => {}); } }
 }
 
+export const workHref = (c, w) => `#q=${encodeURIComponent(`${c.short} ${w.en}`)}`;
 /** Keep the rows somebody is looking at; only fill the empty places. */
 function keepTop(box, show, all) {
   const byKey = new Map(all.map((x) => [x.key, x]));

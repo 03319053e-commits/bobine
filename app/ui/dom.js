@@ -44,6 +44,8 @@ export const svg = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true">${P[na
 const tpl = {};
 export function icon(name) { if (!tpl[name]) { tpl[name] = document.createElement('template'); tpl[name].innerHTML = svg(name); } return tpl[name].content.firstChild.cloneNode(true); }
 
+/** Our own drawings only: the text goes in as markup. */
+export const svgOf = (text) => { const x = document.createElement('template'); x.innerHTML = text; return x.content.firstChild; };
 export const iconBtn = (name, label, props = {}) => h('button', { type: 'button', 'aria-label': label, title: label, ...props, class: `icon-btn ${props.class || ''}` }, icon(name));
 export const quiet = (label, props = {}, ico = null) => h('button', { type: 'button', ...props, class: `btn-quiet ${props.class || ''}` }, ico && icon(ico), h('span', null, label));
 export const btn = (label, props = {}, ico = null) => h('button', { type: 'button', ...props, class: `btn ${props.class || ''}` }, ico && icon(ico), h('span', null, label));

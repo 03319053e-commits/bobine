@@ -1,7 +1,7 @@
 // Unit tests: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchScore, norm, coreTitle, stripHtml } from '../app/core/text.js';
+import { matchScore, norm, coreTitle, stripHtml, isGenre } from '../app/core/text.js';
 import { rankVariants, badgeText, hasLossless } from '../app/core/quality.js';
 import { chaptersFrom, parseM3U, parsePLS, parseXSPF, parseFeed, parseTorrent, parseMagnet, seedUrl } from '../app/core/formats.js';
 import { recognise, mediaFrom, urlsIn } from '../app/core/links.js';
@@ -14,7 +14,9 @@ import { filesToVariants } from '../app/core/sources/peertube.js';
 import { scanPage, rowsToTracks, feedAlbum } from '../app/core/api.js';
 import { SOURCES } from '../app/core/sources/index.js';
 import { SOURCE_INFO } from '../app/core/sources/info.js';
-import { isRip, namesKnown, titledKnown, trustItem } from '../app/core/trust.js';
+import { isRip, isMasked, namesKnown, titledKnown, trustItem, trustEpisode } from '../app/core/trust.js';
+import { COMPOSERS, composerOf, composerIn, formOf, pieceBonus } from '../app/core/composers.js';
+import { translateLocal } from '../app/core/lang.js';
 import { readFileSync } from 'node:fs';
 import { parseRobots, allowed } from '../crawler/polite.mjs';
 import { parseRelease, releaseLinks, licence, siteName } from '../crawler/faircamp.mjs';
@@ -29,6 +31,7 @@ test('text matching', () => {
   assert.ok(matchScore('grateful dead', 'Grateful Dead') >= 0.99);
   assert.ok(matchScore('bach cello', 'Cello Suite No. 1', 'J. S. Bach') > 0.6);
   assert.ok(matchScore('bach cello', 'Lofi beats', 'Someone') < 0.2);
+  assert.ok(isGenre('lofi') && isGenre('Lo-Fi') && isGenre('jazz') && !isGenre('Miles Davis') && !isGenre('Beethoven Symphony 5'));
   assert.equal(coreTitle('Blue in Green (Remastered 2015)'), coreTitle('Blue In Green'));
   assert.equal(stripHtml('<p>a &amp; b<br>c</p>').replace(/\s+/g, ' ').trim(), 'a & b c');
 });
@@ -209,6 +212,49 @@ test('commercial albums labelled "public domain" by a stranger are left out', ()
 });
 
 // ---- crawler --------------------------------------------------------------------------------
+const KNOWN = () => new Set(JSON.parse(readFileSync(new URL('../data/known.json', import.meta.url))).names);
+test('podcasts: talk about stars stays, their re-uploaded songs do not', () => {
+  const known = KNOWN(); const ep = (title, artist, min) => trustEpisode({ title, artist, duration: min && min * 60 }, known);
+  // Real entries of the public directory, December 2026.
+  for (const [t, a, m] of [['周̤̮杰̤̮伦̤̮-晴̤̮天̤̮', '2024 -2025抖音快手播放量破亿爆火音乐歌曲', 4.5], ['林̦̒俊̦̒杰̦̒༓那̦̒些̦̒你̦̒很̦̒冒̦̒险̦̒的̦̒梦̦̒༓', '某节目', 4.1], ['陈奕迅-十面埋伏', '经典粤语歌曲800首', 3.9], ['王菲 - 千里共婵娟', '节目', 4.3], ['林俊杰江南', '节目', 4.5],
+    ['《她说》林俊杰：他静悄悄的来过', '音乐记事本|一首歌一个故事', 5.2], ['邓紫棋55首经典歌曲精选', '百听不厌经典流行歌曲', 217], ['宮崎駿×久石讓 音樂集', 'TYM Music Station', 71], ['2 正2', '宫崎骏＆久石让', 58], ['Daft Punk - Alive 2007', 'Tapes', 5]]) assert.equal(ep(t, a, m), false, t);
+  for (const [t, a, m] of [['Vol.037 话港乐 | 时代歌者，陈奕迅', '猫鼠游戏播客', 113], ['王菲的这些“大歌”，唱的是人间诗行', '亲爱的音乐', 44], ['第67期 单曲赏析：细说久石让的《那个夏天》', '电影留声机', 6.8], ['Kind of Blue – Miles Davis', 'You’ll Hear It', 86], ['Daft Punk - One More Time (Jay Harlin Remix)', 'Just Play Radio', 2.3], ['Space Night Ambient', 'Space Night', 33],
+    ['Session 442 - DJ Naid - Best of 2026', 'MZANSI DEEP', 64], ['Premiere: Kunterweiß ‒ Metamorphosis', 'Deep House Moscow', 7]]) assert.equal(ep(t, a, m), true, t);
+  assert.ok(isMasked('周̤̮杰̤̮伦̤̮') && !isMasked('ガラスの夜') && !isMasked('Sigur Rós') && !isMasked('Việt Nam') && !isMasked('周杰伦\u200b'));
+});
+
+test('composers: found under every name, and never treated as under contract', () => {
+  for (const q of ['巴赫', 'バッハ', '바흐', 'bach', 'J.S. Bach', 'Johann Sebastian Bach']) assert.equal(composerOf(q)?.name, 'Johann Sebastian Bach', q);
+  assert.equal(composerOf('Dvořák').name, composerOf('dvorak').name);
+  for (const q of ['韦伯', 'Strauss', 'Weber', 'Janis Joplin', 'bach beat', 'offen']) assert.equal(composerOf(q), null, q);
+  assert.equal(composerIn('Clara Schumann romance').composer.name, 'Clara Schumann');
+  const known = KNOWN();
+  for (const c of COMPOSERS) {
+    assert.ok(c.works.length && c.from < c.to && c.zh, c.name);
+    if (c.born) assert.ok(!Number.isNaN(Date.parse(c.born)) && c.born.startsWith(String(c.from)), c.name);
+    assert.ok(!c.typed.some((n) => known.has(norm(n))), `${c.name} is on the contract list`);
+  }
+});
+
+test('Chinese titles are looked up under their usual names', () => {
+  const is = { 肖邦夜曲: 'Chopin Nocturne', '贝多芬第五交响曲': 'Beethoven Symphony 5', '巴赫的大提琴组曲': 'Bach Cello Suite', '巴赫 哥德堡变奏曲': 'Bach Goldberg Variations', 哥德堡变奏曲: 'Bach Goldberg Variations', '德彪西 月光': 'Debussy Clair de Lune', 西贝柳斯芬兰颂: 'Sibelius Finlandia', '爵士 钢琴': 'jazz piano', 夜曲: 'nocturne', 安魂曲: 'Requiem' };
+  for (const [q, want] of Object.entries(is)) assert.equal(translateLocal(q), want, q);
+  for (const q of ['周杰伦', '小宇宙', '夏日时光', 'Chopin']) assert.equal(translateLocal(q), null, q);
+  assert.equal(formOf('第二十一钢琴协奏曲'), 'Piano Concerto 21'); assert.equal(formOf('十二首练习曲'), 'Etude');
+});
+
+test('for a composer, a piece beats a beat', () => {
+  const c = composerOf('Bach');
+  assert.ok(pieceBonus({ title: 'Cello Suite No. 1, BWV 1007', artist: 'Colin Carr' }, c) > pieceBonus({ title: 'Bach', artist: 'Love forever' }, c));
+  assert.ok(pieceBonus({ title: 'Bach (Phonk Remix)', artist: 'x' }, c) < 0);
+});
+
+test('a busy wiki is an error, not an empty answer', async () => {
+  const real = globalThis.fetch; let asked = 0;
+  globalThis.fetch = async () => { asked++; return new Response(JSON.stringify({ error: { code: 'cirrussearch-too-busy-error', info: 'Search is currently too busy.' } }), { status: 200 }); };
+  try { await assert.rejects(SOURCES.find((s) => s.id === 'commons').search('Bach'), (e) => e.status === 503); assert.equal(asked, 2); } finally { globalThis.fetch = real; }
+});
+
 test('robots.txt', () => {
   const r = parseRobots('User-agent: *\nDisallow: /private\nAllow: /private/ok\nCrawl-delay: 3\n\nUser-agent: OtherBot\nDisallow: /');
   assert.ok(allowed(r, '/music/')); assert.ok(!allowed(r, '/private/x')); assert.ok(allowed(r, '/private/ok/1'));

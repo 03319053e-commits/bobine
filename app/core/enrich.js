@@ -25,20 +25,34 @@ export async function findArtist(name, { signal } = {}) {
   return (j.artists || []).find((a) => a.score >= 85 && same(a)) || null;
 }
 
+const wiki = async (site, title, extra, signal) => (await getJSON(`https://${site}.wikipedia.org/w/api.php?${new URLSearchParams({ action: 'query', titles: title, redirects: '1', format: 'json', formatversion: '2', origin: '*', ...extra })}`, { signal, timeout: 9000 })).query?.pages?.[0];
+const PAGE = { prop: 'extracts|pageimages|info', inprop: 'url', exintro: '1', explaintext: '1', piprop: 'thumbnail', pithumbsize: '480' };
+const paragraph = (page) => { const text = (page?.extract || '').replace(/[（(][^）)]{0,160}(IPA|发音|listen|音标|\[[^\]]+\])[^）)]*[）)]/g, '').replace(/\n{2,}/g, '\n').replace(/ {2,}/g, ' ').trim(); return text.split('\n').slice(0, 3).join('\n').slice(0, 1100) || null; };
+
+/** A small picture of somebody whose article title we are sure of. */
+export async function portrait(title, { signal } = {}) { return (await wiki('en', title, { prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '240' }, signal))?.thumbnail?.source || null; }
+
+/** The same as below, starting from the title of the English article. */
+export async function wikipediaByTitle(title, lang, { signal } = {}) {
+  const en = await wiki('en', title, { ...PAGE, prop: `${PAGE.prop}|langlinks`, lllang: 'zh' }, signal);
+  if (!en || en.missing) return null;
+  const zh = en.langlinks?.[0]?.title;
+  const page = lang === 'zh' && zh ? await wiki('zh', zh, { ...PAGE, variant: 'zh-cn' }, signal).catch(() => null) || en : en;
+  return { bio: paragraph(page), bioUrl: page.canonicalurl || page.fullurl, art: en.thumbnail?.source || page.thumbnail?.source || null };
+}
+
 async function wikipedia(qid, lang, signal) {
   const p = new URLSearchParams({ action: 'wbgetentities', ids: qid, props: 'sitelinks|labels', sitefilter: 'zhwiki|enwiki', languages: 'zh|en', format: 'json', origin: '*' });
   const e = (await getJSON(`https://www.wikidata.org/w/api.php?${p}`, { signal, timeout: 9000 })).entities?.[qid];
   const site = lang === 'zh' && e?.sitelinks?.zhwiki ? 'zh' : e?.sitelinks?.enwiki ? 'en' : e?.sitelinks?.zhwiki ? 'zh' : null;
   if (!site) return { localName: e?.labels?.zh?.value || null };
   const title = e.sitelinks[`${site}wiki`].title;
-  const w = new URLSearchParams({ action: 'query', prop: 'extracts|pageimages|info', inprop: 'url', exintro: '1', explaintext: '1', piprop: 'thumbnail', pithumbsize: '480', titles: title, redirects: '1', format: 'json', formatversion: '2', origin: '*', ...(site === 'zh' ? { variant: 'zh-cn' } : {}) });
-  const page = (await getJSON(`https://${site}.wikipedia.org/w/api.php?${w}`, { signal, timeout: 9000 })).query?.pages?.[0];
-  const text = (page?.extract || '').replace(/[（(][^）)]{0,160}(IPA|发音|listen|音标|\[[^\]]+\])[^）)]*[）)]/g, '').replace(/\n{2,}/g, '\n').trim();
-  return { bio: text.split('\n').slice(0, 3).join('\n').slice(0, 1100) || null, bioUrl: page?.canonicalurl || page?.fullurl || `https://${site}.wikipedia.org/wiki/${encodeURIComponent(title)}`, art: page?.thumbnail?.source || null, localName: hasCJK(e?.labels?.zh?.value) ? e.labels.zh.value : null };
+  const page = await wiki(site, title, { ...PAGE, ...(site === 'zh' ? { variant: 'zh-cn' } : {}) }, signal);
+  return { bio: paragraph(page), bioUrl: page?.canonicalurl || page?.fullurl || `https://${site}.wikipedia.org/wiki/${encodeURIComponent(title)}`, art: page?.thumbnail?.source || null, localName: hasCJK(e?.labels?.zh?.value) ? e.labels.zh.value : null };
 }
 
 /** Streams partial facts to `emit` as each service answers. */
-export async function enrichArtist(name, { lang = 'zh', signal, emit = () => {} } = {}) {
+export async function enrichArtist(name, { lang = 'zh', signal, bio = true, emit = () => {} } = {}) {
   const hit = await findArtist(name, { signal });
   if (!hit) { emit({ info: null }); return null; }
   emit({ info: { mbid: hit.id, name: hit.name, type: hit.type || null, area: hit.area?.name || hit['begin-area']?.name || null, from: hit['life-span']?.begin?.slice(0, 4) || null, to: hit['life-span']?.ended ? (hit['life-span']?.end || '').slice(0, 4) || '?' : null,
@@ -59,6 +73,6 @@ export async function enrichArtist(name, { lang = 'zh', signal, emit = () => {} 
     .map((g) => ({ mbid: g.id, title: g.title, date: g['first-release-date'] || null, type: g['primary-type'], art: `https://coverartarchive.org/release-group/${g.id}/front-250` }));
   emit({ links, discs });
   const qid = (full.relations || []).map((r) => /wikidata\.org\/wiki\/(Q\d+)/.exec(r.url?.resource || '')?.[1]).find(Boolean);
-  if (qid) await wikipedia(qid, lang, signal).then((w) => emit({ wiki: w })).catch(() => {});
+  if (qid && bio) await wikipedia(qid, lang, signal).then((w) => emit({ wiki: w })).catch(() => {});
   return hit;
 }

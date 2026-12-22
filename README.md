@@ -13,10 +13,11 @@ An open-reel deck for the open music world. [English below](#english).
 **找音乐**
 - 一次搜索，按类型看：曲目、专辑、艺人、歌单、电台、节目与混音、视频音轨、社区推荐。同一首歌出现在多个来源时会合并，播放失败自动换下一个来源。
 - 三档范围：**常用**最快；**扩展**多问混音、播客和音乐人自己的网站；**深度爬取**再加视频音轨和论坛，并继续翻页、跟进艺人主页、读评论里的链接，随时可以停。
-- 中文名也能搜外文目录，搜“巴赫”会同时搜 Bach。
+- 中文名也能搜外文目录：“肖邦夜曲”会同时搜 Chopin Nocturne，“贝多芬第五交响曲”会同时搜 Beethoven Symphony 5。
 - **艺人页**：简介、官方链接、热门曲目、唱片目录、相近的艺人；现场乐队可以按年份翻每一晚的录音。
+- **作曲家页**：82 位作曲家，中外文名字都认得。列出代表作，汇集自由授权和公有领域的演奏，早到 1900 年代的唱片。每位作曲家的名字还被写成了一小段旋律，可以点来听。
 - **专辑页**：画出录音的“走带路径”（话筒 → Nagra → DAT → FLAC），列出同一晚的其他录音，提供种子下载。
-- **发现页**：历史上的今天、用 Nagra 录下的现场、百年前的唱片、网络厂牌、音乐人自己的网站、电台。
+- **发现页**：历史上的今天、用 Nagra 录下的现场、作曲家的生日、百年前的唱片、网络厂牌、音乐人自己的网站、电台。
 
 **听**
 - 每首歌列出全部格式（最高 24 位 FLAC），播放中可以随时切换。机器上的 3¾ / 7½ / 15 ips 旋钮就是音质：省流量 / 高音质 / 无损优先。
@@ -72,7 +73,7 @@ An open-reel deck for the open music world. [English below](#english).
 
 只收音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开就是原始页面和授权。
 
-- **不索引盗版。** 开放档案馆里也有人把商业专辑标成“公有领域”。搜索会排除翻录合集、翻录式标题，以及署名为知名签约艺人的匿名上传，规则见 [`app/core/trust.js`](app/core/trust.js)。规则不会百分之百准确，发现漏网的请[提 issue](https://github.com/03319053e-commits/bobine/issues)。
+- **不索引盗版。** 开放档案馆里也有人把商业专辑标成“公有领域”。搜索会排除翻录合集、翻录式标题、署名为知名签约艺人的匿名上传，以及播客目录里搬运的单曲，规则见 [`app/core/trust.js`](app/core/trust.js)。规则不会百分之百准确，发现漏网的请[提 issue](https://github.com/03319053e-commits/bobine/issues)。
 - **不抽取商业平台的音轨。** 它们的条款不允许，所以只嵌入官方播放器。
 - 搜到签约艺人时，会给出资料、唱片目录和官方链接。
 
@@ -131,6 +132,7 @@ node crawler/known.mjs                      # 更新签约艺人名单
 Bobine is a zero-build static site that searches 17 open sources from your browser and streams straight from each host. There is no Bobine server.
 
 - **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *extended*, and *deep crawl*, which keeps turning pages, follows artists and reads links in comments until you stop it.
+- **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
 - **Play** any of a track's formats up to 24-bit FLAC. The deck's 3¾ / 7½ / 15 ips knob sets the preference. Gapless, crossfade, varispeed, tone, A–B loop, sleep timer, autoplay, offline copies where the artist allows downloads.
 - **Open your own** links, podcast feeds, playlists, torrents, magnet links and files. YouTube, SoundCloud, Mixcloud, Vimeo and Spotify links play in their official players.

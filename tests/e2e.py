@@ -67,6 +67,11 @@ async def fake(route):
         if u.path == '/v1/tracks/trending': await js({'data': TRACKS}); return
         m = re.match(r'/v1/tracks/(t\d)$', u.path)
         await js({'data': TRACKS[int(m[1][1]) - 1] if m else []}); return
+    if u.hostname == 'itunes.apple.com':
+        ep = lambda i, title, show, secs: {'trackId': i, 'trackName': title, 'collectionName': show, 'collectionId': i * 10, 'trackTimeMillis': secs * 1000, 'episodeUrl': f'https://pod.example/{i}.mp3', 'episodeFileExtension': 'mp3', 'genres': [{'name': 'Music', 'id': '1310'}]}
+        await js({'results': [ep(1, 'Tape talk, episode 3', 'Reel People', 2400), ep(2, 'T\u0324a\u0324pe 周\u0324\u032e杰\u0324\u032e伦\u0324\u032e-晴\u0324\u032e天', '抖音热歌1000首', 260), ep(3, 'Tape 林俊杰-江南', '经典流行歌曲', 270)]}); return
+    if u.hostname == 'en.wikipedia.org': await js({'query': {'pages': [{'title': 'Johann Sebastian Bach', 'thumbnail': {'source': 'https://upload.wikimedia.org/bach.png'}, 'extract': 'A composer of the late Baroque.', 'canonicalurl': 'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach'}]}}); return
+    if u.hostname == 'upload.wikimedia.org': await route.fulfill(status=200, headers={**head, 'content-type': 'image/png'}, body=png(60, 80)); return
     if u.hostname == 'archive.org':
         if u.path == '/advancedsearch.php':
             s = q.get('q', ''); await js({'response': {'numFound': 1, 'docs': [] if 'mediatype:collection' in s or 'georgeblood' in s else [ITEM, RIP] if 'tape' in s or 'hiss' in s else [ITEM]}}); return
@@ -140,7 +145,18 @@ async def run(base):
         await page.keyboard.press('3'); check('15 ips prefers the lossless file', await until(page, "bobine.player.engine.variant.id === 'flac'"))
         await page.keyboard.press('2')
 
+        print('composers')
+        await page.goto(base + '#q=巴赫'); check('a Chinese name finds the composer', await until(page, "document.querySelector('.best-name')?.textContent === '巴赫' && document.querySelectorAll('.best .links a').length >= 5"))
+        check('with a portrait', await until(page, "document.querySelector('.best .face-art img')?.src.includes('upload.wikimedia.org')"))
+        await page.click('.best-name'); check('works are listed', await until(page, "document.querySelectorAll('.works li').length >= 8"))
+        check('B, A, C, H', await page.evaluate("document.querySelectorAll('.motif .note').length") == 4)
+        await page.click('.works a'); check('a work opens a search for it', await until(page, "decodeURIComponent(location.hash) === '#q=Bach Goldberg Variations'"))
+        await page.goto(base + '#/composers'); check('everybody has a box', await until(page, "document.querySelectorAll('.tile.composer .stave').length > 75"))
+        await page.goto(base + '#q=tape&t=shows'); check('shows arrive', await until(page, "document.querySelectorAll('.rows .row').length >= 1 && document.querySelector('.crawl-say').textContent.startsWith('找到')", 9000))
+        check('re-uploaded songs stay out of the podcasts', await page.evaluate("[...document.querySelectorAll('.rows .row')].map(r => r.textContent).join().includes('抖音') || document.querySelectorAll('.rows .row').length > 1") is False, await page.inner_text('.results'))
+
         print('playlists and sharing')
+        await page.goto(base + '#/album/archive/show77'); await until(page, "document.querySelectorAll('.album .row, .page .row').length >= 2")
         await page.click('.row >> nth=0 >> [data-act=menu]'); await page.click('.menu-item.accent'); await page.fill('.menu-input', '测试带'); await page.press('.menu-input', 'Enter')
         await page.click('[data-tab=library]'); await page.click('.reel-item a'); check('playlist page', await until(page, "document.querySelector('.hero-name')?.textContent === '测试带'"))
         await page.click('.acts .btn-quiet >> nth=1'); await page.wait_for_timeout(300); link = await page.evaluate('navigator.clipboard.readText()'); check('share link copied', '#r=' in link, link)

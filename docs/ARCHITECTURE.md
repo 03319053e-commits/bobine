@@ -20,16 +20,22 @@ Two goals shaped everything: **the tape must keep turning smoothly** while hundr
 
 ## A search
 
-1. `Session` asks every adapter in range at the same time. A Chinese, Japanese or Korean query is also translated (`lang.js`: a built-in word list, then Wikidata) and asked again.
+1. `Session` asks every adapter in range at the same time. A Chinese, Japanese or Korean query is also translated (`lang.js`: built-in lists of composers, works and musical words, then Wikidata) and asked again.
 2. Each answer goes into a `Pool` per type. `scoreItem` combines how well the words match, the source's own order, popularity and quality. The same recording from two places (same core title, same lead artist, length within a few seconds) becomes one entry; the other copy is kept in `alts` for failover.
 3. At most every 130 ms a snapshot is posted to the page, containing only the lists that changed.
 4. In the deep range the session then works through a queue: next pages, matching artists' own pages, links in forum comments. The budget is 90 requests or 60 seconds.
 
 The page redraws once per frame at most and reuses existing rows. As soon as somebody points at the results, rows already on screen keep their places and new ones are added below.
 
+### Composers
+
+Nobody called Bach has an account, so composers are handled apart (`composers.js`, a table of 82 with birthdays, names in several languages and well-known works). When the query is one of them, the best match is the person rather than an account with the same name, and `pieceBonus` lifts anything that looks like a performance: catalogue numbers, forms, keys. Their page collects recordings from the catalogues that hold them (`performances` in `api.js`).
+
+To add one, add a line to the table. A unit test checks the dates and makes sure the name isn't on the list of artists under contract.
+
 ### Whose licence counts
 
-Anyone can upload a commercial album to an open archive and tick "public domain". `trust.js` lets curated collections through and tests everything else: is it in a collection known for rips, is it titled like a rip, is it credited to an artist who is plainly under contract? The list of those artists (`data/known.json`) comes from ListenBrainz's public listening statistics. It errs on the side of leaving things out.
+Anyone can upload a commercial album to an open archive and tick "public domain". `trust.js` lets curated collections through and tests everything else: is it in a collection known for rips, is it titled like a rip, is it credited to an artist who is plainly under contract? The list of those artists (`data/known.json`) comes from ListenBrainz's public listening statistics and `crawler/known-extra.txt`. Podcast directories get their own test, because what is re-uploaded there is single songs, some with invisible marks between the characters to escape filters. It errs on the side of leaving things out.
 
 ## Adding a source
 

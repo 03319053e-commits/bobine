@@ -90,6 +90,8 @@ export function matchScore(q, title, artist = '', extra = '') {
 }
 
 // Everyday Chinese music words → what English-language catalogues call them.
+/** Words for a kind of music rather than for somebody. Filled in below. */
+export const isGenre = (q) => GENRES.has(norm(q));
 export const ZH_TERMS = {
   爵士: 'jazz', 爵士乐: 'jazz', 蓝调: 'blues', 布鲁斯: 'blues', 古典: 'classical', 古典音乐: 'classical', 摇滚: 'rock',
   民谣: 'folk', 乡村: 'country', 电子: 'electronic', 电子音乐: 'electronic', 氛围: 'ambient', 氛围音乐: 'ambient', 环境音乐: 'ambient',
@@ -101,14 +103,13 @@ export const ZH_TERMS = {
   现场: 'live', 演唱会: 'concert', 圣诞: 'christmas', 圣诞歌: 'christmas', 电影配乐: 'soundtrack', 原声: 'soundtrack', 游戏音乐: 'game music',
   探戈: 'tango', 华尔兹: 'waltz', 拉格泰姆: 'ragtime', 大乐队: 'big band', 摇摆乐: 'swing', 世界音乐: 'world music', 新世纪: 'new age',
   白噪音: 'white noise', 雨声: 'rain sounds', 冥想: 'meditation', 睡眠: 'sleep music', 学习: 'study music', 器乐: 'instrumental',
-  // composers and players
-  巴赫: 'Bach', 莫扎特: 'Mozart', 贝多芬: 'Beethoven', 肖邦: 'Chopin', 柴可夫斯基: 'Tchaikovsky', 德彪西: 'Debussy', 李斯特: 'Liszt', 勃拉姆斯: 'Brahms',
-  舒伯特: 'Schubert', 舒曼: 'Schumann', 维瓦尔第: 'Vivaldi', 亨德尔: 'Handel', 海顿: 'Haydn', 马勒: 'Mahler', 瓦格纳: 'Wagner', 拉赫玛尼诺夫: 'Rachmaninoff',
-  斯特拉文斯基: 'Stravinsky', 肖斯塔科维奇: 'Shostakovich', 拉威尔: 'Ravel', 萨蒂: 'Satie', 帕格尼尼: 'Paganini', 门德尔松: 'Mendelssohn', 德沃夏克: 'Dvorak',
-  格里格: 'Grieg', 西贝柳斯: 'Sibelius', 普罗科菲耶夫: 'Prokofiev', 巴托克: 'Bartok', 格什温: 'Gershwin', 威尔第: 'Verdi', 普契尼: 'Puccini', 罗西尼: 'Rossini',
-  比才: 'Bizet', 圣桑: 'Saint-Saens', 埃尔加: 'Elgar', 霍尔斯特: 'Holst', 帕赫贝尔: 'Pachelbel', 卡鲁索: 'Caruso', 迈尔斯戴维斯: 'Miles Davis', 阿姆斯特朗: 'Louis Armstrong',
+  // players
+  卡鲁索: 'Caruso', 迈尔斯戴维斯: 'Miles Davis', 阿姆斯特朗: 'Louis Armstrong',
   // works
-  哥德堡变奏曲: 'Goldberg Variations', 平均律: 'Well-Tempered Clavier', 月光奏鸣曲: 'Moonlight Sonata', 四季: 'Four Seasons Vivaldi', 命运交响曲: 'Beethoven Symphony 5', 夜曲: 'nocturne',
-  小夜曲: 'serenade', 天鹅湖: 'Swan Lake', 胡桃夹子: 'Nutcracker', 春之祭: 'Rite of Spring', 蓝色多瑙河: 'Blue Danube', 致爱丽丝: 'Fur Elise', 欢乐颂: 'Ode to Joy',
-  卡农: 'Pachelbel Canon', 平安夜: 'Silent Night', 铃儿响叮当: 'Jingle Bells', 圣母颂: 'Ave Maria', 蓝色狂想曲: 'Rhapsody in Blue', 赋格: 'fugue', 前奏曲: 'prelude',
+  四季: 'Vivaldi Four Seasons', 命运交响曲: 'Beethoven Symphony 5', 田园交响曲: 'Beethoven Symphony 6', 合唱交响曲: 'Beethoven Symphony 9', 欢乐颂: 'Ode to Joy', 献给爱丽丝: 'Beethoven Für Elise', 裸体舞曲: 'Satie Gymnopédie', 大提琴组曲: 'Bach Cello Suite', 新世界交响曲: 'Dvorak New World', 夜曲: 'nocturne',
+  小夜曲: 'serenade',
+  卡农: 'Pachelbel Canon', 平安夜: 'Silent Night', 铃儿响叮当: 'Jingle Bells', 圣母颂: 'Ave Maria', 赋格: 'fugue', 前奏曲: 'prelude',
 };
+const GENRES = new Set([...Object.values(ZH_TERMS), 'lo fi', 'pop', 'indie', 'indie rock', 'edm', 'trance', 'trap', 'dubstep', 'dnb', 'drum bass', 'deep house', 'chill', 'chillout', 'chillhop', 'downtempo', 'idm', 'breakbeat', 'disco', 'rap', 'acoustic', 'orchestra',
+  'orchestral', 'baroque', 'romantic', 'flamenco', 'bossa nova', 'samba', 'salsa', 'gospel', 'country', 'bluegrass', 'ska', 'grunge', 'shoegaze', 'dream pop', 'krautrock', 'drone', 'field recording', 'chiptune', '8 bit', 'remix', 'beats', 'music', 'radio', 'study', 'relax', 'party', 'love'].map(norm)
+  .filter((w) => !/^(caruso|miles davis|louis armstrong)$|beethoven|vivaldi|pachelbel|satie|dvorak|bach/.test(w)));

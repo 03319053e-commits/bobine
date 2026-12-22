@@ -9,6 +9,7 @@ import { fromStub } from '../core/share.js';
 import { fmtTime, pad2 } from '../core/util.js';
 import { rows, shelf, section, message, waiting, waitingTiles, total, openPicker, shareTracks, markPlaying } from './parts.js';
 import { go } from './router.js';
+import { birthdayShelf, birthdayNote } from './composers.js';
 
 // The sample playlist, in share-link form: one 24-bit file, one 320k MP3, a 1977 soundboard, live radio.
 const SAMPLE = [
@@ -76,6 +77,7 @@ export function discover() {
       part(t('nagraTitle'), async () => albums((await call('discover', { section: 'nagra' })).slice(0, 40)), { note: t('nagraNote') }),
       trendSec,
       part(t('indieTitle'), async () => { const list = await call('discover', { section: 'indie' }); return albums(list); }, { note: t('indieNote') }),
+      part(t('birthdays'), async (slot) => { const list = await call('discover', { section: 'composers' }); const note = slot.parentElement.querySelector('.sec-note'); if (note) note.textContent = birthdayNote(list); return birthdayShelf(list); }, { note: t('staveNote'), tools: h('a', { class: 'btn-quiet', href: '#/composers' }, h('span', null, t('allComposers'))) }),
       part(t('oldTitle', { year: now.getFullYear() - 101 }), async () => albums(await call('discover', { section: 'old78', arg: 1 + Math.floor(Math.random() * 40) })), { note: t('oldNote') }),
       part(t('netlabelTitle'), async () => albums(await call('discover', { section: 'netlabels', arg: 1 + Math.floor(Math.random() * 6) })), { note: t('netlabelNote') }),
       radioSec,

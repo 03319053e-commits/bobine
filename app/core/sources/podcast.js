@@ -4,6 +4,7 @@ import { getJSON } from '../http.js';
 import { hasCJK, stripHtml } from '../text.js';
 import { albumKey } from '../model.js';
 import { chaptersFrom, MIME_BY_EXT, extOf } from '../formats.js';
+import { knownArtists, trustEpisode } from '../trust.js';
 
 const API = 'https://itunes.apple.com/';
 const MUSIC = new Set(['1310', '1523', '1524', '1525']); // Music and its sub-genres
@@ -32,7 +33,8 @@ export default {
     if (page) return {};
     const store = hasCJK(q) ? 'cn' : 'us';
     const j = await getJSON(`${API}search?${new URLSearchParams({ term: q, media: 'podcast', entity: 'podcastEpisode', limit: '60', country: store })}`, { signal });
-    return { shows: (j.results || []).filter(musical).map(mapEpisode).filter(Boolean) };
+    const known = await knownArtists();
+    return { shows: (j.results || []).filter(musical).map(mapEpisode).filter((e) => e && trustEpisode(e, known)) };
   },
   async album(id, { signal } = {}) {
     const j = await getJSON(`${API}lookup?id=${id}&entity=podcastEpisode&limit=100`, { signal });

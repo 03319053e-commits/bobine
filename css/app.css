@@ -303,7 +303,31 @@ svg .f { fill: currentColor; stroke: none; }
 .wavy ~ .box-year, .wavy > .box-year { display: none; }
 :is(.art, .mosaic > span, .face-art).wavy { background: #fff linear-gradient(#1e3fb8, #1e3fb8) center / 88% 88% no-repeat; }
 :is(.art, .mosaic > span, .face-art).wavy > img { object-fit: fill; filter: invert(1) contrast(1.4); mix-blend-mode: screen; }
-:root[data-lamp=night] .wavy { filter: brightness(.88); }
+/* composers: their name, spelled in notes */
+.staved > .box-label { display: block; }
+.stave { display: block; overflow: visible; fill: currentColor; stroke: currentColor; stroke-width: 1.7; }
+.stave .lines { stroke-width: 1; opacity: .5; fill: none; }
+.stave ellipse { stroke: none; }
+.stave text { font-size: 19px; stroke: none; font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Music", "DejaVu Sans", serif; }
+.staved .stave { position: absolute; left: 0; bottom: 12%; width: calc(100% - 1px); }
+.staved .box-label { transition: transform .3s var(--ease-out); }
+.tile.composer:hover .box-label { transform: translateY(-3px); }
+.best .links .dim { color: var(--slate); }
+.face-art img, .hero-face img { object-position: 50% 14%; }
+.motif { justify-self: start; display: flex; align-items: center; gap: 14px; margin: 2px 0 0 -6px; padding: 4px 10px 4px 6px; font-size: 13px; border: 0; border-radius: 6px; background: none; color: var(--cobalt); cursor: pointer; }
+.motif .stave { width: 178px; }
+.motif span { color: var(--slate); }
+.motif:hover span { color: var(--cobalt); }
+.motif:hover { background: var(--mist-2); }
+.works { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 26px; }
+.works a { display: block; padding: 9px 0 10px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; line-height: 1.35; }
+.works b { display: block; font-size: 15px; font-weight: 640; }
+.works span { display: block; font-size: 13px; color: var(--slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.works a:hover b { color: var(--cobalt); }
+a.btn-quiet { text-decoration: none; }
+.plain-head { padding: 26px 0 0; }
+.plain-head .sec-note { margin-top: 8px; max-width: 34em; }
+:root[data-lamp=night] .wavy, :root[data-lamp=night] .staved { filter: brightness(.88); }
 .box-reel { position: absolute; inset: 4%; border-radius: 50%; transition: transform .42s var(--ease-out); background: radial-gradient(circle at 50% 50%, #f6f8fb 0 5%, #97a3b8 5% 6%, #f6f8fb 6% 13%, transparent 13.5%), radial-gradient(circle at 50% 24%, var(--paper) 0 12%, transparent 12.6%), radial-gradient(circle at 72.5% 63%, var(--paper) 0 12%, transparent 12.6%), radial-gradient(circle at 27.5% 63%, var(--paper) 0 12%, transparent 12.6%), #1e3fb8; }
 .tile.box:hover .box-reel, .tile.box:focus-within .box-reel, .best:hover .box-reel { transform: translateX(17%) rotate(50deg); }
 .hero-box .box-reel { transform: translateX(22%); }

@@ -78,7 +78,7 @@ function mapVideo(p) {
 }
 
 async function run(extra, map, opt) {
-  const j = await getJSON(`${API}?${params(extra)}`, { headers: HEADERS, ...opt });
+  const j = await getJSON(`${API}?${params(extra)}`, { headers: HEADERS, retries: 1, ...opt });
   const pages = (j.query?.pages || []).slice().sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   return { list: pages.map(map).filter(Boolean), more: !!j.continue };
 }

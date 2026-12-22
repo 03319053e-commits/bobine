@@ -8,6 +8,7 @@ import { norm, coreTitle } from '../core/text.js';
 import { genArt, uniqBy } from '../core/util.js';
 import { ORIGINS } from '../core/model.js';
 import * as player from '../player.js';
+import { composerName, stave, playMotif } from './composers.js';
 import { hints, rows, trackRow, albumTile, artistTile, shelf, grid, section, message, waiting, artImg, artistHref, sharePage, toggleFollow, playAlbum, markPlaying } from './parts.js';
 
 class ArtistPage {
@@ -33,6 +34,7 @@ class ArtistPage {
   }
 
   take(p) {
+    if (p.recordings) this.rec = p.recordings;
     if (p.about) Object.assign(this.about, p.about);
     if (p.part) {
       this.parts.set(`${p.ref.src}:${p.ref.id}`, { ref: p.ref, ...p.part });
@@ -50,6 +52,7 @@ class ArtistPage {
     const top = new Map([...this.parts.values()].map((p, i) => [p, best[i]]));
     const weight = new Map(); // compare plays within a source, not across them
     for (const [p, m] of top) (p.tracks || []).forEach((x, i, l) => weight.set(x.key, Math.log1p(x.plays || 0) / Math.log1p(m) - (i / l.length) * 0.4 + ((p.artist.followers || 0) > 100 ? 0.1 : 0)));
+    if (this.rec) return uniqBy([...this.rec.tracks, ...all], (x) => x.key).filter((x) => x.kind !== 'station');
     return uniqBy(all.sort((a, b) => weight.get(b.key) - weight.get(a.key)), (x) => `${coreTitle(x.title)}|${Math.round((x.duration || 0) / 4)}`);
   }
 
@@ -66,6 +69,7 @@ class ArtistPage {
     this.s = {};
     this.topBox = rows([], { album: true }); this.topBox.tracks = () => this.tracks();
     this.moreTop = h('button', { type: 'button', class: 'linkish', onclick: () => { this.allTop = !this.allTop; this.fill(); } });
+    this.s.works = sec(t('works'), h('div'));
     this.s.top = sec(t('topTracks'), h('div', null, h('div', { class: 'cols' }, this.topBox), this.moreTop));
     this.s.years = sec(t('byYear'), h('div'));
     this.s.albums = sec(t('albumsLives'), h('div'));
@@ -73,21 +77,23 @@ class ArtistPage {
     this.s.near = sec(t('neighbours'), h('div'));
     this.s.from = sec(t('foundIn'), h('div'));
     this.wait = h('div', null, waiting(7));
-    this.body.replaceChildren(this.wait, this.s.top, this.s.years, this.s.albums, this.s.discs, this.s.near, this.s.from);
+    this.body.replaceChildren(this.s.works, this.wait, this.s.top, this.s.years, this.s.albums, this.s.discs, this.s.near, this.s.from);
     this.label(); this.fill();
   }
   label() { const on = follows.has(this.a.key); this.follow.classList.toggle('on', on); this.follow.querySelector('span').textContent = t(on ? 'following' : 'follow'); this.follow.setAttribute('aria-pressed', String(on)); }
 
   fill() {
-    const { info, links, discs, neighbours, wiki } = this.about; const a = this.a;
+    const { info, links, discs, neighbours, wiki, composer: c } = this.about; const a = this.a;
+    if (c && this.s.works.hidden) this.asComposer(c);
     // portrait: Wikipedia's picture is usually the better one
-    const art = wiki?.art || a.art; const img = this.photo.querySelector('img');
+    // An account named after a composer is not the composer.
+    const art = wiki?.art || (c ? null : a.art); const img = this.photo.querySelector('img');
     if (art && img.dataset.want !== art) { img.dataset.want = art; img.src = art; }
     const loc = info?.area || [...this.parts.values()].map((p) => p.artist.loc).find(Boolean);
-    const facts = [wiki?.localName && wiki.localName !== a.name ? wiki.localName : null, info?.type ? t(`mb_${info.type}`) : null, loc, info?.from ? (info.to ? `${info.from}–${info.to}` : t(info.type === 'Person' ? 'born' : 'since', { y: info.from })) : null, a.followers ? t('followersN', { n: compact(a.followers) }) : null, ...(info?.tags || []).slice(0, 3)].filter(Boolean);
+    const facts = c ? [composerName({ ...c, name: a.name }) !== a.name ? a.name : null, `${c.from}–${c.to}`, t('composer'), ...(info?.tags || []).filter((x) => !/classical|composer/i.test(x)).slice(0, 3)].filter(Boolean) : [wiki?.localName && wiki.localName !== a.name ? wiki.localName : null, info?.type && info.type !== 'Person' ? t(`mb_${info.type}`) : null, loc, info?.from ? (info.to ? `${info.from}–${info.to}` : t(info.type === 'Person' ? 'born' : 'since', { y: info.from })) : null, a.followers ? t('followersN', { n: compact(a.followers) }) : null, ...(info?.tags || []).slice(0, 3)].filter(Boolean);
     this.facts.replaceChildren(...facts.map((f) => h('span', null, f)));
     const own = [...this.parts.values()].map((p) => p.artist.bio).filter(Boolean).sort((x, y) => y.length - x.length)[0];
-    if (info?.name && norm(info.name) === norm(this.name) && info.name !== this.title) { this.title = info.name; this.head.querySelector('h1').textContent = info.name; }
+    if (!c && info?.name && norm(info.name) === norm(this.name) && info.name !== this.title) { this.title = info.name; this.head.querySelector('h1').textContent = info.name; }
     const text = wiki?.bio || own;
     if (text && this.bio.dataset.t !== text.slice(0, 40)) {
       this.bio.dataset.t = text.slice(0, 40);
@@ -95,7 +101,7 @@ class ArtistPage {
       this.bio.replaceChildren(p, h('p', { class: 'bio-foot' }, text.length > 180 ? h('button', { type: 'button', class: 'linkish', onclick: (e) => { const open = p.classList.toggle('clamp'); e.currentTarget.textContent = t(open ? 'readMore' : 'readLess'); } }, t('readMore')) : null,
         wiki?.bio ? h('a', { href: wiki.bioUrl, target: '_blank', rel: 'noopener', class: 'dim' }, t('fromWikipedia')) : null));
     }
-    if (links?.length && !this.links.children.length) this.links.replaceChildren(h('span', { class: 'dim' }, t('officialPages')), ...links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.name)));
+    if (links?.length && !this.links.children.length) this.links.replaceChildren(h('span', { class: 'dim' }, t(c ? 'elsewhere' : 'officialPages')), ...links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.name)));
 
     const top = this.tracks();
     const n = this.allTop ? 100 : 10;
@@ -108,7 +114,7 @@ class ArtistPage {
     const parts = [...this.parts.values()];
     const shows = parts.filter((p) => p.years);
     if (shows.length && this.s.years.hidden) { this.s.years.hidden = false; this.s.years.lastChild.replaceWith(this.yearPicker(shows[0])); }
-    const albums = uniqBy(parts.flatMap((p) => p.albums || []), (x) => x.key);
+    const albums = uniqBy([...(this.rec?.albums || []), ...parts.flatMap((p) => p.albums || [])], (x) => x.key);
     this.albums = albums; const none = !top.length && !albums.length;
     this.playBtn.disabled = none; this.playBtn.hidden = this.shufBtn.hidden = none && !this.pending;
     if (albums.length && albums.length !== this.nAlb) {
@@ -116,7 +122,7 @@ class ArtistPage {
       const list = albums.slice(0, this.allAlb ? 200 : 24);
       this.s.albums.lastChild.replaceWith(h('div', null, grid(list), albums.length > list.length ? h('button', { type: 'button', class: 'linkish', onclick: () => { this.allAlb = true; this.nAlb = 0; this.fill(); } }, t('showAll', { n: albums.length })) : null));
     }
-    if (discs?.length && this.s.discs.hidden) { this.s.discs.hidden = false; this.s.discs.lastChild.replaceWith(this.discRail(discs)); }
+    if (discs?.length && this.s.discs.hidden && !c) { this.s.discs.hidden = false; this.s.discs.lastChild.replaceWith(this.discRail(discs)); }
     const near = uniqBy([...parts.flatMap((p) => p.related || []), ...(neighbours || []).map((x) => ({ kind: 'artist', key: `n:${x}`, name: x, art: genArt(x), refs: [], origins: [] }))], (x) => norm(x.name)).filter((x) => norm(x.name) !== norm(a.name));
     if (near.length && near.length !== this.nNear) { this.nNear = near.length; this.s.near.hidden = false; this.s.near.lastChild.replaceWith(shelf(near.slice(0, 24), artistTile)); }
     if (parts.length && parts.length !== this.nFrom) {
@@ -125,6 +131,16 @@ class ArtistPage {
     }
     if (!this.pending || top.length || albums.length) this.wait.replaceChildren(!this.pending && !top.length && !albums.length ? h('div', { class: 'empty' }, h('p', null, t('artistEmpty', { name: this.title })), h('a', { class: 'btn', href: `#q=${encodeURIComponent(a.name)}` }, t('searchName', { name: a.name }))) : '');
     markPlaying();
+  }
+
+  /** Composers have works rather than a discography, and a name that can be played. */
+  asComposer(c) {
+    const zh = lang() === 'zh'; this.title = composerName({ ...c, name: this.a.name });
+    this.head.querySelector('h1').textContent = this.title;
+    if (!this.head.querySelector('.motif')) { const s = stave(c.short); const b = h('button', { type: 'button', class: 'motif', title: t('motif'), onclick: () => playMotif(c.short, s) }, s, h('span', null, t('motifShort'))); this.facts.after(b); }
+    this.s.works.hidden = false;
+    this.s.works.lastChild.replaceWith(h('ul', { class: 'works' }, c.works.map((w) => h('li', null, h('a', { href: `#q=${encodeURIComponent(`${c.short} ${w.en}`)}` }, h('b', null, zh ? w.zh : w.full), zh ? h('span', null, w.full) : null)))));
+    this.s.top.querySelector('h2').textContent = t('performances'); this.s.albums.querySelector('h2').textContent = t('performanceAlbums');
   }
 
   /** The Live Music Archive keeps every night of a band; walk through them by year. */

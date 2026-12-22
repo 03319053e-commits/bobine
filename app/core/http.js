@@ -39,7 +39,12 @@ async function once(url, { signal, timeout = 12000, headers, as = 'json', init }
   try {
     const res = await fetch(url, { signal: ctrl.signal, headers, credentials: 'omit', referrerPolicy: 'no-referrer', ...init });
     if (!res.ok) throw new HttpError(res.status, url);
-    return as === 'json' ? await res.json() : as === 'bytes' ? new Uint8Array(await res.arrayBuffer()) : await res.text();
+    if (as !== 'json') return as === 'bytes' ? new Uint8Array(await res.arrayBuffer()) : await res.text();
+    const j = await res.json();
+    // MediaWiki reports trouble with a cheerful 200.
+    const code = url.includes('/w/api.php') && j?.error?.code;
+    if (code) throw new HttpError(/ratelimit/.test(code) ? 429 : /busy|maxlag|readonly/.test(code) ? 503 : 500, url);
+    return j;
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', onAbort);

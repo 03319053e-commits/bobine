@@ -2,17 +2,28 @@
 // ranked snapshot as it grows. At the widest range it keeps going: next pages,
 // matching artists' own pages, and links people left in forum comments.
 import { getJSON, isAbort, isRateLimit, net } from './http.js';
-import { norm, matchScore, hasCJK } from './text.js';
+import { norm, matchScore, hasCJK, isGenre } from './text.js';
 import { artist } from './model.js';
-import { knownArtists } from './trust.js';
+import { knownArtists, isMasked } from './trust.js';
 import { scoreItem, Pool, ArtistPool } from './rank.js';
 import { translate } from './lang.js';
+import { composerIn, pieceBonus } from './composers.js';
+import { portrait } from './enrich.js';
 import { mediaFrom, urlsIn } from './links.js';
 import { SOURCES, adapterFor } from './sources/index.js';
 
 const SPAM = /\b(casino|escort|porn|xxx|viagra|onlyfans)\b|微信|加v|看片|[黄磺]片|约炮|博彩|棋牌|_c[oó]m\b/i;
 export const TYPES = ['tracks', 'albums', 'artists', 'playlists', 'stations', 'shows', 'videos', 'posts'];
+// Catalogues where a composer's full name finds much more than the surname.
+const BY_FULL_NAME = ['funkwhale', 'openverse', 'commons'];
 const CRAWL = { requests: 90, ms: 60e3, lanes: 5, pages: 4 };
+
+/** Chinese has no spaces, so a name also "matches" inside any longer sentence about it. */
+function named(q, name) {
+  if (!hasCJK(q)) return true;
+  const a = norm(q); const b = norm(name);
+  return ` ${b} `.includes(` ${a} `) || (b.includes(a) && b.length - a.length <= 2);
+}
 
 export class Session {
   constructor({ q, range = 1, enabled = {} }, emit) {
@@ -38,14 +49,20 @@ export class Session {
   async run() {
     net.onRequest = (h) => { this.hosts.add(h.replace(/^(www|api|api-v2)\./, '')); this.requests++; this.touch(); };
     this.strict = hasCJK(this.q); // some sources answer a Chinese query with anything Asian
+    const c = composerIn(this.q);
+    if (c) {
+      this.maker = c.composer;
+      if (!c.rest) { this.composer = c.composer; this.queries.push({ q: c.composer.short, w: 0.97 }, { q: c.composer.name, w: 1 }); portrait(c.composer.name, { signal: this.signal }).then((art) => { this.face = art; this.touch(); }).catch(() => {}); }
+    }
     knownArtists().then((k) => { this.famous = k.has(norm(this.q)); if (this.famous) this.touch(); });
     const alt = translate(this.q, { signal: this.signal }).catch(() => null);
     const wave = this.sources.map((s) => this.fetch(s, this.q));
     const other = await alt;
     if (this.signal.aborted) return;
+    if (this.composer && norm(this.q) !== norm(this.composer.name)) wave.push(...this.sources.filter((s) => BY_FULL_NAME.includes(s.id)).map((s) => this.fetch(s, this.composer.name, { alt: true })));
     if (other && norm(other) !== norm(this.q)) {
       this.alt = other;
-      this.queries.push({ q: other, w: 0.97 });
+      if (!this.composer) this.queries.push({ q: other, w: 0.97 });
       this.touch();
       wave.push(...this.sources.map((s) => this.fetch(s, other, { alt: true })));
     }
@@ -84,8 +101,10 @@ export class Session {
       if (!list?.length) continue;
       list.forEach((item, i) => {
         const s = type === 'posts' ? { score: Math.log10((item.score || 0) + 1) * 14 + matchScore(this.q, item.title, item.author) * 40 + (item.own ? 12 : 0), match: 1 } : scoreItem(item, this.queries, i, list.length);
-        if (SPAM.test(item.name || item.title || '')) return;
-        if (type === 'artists' && s.match < 0.3) return; // matched on a bio, not on the name
+        if (SPAM.test(item.name || item.title || '') || isMasked(item.name || item.title)) return;
+        if (type === 'tracks' || type === 'albums') s.score += this.byName(item);
+        if (this.maker && type !== 'posts' && type !== 'artists') s.score += pieceBonus(item, this.maker);
+        if (type === 'artists' && (s.match < 0.3 || !this.queries.some(({ q }) => named(q, item.name)))) return; // matched on a bio, or on a joke about the name
         if (this.strict && s.match < 0.2 && type !== 'posts') return;
         item.via = from;
         if (this.pools[type].add(item, s)) n++;
@@ -93,6 +112,13 @@ export class Session {
       this.dirty.add(type);
     }
     return n;
+  }
+
+  /** Searching for a name: what they published themselves comes before "Name - Title" from somebody else. */
+  byName(item) {
+    const who = norm(item.artist || ''); const title = norm(item.title);
+    for (const { q } of this.queries) { const n = norm(q); if (n.length < 3) continue; if (who === n) return 8; if (title.startsWith(`${n} `) && !` ${who} `.includes(` ${n} `)) return -5; }
+    return 0;
   }
 
   /** Keep digging after the first answers, within a budget. */
@@ -177,7 +203,7 @@ export class Session {
     if (this.signal.aborted) return;
     const same = this.pools.tracks.exact() + this.pools.albums.exact() + this.pools.playlists.exact();
     this.generic = same >= 8;
-    for (const t of ['tracks', 'albums', 'playlists', 'shows', 'videos', 'stations']) this.pools[t].setCap(this.generic ? 0.66 : 1);
+    for (const t of ['tracks', 'albums', 'playlists', 'shows', 'videos', 'stations']) this.pools[t].setCap(this.generic || this.composer ? 0.66 : 1);
     const lists = {};
     for (const t of this.dirty) lists[t] = this.pools[t].list(this.want[t]);
     this.dirty.clear();
@@ -191,6 +217,10 @@ export class Session {
   }
 
   bestMatch() {
+    if (this.composer) {
+      const c = this.composer;
+      return { ...artist('known', norm(c.name), c.name, { origins: [], art: this.face || null }), key: `name:${norm(c.name)}`, refs: [], composer: { zh: c.zh, short: c.short, from: c.from, to: c.to, works: c.works } };
+    }
     const a = this.pools.artists.best();
     if (this.famous) {
       const hit = a && a.s.match >= 0.97 ? a.item : null; // same name, but whose account?
@@ -198,9 +228,10 @@ export class Session {
       // Under contract elsewhere: point to who they are and where their records live.
       return { ...artist('known', norm(this.q), this.q, { origins: [], refs: [] }), refs: [], famous: true };
     }
-    if (a && a.s.match >= 0.97 && (!this.generic || (a.item.followers || 0) > 800 || a.item.role === 'band') && ((a.item.count || 0) >= 2 || (a.item.followers || 0) >= 40 || a.item.role === 'band' || a.item.refs.length > 1)) return a.item;
+    const genre = isGenre(this.q) || isGenre(this.alt || '');
+    if (a && !genre && a.s.match >= 0.97 && (!this.generic || (a.item.followers || 0) > 800 || a.item.role === 'band') && ((a.item.count || 0) >= 2 || (a.item.followers || 0) >= 40 || a.item.role === 'band' || a.item.refs.length > 1)) return a.item;
     const al = this.pools.albums.best();
-    if (!this.generic && al && al.s.match >= 0.99) return al.item;
+    if (!this.generic && !genre && al && al.s.match >= 0.99) return al.item;
     return null;
   }
 }
