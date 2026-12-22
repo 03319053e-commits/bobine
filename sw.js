@@ -23,7 +23,8 @@ async function stock() {
     if (!res.ok) return;
     const text = /\.(js|css)$/.test(url) || url === SCOPE ? await res.clone().text() : '';
     await cache.put(url, res);
-    await Promise.all([...text.matchAll(REF)].map((m) => m[1] || m[2] || m[3] || m[4]).filter((r) => r && !/^(data|https?|blob|mailto):/.test(r)).map((r) => take(new URL(r, url).href.replace(/[?#].*$/, ''))));
+    const css = url.endsWith('.css'); // in a script, url(…) is a function
+    await Promise.all([...text.matchAll(REF)].map((m) => m[1] || m[2] || m[3] || (css && m[4])).filter((r) => r && !/^(data|https?|blob|mailto):/.test(r)).map((r) => take(new URL(r, url).href.replace(/[?#].*$/, ''))));
   };
   await take(SCOPE);
 }

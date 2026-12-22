@@ -105,6 +105,8 @@ export async function airMore({ f = {}, from = 0 }, _e, signal) {
 
 // ---- what is on right now ------------------------------------------------------------------------
 
+// Radio France numbers its channels.
+const FRANCE = { franceinter: 1, franceinfo: 2, francemusique: 4, franceculture: 5, mouv: 6, fip: 7, fiprock: 64, fipjazz: 65, fipgroove: 66, fipworld: 69, fipnouveautes: 70, fipreggae: 71, fipelectro: 74, fipmetal: 77, francemusiqueeasyclassique: 401, francemusiqueclassiqueplus: 402, francemusiqueconcertsradiofrance: 403, francemusiqueocoramonde: 404, francemusiquelajazz: 405, francemusiquelacontemporaine: 406, francemusiquelabo: 407, francemusiquebaroque: 408, francemusiqueopera: 409 };
 /** Many stations run on the same few platforms, and those say what is playing. */
 export function songSource(url, tells = false) {
   let m;
@@ -114,7 +116,10 @@ export function songSource(url, tells = false) {
   if ((m = /^(https:\/\/[^/]+)\/listen\/([^/]+)\/[^/]+/i.exec(url)) && !/radioking/.test(url)) return { kind: 'azura', url: `${m[1]}/api/nowplaying/${m[2]}` };
   if ((m = /streamtheworld\.com(?::\d+)?\/(?:api\/livestream-redirect\/)?([A-Z0-9_]{4,}?)(?:_SC|\.mp3|\.aac|[/?]|$)/i.exec(url))) return { kind: 'triton', url: `https://np.tritondigital.com/public/nowplaying?mountName=${m[1].toUpperCase()}&numberToFetch=4&eventType=track` };
   if ((m = /live365\.com\/([ab]\d{4,})/i.exec(url))) return { kind: 'live365', url: `https://api.live365.com/station/${m[1]}` };
-  if ((m = /somafm\.com\/([a-z0-9]+)-\d+-/i.exec(url))) return { kind: 'soma', url: `https://somafm.com/songs/${m[1]}.json` };
+  if ((m = /somafm\.com\/(?:hls\/([a-z0-9]+)\/|([a-z0-9]+)-\d+-)/i.exec(url))) return { kind: 'soma', url: `https://somafm.com/songs/${m[1] || m[2]}.json` };
+  if ((m = /radiofrance\.fr\/([a-z]+)[-/]/i.exec(url)) && FRANCE[m[1]]) return { kind: 'france', url: `https://api.radiofrance.fr/livemeta/pull/${FRANCE[m[1]]}` };
+  if (/^https:\/\/[^/]*\bkexp/i.test(url)) return { kind: 'kexp', url: 'https://api.kexp.org/v2/plays/?limit=8' };
+  if ((m = /ntslive\.net\/stream(2?)(?:$|\?)/i.exec(url))) return { kind: 'nts', url: 'https://www.nts.live/api/v2/live', path: m[1] || '1' };
   if ((m = /stream\.radiojar\.com\/([a-z0-9_]+)/i.exec(url))) return { kind: 'jar', url: `https://www.radiojar.com/api/stations/${m[1]}/now_playing/` };
   if (tells) { const u = new URL(url); return { kind: 'icecast', url: `${u.origin}/status-json.xsl`, path: u.pathname }; }
   return null;
@@ -131,13 +136,20 @@ export function readSongs(kind, j, path = '') {
     case 'live365': return [j['current-track'], ...(j['last-played'] || []).slice(0, 6)].map((x) => x && one(x.title, x.artist, Date.parse(String(x.start || '').replace(' ', 'T')), Date.parse(String(x.end || '').replace(' ', 'T'))));
     case 'soma': return (j.songs || []).slice(0, 7).map((x) => one(x.title, x.artist, x.date * 1000));
     case 'jar': return [one(j.title, j.artist)];
+    case 'kexp': return (j.results || []).filter((x) => x.play_type === 'trackplay').map((x) => one(x.song, x.artist, Date.parse(x.airdate)));
+    case 'nts': { const x = (j.results || []).find((c) => c.channel_name === path)?.now; return [x && one(x.broadcast_title, '', Date.parse(x.start_timestamp), Date.parse(x.end_timestamp))]; }
+    case 'france': { // songs where there are songs, programmes elsewhere
+      const now = Date.now() / 1000; const l = Object.values(j.steps || {}).filter((x) => x.start <= now + 3 && x.embedType !== 'blank').sort((a, b) => b.start - a.start); const songs = l.filter((x) => x.embedType === 'song');
+      return (songs[0]?.end > now - 90 ? songs : l).slice(0, 7).map((x) => one(x.title, x.embedType === 'song' ? x.highlightedArtists?.[0] || x.authors : x.titleConcept, x.start * 1000, x.end * 1000));
+    }
     case 'icecast': { const m = [].concat(j.icestats?.source || []).find((x) => { try { return new URL(x.listenurl).pathname === path; } catch { return false; } }); const s = m && (m.artist ? { title: m.title, artist: m.artist } : split(m.title || m.yp_currently_playing)); return [s && one(s.title, s.artist)]; }
     case 'triton': return [...String(j).matchAll(/<nowplaying-info [^>]*timestamp="(\d+)"[\s\S]*?<\/nowplaying-info>/g)].map((m) => { const g = (k) => new RegExp(`name="${k}"><!\\[CDATA\\[([\\s\\S]*?)\\]\\]>`).exec(m[0])?.[1]; const at = +g('cue_time_start') || m[1] * 1000; const d = +g('cue_time_duration'); return one(g('cue_title'), g('track_artist_name'), at, d ? at + d : null); });
     default: return [];
   }
 }
-export async function airNow({ url, tells }, _e, signal) {
-  const src = songSource(url, tells); if (!src) return null;
+/** `streams` are the addresses of one station, [[url, tells]]: any of them may lead to the answer. */
+export async function airNow({ streams = [] }, _e, signal) {
+  const src = streams.map(([url, tells]) => songSource(url, tells)).find(Boolean); if (!src) return null;
   if (src.kind === 'zeno') { // a stream of events; the first one is enough
     const ctrl = new AbortController(); const stop = () => ctrl.abort(); signal?.addEventListener('abort', stop, { once: true }); const timer = setTimeout(stop, 8000);
     try {

@@ -21,8 +21,9 @@ function take(x, list) {
 }
 async function ask() {
   clearTimeout(timer); const my = ++turn; const x = player.current(); if (x?.src !== 'radio' || !engine.wantPlay || !engine.variant?.url) return;
-  const r = await call('airNow', { url: engine.variant.url, tells: !!engine.variant.tells }).catch(() => null); if (my !== turn) return;
-  if (!r) return; // this one doesn't tell
+  const r = await call('airNow', { streams: [engine.variant, ...(x.variants || [])].filter((v) => v?.url).map((v) => [v.url, !!v.tells]) }).catch(() => undefined); if (my !== turn) return;
+  if (r === null) return; // this one doesn't tell
+  if (!r) { timer = setTimeout(ask, 45000); return; }
   take(x, r.list); const left = r.list[0]?.ends ? r.list[0].ends - Date.now() + 4000 : 0;
   timer = setTimeout(ask, document.hidden ? 60000 : Math.min(60000, Math.max(12000, left || 20000)));
 }
