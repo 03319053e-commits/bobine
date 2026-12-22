@@ -131,7 +131,7 @@ node crawler/known.mjs                      # 更新签约艺人名单
 
 Bobine is a zero-build static site that searches 17 open sources from your browser and streams straight from each host. There is no Bobine server.
 
-- **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *extended*, and *deep crawl*, which keeps turning pages, follows artists and reads links in comments until you stop it.
+- **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
 - **Play** any of a track's formats up to 24-bit FLAC. The deck's 3¾ / 7½ / 15 ips knob sets the preference. Gapless, crossfade, varispeed, tone, A–B loop, sleep timer, autoplay, offline copies where the artist allows downloads.
