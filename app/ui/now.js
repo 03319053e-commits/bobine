@@ -164,7 +164,8 @@ export function initNow() {
   $('#mini-play').addEventListener('click', () => player.togglePlay());
   $('#mini-next').addEventListener('click', () => player.next());
   $('#mini-title').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-  new IntersectionObserver(([e]) => { deckSeen = e.isIntersecting; mini(); }, { threshold: 0.12 }).observe($('.console'));
+  new IntersectionObserver(([e]) => { deckSeen = e.isIntersecting; mini(); }, { threshold: 0.5 }) // below half, the play lever is off the screen
+    .observe($('.console'));
   addEventListener('resize', mini);
 
   const { bus } = player;
