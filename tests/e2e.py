@@ -45,7 +45,7 @@ ITEM = {'identifier': 'show77', 'title': 'Band Live at Hall on 1977-05-08', 'cre
 RIP = {'identifier': 'rip', 'title': 'Hiss [[ Full Album ]]', 'creator': 'Radiohead', 'licenseurl': 'https://creativecommons.org/publicdomain/zero/1.0/', 'format': ['VBR MP3'], 'mediatype': 'audio', 'collection': ['opensource_audio']}
 FILES = [f for i in (1, 2) for f in ({'name': f'd1t0{i}.flac', 'source': 'original', 'format': 'Flac', 'title': f'Song {i}', 'track': str(i), 'length': '5', 'size': '700000'}, {'name': f'd1t0{i}.mp3', 'source': 'derivative', 'original': f'd1t0{i}.flac', 'format': 'VBR MP3', 'length': '5', 'size': '90000'}, {'name': f'd1t0{i}.png', 'source': 'derivative', 'original': f'd1t0{i}.mp3', 'format': 'PNG'})]
 INDEX = {'v': 1, 'built': '2026-12-22', 'sites': [{'u': 'https://band.example/', 'n': 'Site Band', 'k': 1}], 'albums': [{'s': 0, 'p': 'ep/', 'b': 'ep/', 't': 'Own Site EP', 'c': 'ep/c.png', 'n': 2}], 'tracks': [[0, 'One', 0, 5, '1.mp3'], [0, 'Two', 0, 5, '2.mp3']]}
-META = {'metadata': {**ITEM, 'lineage': 'Schoeps mk4 > Nagra IV-S @ 7.5ips > DAT > FLAC', 'taper': 'A. Taper', 'description': 'A fine night.'}, 'files': FILES}
+META = {'metadata': {**ITEM, 'lineage': 'Schoeps mk4 > Nagra IV-S @ 7.5ips > DAT > FLAC', 'taper': 'A. Taper', 'description': 'A fine night.'}, 'files': FILES, 'd1': 'ia1.us.archive.org', 'dir': '/1/items/show77'}
 
 # Four stations in three towns, and a small shelf of old broadcasts.
 AIR = 'https://air.example/'; LIVE = wav(40, rate=8000)
@@ -106,6 +106,7 @@ async def fake(route):
     if u.hostname == 'api.coinbase.com': await js({'data': {'currency': 'USD', 'rates': {'CNY': '7.0', 'EUR': '0.9', 'SEK': '10'}}}); return
     if u.hostname == 'api.frankfurter.dev': await js({'base': 'USD', 'rates': {f'2026-12-{d:02}': {'CNY': 6.9, 'EUR': 0.9, 'SEK': 10.1} for d in range(10, 23)}}); return
     if u.hostname == 'www.tradingview-widget.com': await route.fulfill(status=200, content_type='text/html', body='<p>TradingView'); return
+    if u.hostname == 'ia1.us.archive.org' and 'd1t01' in u.path: await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return # the second song has moved to another machine
     if u.hostname == 'archive.org':
         if u.path.startswith(('/download/m7', '/download/day44', '/download/WUVT')): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
         if u.path.startswith('/metadata/WUVT'): await js({'metadata': {'identifier': 'w', 'title': 'WUVT'}, 'files': [{'name': 'x.mp3', 'source': 'original', 'format': 'VBR MP3', 'length': '5'}]}); return
@@ -226,8 +227,9 @@ async def run(base):
         await page.click('.type[data-type=albums]'); check('tabs narrow the results', await until(page, "location.hash.includes('t=albums') && !!document.querySelector('.grid .tile')"))
         await page.click('.grid .tile a'); check('album page shows the signal path', await until(page, "document.querySelectorAll('.step').length === 4 && !!document.querySelector('.step.reel')"))
         await page.click('.hero .btn'); check('album plays with its published waveform', await until(page, "bobine.player.current()?.title === 'Song 1' && bobine.player.engine.state === 'playing'"))
+        check('straight from the machine that holds it', await page.evaluate('bobine.player.engine.slot.direct && bobine.player.engine.analysable'))
         await page.keyboard.press('3'); check('15 ips prefers the lossless file', await until(page, "bobine.player.engine.variant.id === 'flac'"))
-        await page.keyboard.press('2')
+        await page.keyboard.press('2'); await page.evaluate("bobine.player.next()"); check('a file that has moved is found at the front door', await until(page, "bobine.player.current()?.title === 'Song 2' && bobine.player.engine.state === 'playing' && !bobine.player.engine.slot.direct && bobine.player.engine.analysable"), await st())
 
         print('composers')
         await page.goto(base + '#q=巴赫'); check('a Chinese name finds the composer', await until(page, "document.querySelector('.best-name')?.textContent === '巴赫' && document.querySelectorAll('.best .links a').length >= 5"))

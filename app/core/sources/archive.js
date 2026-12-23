@@ -119,8 +119,10 @@ export function lineageOf(md) {
 const loadMeta = (id, signal) => getJSON(META + enc(id), { signal, timeout: 20000, retries: 1 });
 
 /** An item's file list, folded into tracks that each list every format on offer. */
+/** The address of a file on the machine that holds it, good for as long as the item stays there. */
+const directTo = (meta) => { const m = meta.workable_servers?.[0] || meta.d1 || meta.server || ''; const ok = /^[\w-]+(\.[\w-]+)*\.archive\.org$/.test(m) && /^\/\d+\/items\/[\w.-]+$/.test(meta.dir || ''); return (name) => (ok ? `https://${m}${meta.dir}/${name.split('/').map(enc).join('/')}` : undefined); };
 export function tracksOf(id, meta) {
-  const md = meta.metadata || {};
+  const md = meta.metadata || {}; const direct = directTo(meta);
   const files = meta.files || [];
   const byName = new Map(files.map((f) => [f.name, f]));
   const rootOf = (f) => {
@@ -158,7 +160,7 @@ export function tracksOf(id, meta) {
       if (seen.has(vid)) continue;
       seen.add(vid);
       variants.push({ id: vid, codec: info.codec, kbps, est: !info.kbps && !f.bitrate, vbr: !!info.vbr, lossless: !!info.lossless,
-        bits: info.bits || null, rate: null, url: fileUrl(id, f.name), mime: info.mime, cors: true, size, root: f.name === root.name });
+        bits: info.bits || null, rate: null, url: fileUrl(id, f.name), direct: direct(f.name), mime: info.mime, cors: true, size, root: f.name === root.name });
     }
     if (!variants.length) continue;
     // Derivatives of a lossy original can't beat it; cap their effective quality.
@@ -364,7 +366,7 @@ export const archiveVideo = {
     };
   },
   async resolve(stub) {
-    const meta = await loadMeta(stub.id);
+    const meta = await loadMeta(stub.id); const direct = directTo(meta);
     const all = (meta.files || []).filter((f) => VIDEO_FORMATS.includes(f.format));
     // Browsers have dropped Theora, so Ogg video is a last resort.
     const modern = all.filter((f) => !/ogg/i.test(f.format));
@@ -377,7 +379,7 @@ export const archiveVideo = {
     const set = files.filter((f) => f.name === main.name || f.name === root || f.original === root).sort((a, b) => Number(a.size) - Number(b.size));
     const d = len(main);
     const variants = set.map((f) => ({ id: f.format.toLowerCase().replace(/\W+/g, '-'), codec: /ogg/i.test(f.format) ? 'OGV' : 'MP4', kbps: null,
-      est: true, url: fileUrl(stub.id, f.name), mime: /ogg/i.test(f.format) ? 'video/ogg' : 'video/mp4', cors: true, height: Number(f.height) || null, film: true }));
+      est: true, url: fileUrl(stub.id, f.name), direct: direct(f.name), mime: /ogg/i.test(f.format) ? 'video/ogg' : 'video/mp4', cors: true, height: Number(f.height) || null, film: true }));
     return { ...stub, stub: false, duration: d || null, variants: variants.slice(0, 3), picture: variants[Math.min(1, variants.length - 1)]?.url };
   },
 };

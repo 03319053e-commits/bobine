@@ -19,6 +19,14 @@ const SILENCE = 'data:audio/wav;base64,' + (() => {
 })();
 const isIOS = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const STALL_MS = 14000;
+// The Internet Archive answers with a detour to the machine that holds the file. On the way
+// WebKit (Safari, and every browser on an iPhone) forgets which part of the file it wanted,
+// gets all of it, and refuses a load that we would be allowed to meter. So there the way is
+// looked up first, unless whoever listed the file already knew the machine (variant.direct).
+const forgetful = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Android/.test(navigator.userAgent);
+const DETOUR = /^https:\/\/archive\.org\/download\//;
+const homes = new Map();
+const home = (url) => { if (!homes.has(url)) homes.set(url, fetch(url, { method: 'HEAD' }).then((r) => (r.ok && r.url) || url, () => url).then((u) => { if (u === url) homes.delete(url); return u; })); return homes.get(url); };
 const taper = (v) => v * v; // a volume knob should feel even across its travel
 const db = (x) => 20 * Math.log10(x + 1e-9);
 
@@ -51,7 +59,7 @@ export class Engine extends EventTarget {
     if (cors) el.crossOrigin = 'anonymous';
     el.setAttribute('playsinline', '');
     if (!film) { el.hidden = true; document.body.append(el); }
-    const slot = { el, cors, gain: null, key: null, seek: null, from: null, hls: null, triedPlain: false };
+    const slot = { el, cors, gain: null, key: null, seek: null, from: null, hls: null, triedPlain: false, direct: false };
     for (const type of ['play', 'playing', 'pause', 'waiting', 'ended', 'error', 'loadedmetadata', 'durationchange', 'timeupdate', 'canplay']) el.addEventListener(type, (e) => this._on(slot, e));
     return slot;
   }
@@ -167,9 +175,16 @@ export class Engine extends EventTarget {
   /** Point an element at a file, or let hls.js feed it. */
   _source(slot, variant) {
     detach(slot); slot.from = null; slot.heard = false; slot.quiet = 0;
-    if (!variant.hls || !scripted) { slot.el.src = variant.url; slot.el.load(); return; }
+    if (!variant.hls || !scripted) { this._load(slot, variant); return; }
     slot.el.removeAttribute('src');
     attach(slot, variant.url, { fail: () => { if (slot === this.slot && slot.key === variant.url) this._fail(); }, title: (song) => { if (slot === this.slot) this._emit('song', song); } });
+  }
+
+  /** By the shortest way there is. */
+  _load(slot, variant) {
+    const { el, key } = slot; const set = (u) => { slot.direct = u !== variant.url; el.src = u; el.load(); };
+    if (variant.direct || !(slot.cors && forgetful && DETOUR.test(variant.url))) { set(variant.direct || variant.url); return; }
+    el.removeAttribute('src'); el.load(); home(variant.url).then((u) => { if (slot.key !== key) return; set(u); if (slot === this.slot && this.wantPlay) this._play(); });
   }
 
   /** Fetch the next track into the spare element. */
@@ -179,9 +194,7 @@ export class Engine extends EventTarget {
     const spare = pair.find((s) => s !== this.slot && !s.fading);
     if (!spare || spare.key === variant.url) return;
     spare.key = variant.url; spare.seek = null;
-    spare.el.preload = 'auto';
-    spare.el.src = variant.url;
-    spare.el.load();
+    spare.el.preload = 'auto'; this._load(spare, variant);
   }
 
   _shape(slot, fade) {
@@ -395,6 +408,10 @@ export class Engine extends EventTarget {
   _fail() {
     const at = this.track?.live ? 0 : this.lastTime;
     const slot = this.slot;
+    // The file has moved to another machine: ask at the front door.
+    if (!this.ext && slot.direct && this.variant?.url) {
+      const { direct, ...v } = this.variant; homes.delete(v.url); this.variant = v; if (forgetful) this._plainly(at); else { this._empty(slot); this._start(v, at); } return;
+    }
     // A CORS load can fail only because the host omits CORS headers: retry it plainly.
     // The same goes for a segmented stream the script may not read, if the browser knows HLS itself.
     if (!this.ext && !slot.triedPlain && this.variant?.url && (slot.hls || this.variant.hls ? native : slot.cors)) {

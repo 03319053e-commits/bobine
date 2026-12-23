@@ -72,10 +72,10 @@ export async function initStore() {
   }
 }
 
-/** Keep what a track needs to play again; drop what belongs to a search. */
+/** Keep what a track needs to play again; drop what belongs to a search, and addresses that don't last. */
 export function storable(t) {
   const { alts, via, desc, plays, picture, ...rest } = t;
-  return { ...rest, variants: (t.variants || []).filter((v) => !v.url?.startsWith('blob:')) };
+  return { ...rest, variants: (t.variants || []).filter((v) => !v.url?.startsWith('blob:')).map(({ direct, ...v }) => v) };
 }
 const keepable = (t) => t.src !== 'local' || mem.tapes.some((x) => x.key === t.key);
 

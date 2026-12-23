@@ -130,6 +130,8 @@ To add an instrument: one line in `THINGS`, and its name as `q_…` in both lang
 - The **video element** plays film soundtracks. Showing the picture just reveals it.
 - **Official players** implement the same small interface (`play`, `pause`, `seek`, `time`, `duration`, `volume`) in `audio/embeds.js`.
 
+**The Internet Archive's detour.** `archive.org/download/…` answers with a redirect to the machine that holds the file. That costs half a second at every start and every jump, and it breaks metering in Safari: after a redirect to another host WebKit drops the byte range it was asking for, receives the whole file and refuses it. So `tracksOf()` notes the machine named in the item's metadata (`variant.direct`), the engine goes there first and falls back to the front door if the file has moved. The address isn't stored, because items do move. Where it isn't known, WebKit looks the way up with a `HEAD` request before loading.
+
 When a copy fails, the order is: next format, same recording from another source, fresh links from the same source, next track. A load that receives no data for 14 seconds counts as failed.
 
 **Torrents.** `core/formats.js` parses the file itself. If it names a web seed, files stream from there over HTTPS. Only otherwise is WebTorrent loaded; `sw.js` then turns its pieces into a normal seekable stream. Browsers can only reach WebRTC peers.
@@ -201,4 +203,4 @@ The radio page has three more scripts, described under [Radio](#radio): `radio.m
 
 - `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, station names, places, the clock of the past channels, crawler. Plain Node.
 - `tests/archive.test.mjs`: listings of records, the packed counts, whether the published numbers add up, public-domain dates, market statistics, names in both languages.
-- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word.
+- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.

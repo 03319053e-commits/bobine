@@ -160,6 +160,8 @@ test('torrents stream from their web seed when they have one', async () => {
 test('Archive items: one track per recording, every format listed', () => {
   const files = [{ name: 'a01.flac', source: 'original', format: 'Flac', title: 'One', track: '1', length: '61.5', size: '9000000' }, { name: 'a01.mp3', source: 'derivative', original: 'a01.flac', format: 'VBR MP3', length: '61.5', size: '1500000' }, { name: 'a01.png', source: 'derivative', original: 'a01.mp3', format: 'PNG' }, { name: 'a02.flac', source: 'original', format: 'Flac', title: 'Two', track: '2', length: '01:02' }];
   const t = tracksOf('item', { metadata: { title: 'Show', creator: 'Band', collection: ['Band', 'etree'], mediatype: 'etree', date: '1977-05-08' }, files });
+  const d = tracksOf('item', { d1: 'ia600106.us.archive.org', dir: '/1/items/item', metadata: { title: 'Show', creator: 'Band', collection: ['Band', 'etree'], mediatype: 'etree' }, files })[0].variants[0]; assert.ok(d.direct.startsWith('https://ia600106.us.archive.org/1/items/item/') && d.url.startsWith('https://archive.org/download/item/'));
+  assert.equal(tracksOf('item', { d1: 'evil.example', dir: '/1/items/item', metadata: {}, files })[0].variants[0].direct, undefined, 'only ever a machine of the Archive');
   assert.equal(t.length, 2);
   assert.deepEqual(t[0].variants.map((x) => x.codec), ['FLAC', 'MP3']);
   assert.equal(t[0].wave.url, 'https://archive.org/download/item/a01.png');
