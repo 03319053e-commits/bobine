@@ -132,6 +132,8 @@ async def fake(route):
     await route.fulfill(status=404, headers=head, body='')
 
 
+# The page itself cannot scroll sideways, so whatever is too wide would simply be cut off: look at the boxes.
+WIDE = '''[...document.querySelectorAll('#view *, .lib-top *')].filter((e) => { const r = e.getBoundingClientRect(); if (!r.width || (r.right <= innerWidth + 1 && r.left >= -1) || e.closest('svg')) return false; for (let p = e.parentElement; p && p.id !== 'library'; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) return false; return true; }).slice(0, 3).map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`)'''
 STATE = '(()=>{const e=bobine.player.engine,q=bobine.player.queue,x=bobine.player.current();return{s:e.state,t:e.currentTime,an:e.analysable,i:q.index,n:q.items.length,title:x&&x.title,v:e.variant&&e.variant.id,rate:e.rate,tape:!!(e.variant&&e.variant.tape)}})()'
 
 
@@ -152,7 +154,7 @@ async def run(base):
         problems = []
 
         async def fresh(sw='block', **o):
-            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale='zh-CN', timezone_id='Europe/Helsinki', permissions=['clipboard-read', 'clipboard-write'], service_workers=sw, **o)
+            c = await b.new_context(viewport=o.pop('viewport', {'width': 1360, 'height': 860}), locale=o.pop('locale', 'zh-CN'), timezone_id='Europe/Helsinki', permissions=['clipboard-read', 'clipboard-write'], service_workers=sw, **o)
             await c.route('**/*', fake); await c.route_web_socket('**/*', lambda ws: None); pg = await c.new_page() # real prices would come in through the sockets
             pg.on('pageerror', lambda e: problems.append(str(e)[:300]))
             pg.on('console', lambda m: problems.append(m.text[:300]) if 'Content Security Policy' in m.text or 'missing text' in m.text else None)
@@ -355,9 +357,12 @@ async def run(base):
         c3, p3 = await fresh(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); await p3.goto(base + '#q=tape'); await until(p3, "document.querySelectorAll('.results .row').length >= 3")
         check('nothing wider than the screen', await p3.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         await p3.tap('.results .row .row-hit'); check('the small bar appears', await until(p3, "!document.querySelector('#mini').hidden"))
-        for where, ready in (('#/markets?i=SPX', "document.querySelectorAll('.brief .head-row').length > 0"), ('#/markets/past?y=1929&m=10', "document.querySelectorAll('.brief .clip').length > 0"), ('#/news', "document.querySelectorAll('.story').length > 0"), ('#/news/past?y=1933', "document.querySelectorAll('.clip').length > 0"), ('#/records?y=1959', "document.querySelectorAll('.year-list .row').length > 0")):
-            await p3.goto(base + where); ok = await until(p3, ready, 9000); check(f'{where} fits a phone', ok and await p3.evaluate('document.documentElement.scrollWidth <= innerWidth'), [ok, await p3.evaluate('document.documentElement.scrollWidth')])
         await c3.close()
+        for size, loc in ((360, 'zh-CN'), (390, 'en-GB')):
+            c3, p3 = await fresh(viewport={'width': size, 'height': 800}, is_mobile=True, has_touch=True, locale=loc)
+            for where, ready in (('#/markets?i=SPX', "document.querySelectorAll('.brief .head-row').length > 0"), ('#/markets/past?y=1929&m=10', "document.querySelectorAll('.brief .clip').length > 0"), ('#/news', "document.querySelectorAll('.story').length > 0"), ('#/news/past?y=1933', "document.querySelectorAll('.clip').length > 0"), ('#/records?y=1959', "document.querySelectorAll('.year-list .row').length > 0")):
+                await p3.goto(base + where); ok = await until(p3, ready, 9000); await p3.wait_for_timeout(350); wide = await p3.evaluate(WIDE); check(f'{where} fits a phone, {size} {loc[:2]}', ok and not wide, [ok, wide])
+            await c3.close()
 
         print('offline')
         c4, p4 = await fresh(sw='allow'); await p4.goto(base)
