@@ -163,7 +163,12 @@ svg .f { fill: currentColor; stroke: none; }
 
 /* ---- library header ---------------------------------------------------------------------- */
 
-.lib-top { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 20px var(--gut) 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.lib-top { position: sticky; top: 0; z-index: 6; container: head / inline-size; padding: 12px var(--gut) 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; gap: 14px; }
+.find { display: none; padding: 8px 0 12px; }
+.finding .find { display: block; }
+.find-row { display: flex; align-items: center; gap: 12px; }
+.find-row .search { flex: 1; }
 .search { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; border-bottom: 2px solid var(--ink); transition: border-color .2s; }
 .search:focus-within { border-color: var(--cobalt); }
 .search-icon { flex: none; width: 22px; height: 22px; stroke: var(--ink); stroke-width: 2; }
@@ -171,10 +176,21 @@ svg .f { fill: currentColor; stroke: none; }
 .search input::placeholder { color: var(--slate-2); opacity: 1; font-weight: 400; }
 .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .search-go { margin-bottom: 4px; }
-.lib-tools { display: flex; align-items: center; gap: 2px; margin-right: -8px; }
-.how { grid-column: 1; display: flex; align-items: center; gap: 4px 14px; padding: 12px 0 2px; }
-.tabs { position: relative; grid-column: 1 / -1; display: flex; gap: 26px; margin-top: 2px; }
-.tabs a { position: relative; padding: 10px 0 11px; font-size: 15px; font-weight: 620; color: var(--slate); text-decoration: none; }
+.lib-tools { flex: none; display: flex; align-items: center; gap: 2px; margin-right: -8px; }
+.how { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 0 2px; }
+.tabs { position: relative; flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 24px; }
+.tabs a { position: relative; padding: 10px 0 13px; font-size: 18px; font-weight: 720; font-stretch: 106%; color: var(--slate); text-decoration: none; white-space: nowrap; }
+.tabs a.aside { font-size: 14px; font-weight: 620; font-stretch: 100%; }
+.tabs a.aside:nth-of-type(4) { margin-left: auto; }
+.aside svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .aside svg .f { fill: currentColor; stroke: none; }
+/* a narrow column: the two on the right become pictures */
+@container head (max-width: 490px) {
+  .tabs { gap: clamp(10px, 4.2cqw, 20px); } .tabs a { font-size: 16.5px; } #lang-btn { display: none; } .top-row { gap: 6px; }
+  .tabs a.aside { align-self: center; padding: 8px 7px; } .aside svg { display: block; } .aside .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .aside .num { position: absolute; left: calc(50% + 3px); top: 2px; margin: 0; font-size: 10.5px; }
+  .tabs a.aside + a.aside { margin-left: -8px; } .lib-tools { margin-right: -10px; }
+}
+@container head (max-width: 330px) { .tabs { gap: 8px !important; } .tabs a { font-size: 14px !important; } .tabs a.aside { padding: 8px 4px !important; } .lib-tools .icon-btn { width: 30px !important; } .top-row { gap: 2px; } }
+@container head (max-width: 372px) { .tabs { gap: 11px; } .tabs a { font-size: 15px; } .tabs a.aside { padding: 8px 5px; } .lib-tools .icon-btn { width: 36px; } }
 .tabs a:hover, .tabs a[aria-current] { color: var(--ink); }
 .tabs .num { margin-left: 5px; font-size: 12px; font-weight: 650; color: var(--cobalt); }
 .tab-ink { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--cobalt); transform-origin: 0 0; transition: transform .4s var(--ease-out); }
@@ -583,11 +599,10 @@ kbd { min-width: 22px; padding: 1px 6px; border: 1px solid var(--line); border-b
   .deck { --deck-w: min(100%, 520px) !important; }
   .now { width: min(100%, 520px); }
   .library { height: auto; min-height: 100dvh; overflow: visible; contain: none; }
-  .lib-top { padding: 12px 16px 0; }
+  .lib-top { padding: 4px 16px 0; }
   .search input { font-size: 19px; }
   .search-go { display: none; }
-  .how { grid-column: 1 / -1; padding-top: 10px; }
-  .tabs { gap: 22px; }
+  .how { padding-top: 10px; }
   .view { --gut: 16px; padding: 0 16px 120px; }
   .hero { gap: 18px; padding-top: 20px; }
   .hero-face, .hero .mosaic { width: 96px; height: 96px; }

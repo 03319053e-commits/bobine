@@ -195,5 +195,3 @@
   .band { padding: 8px 14px 4px; } .band-bars i:nth-child(20n + 4) b { visibility: visible; } .rail .tile.channel { flex-basis: 146px; }
 }
 @media (pointer: coarse) { .pickbtn { padding: 9px 11px 9px 13px; } .air-q { padding: 9px 12px; font-size: 16px; } .dial-zoom .icon-btn { width: 40px; height: 40px; } .day-hours button { padding: 10px 0; } }
-/* five tabs on the narrowest phones */
-@media (max-width: 400px) { .tabs { gap: clamp(8px, calc((100vw - 280px) / 4), 22px); } .tabs a { font-size: 14px; } .tabs .num { margin-left: 4px; } }

@@ -95,8 +95,8 @@ class ArtistPage {
     const own = [...this.parts.values()].map((p) => p.artist.bio).filter(Boolean).sort((x, y) => y.length - x.length)[0];
     if (!c && info?.name && norm(info.name) === norm(this.name) && info.name !== this.title) { this.title = info.name; this.head.querySelector('h1').textContent = info.name; }
     const text = wiki?.bio || own;
-    if (text && this.bio.dataset.t !== text.slice(0, 40)) {
-      this.bio.dataset.t = text.slice(0, 40);
+    if (text && this.bio.dataset.of !== text.slice(0, 40)) {
+      this.bio.dataset.of = text.slice(0, 40);
       const p = h('p', { class: 'clamp' }, text);
       this.bio.replaceChildren(p, h('p', { class: 'bio-foot' }, text.length > 180 ? h('button', { type: 'button', class: 'linkish', onclick: (e) => { const open = p.classList.toggle('clamp'); e.currentTarget.textContent = t(open ? 'readMore' : 'readLess'); } }, t('readMore')) : null,
         wiki?.bio ? h('a', { href: wiki.bioUrl, target: '_blank', rel: 'noopener', class: 'dim' }, t('fromWikipedia')) : null));
@@ -171,7 +171,7 @@ class ArtistPage {
     return h('div', null, h('p', { class: 'sec-note' }, t('discographyNote')), s);
   }
 
-  relabel() { this.topSig = null; this.nAlb = 0; this.nNear = 0; this.nFrom = 0; this.bio.dataset.t = ''; this.build(); }
+  relabel() { this.topSig = null; this.nAlb = 0; this.nNear = 0; this.nFrom = 0; this.bio.dataset.of = ''; this.build(); }
   dispose() { this.ctrl.abort(new DOMException('', 'AbortError')); }
 }
 export const artistPage = (route) => new ArtistPage(route);

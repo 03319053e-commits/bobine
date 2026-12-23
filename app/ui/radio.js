@@ -42,8 +42,9 @@ export function chooser({ name, any, value, label, load, tabs, on }) {
   return el;
 }
 const byCount = (a, b) => b.n - a.n;
+const latin = (cc) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc); } catch { return ''; } };
 /** Countries with how many each has, for a chooser; grouped by continent. */
-export const landItems = (counts, groupOf) => Object.entries(counts).map(([v, n]) => ({ v, n, label: landName(v), group: `@${groupOf(v)}`, find: `${landName(v)} ${v} ${new Intl.DisplayNames(['en'], { type: 'region' }).of(v)}`.toLowerCase() })).sort(byCount);
+export const landItems = (counts, groupOf) => Object.entries(counts).map(([v, n]) => ({ v, n, label: landName(v), group: `@${groupOf(v)}`, find: `${landName(v)} ${v} ${latin(v)}`.toLowerCase() })).sort(byCount);
 export const langItems = (counts) => Object.entries(counts).map(([v, n]) => ({ v, n, label: langName(v), find: `${langName(v)} ${v} ${new Intl.DisplayNames(['en'], { type: 'language' }).of(v)}`.toLowerCase() })).sort(byCount);
 
 const shuffleIcon = () => icon('shuffle');

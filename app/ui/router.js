@@ -1,5 +1,7 @@
 // Pages live in the address after "#", so back, forward and bookmarks all work.
-//   #/            discover          #q=bach&t=albums   search
+//   #/            the timeline      #/records?y=1959   one year of it
+//   #/find        discover          #q=bach&t=albums   search
+//   #/labels      #/label/d:1866    #/markets          #/markets/past?i=US,GB
 //   #/artist/Name?r=audius:id       #/album/archive/id
 //   #/queue   #/library/likes       #/playlist/id      #/opened/n
 //   #r=…          a shared playlist (links from version 1 still open)
@@ -16,7 +18,7 @@ export const define = (name, make) => { makers[name] = make; };
 
 export function parse(hash) {
   const raw = hash.replace(/^#/, '');
-  if (!raw || raw === '/') return { name: 'discover', key: 'discover' };
+  if (!raw || raw === '/') return { name: 'records', key: 'records' };
   if (raw.startsWith('r=')) { const [, payload, at] = /^r=([^&]+)(?:&t=(\d+))?/.exec(raw) || []; return { name: 'shared', payload, at: Number(at) || 0, key: `shared:${payload}` }; }
   if (raw.startsWith('q=')) {
     const p = new URLSearchParams(raw.replace(/\+/g, '%2B'));
@@ -24,9 +26,10 @@ export function parse(hash) {
     return q.trim() ? { name: 'search', q: q.trim(), type: p.get('t') || 'all', key: `search:${q.trim().toLowerCase()}` } : { name: 'discover', key: 'discover' };
   }
   const [path, query = ''] = raw.split('?');
+  if (path === '/find') return { name: 'discover', key: 'discover' };
   const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
-  if (makers[seg[0]]) return { name: seg[0], args: seg.slice(1), query: new URLSearchParams(query), hash: `#${raw}`, key: seg[0] === 'library' ? 'library' : `${seg[0]}:${path}` };
-  return { name: 'discover', key: 'discover' };
+  if (makers[seg[0]]) return { name: seg[0], args: seg.slice(1), query: new URLSearchParams(query), hash: `#${raw}`, key: ['library', 'records', 'labels'].includes(seg[0]) ? seg[0] : `${seg[0]}:${path}` };
+  return { name: 'records', key: 'records' };
 }
 
 /** On a wide screen the library column scrolls; on a phone the whole page does. */
@@ -85,7 +88,7 @@ export function start() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault();
+    e.preventDefault(); if (a.classList.contains('skip')) { $('#view').focus(); return; }
     go(a.getAttribute('href'));
   });
   addEventListener('popstate', (e) => show(parse(location.hash), { restore: !!e.state }));

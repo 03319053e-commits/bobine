@@ -109,11 +109,11 @@ class SearchPage {
     const sig = have.join() + this.type;
     if (sig !== this.sig) {
       this.sig = sig;
-      const link = (x, label) => h('a', { class: `type${x === this.type ? ' on' : ''}`, href: this.href(x), 'aria-current': x === this.type ? 'page' : null, dataset: { t: x } }, label, x === 'all' ? null : h('span', { class: 'num' }));
+      const link = (x, label) => h('a', { class: `type${x === this.type ? ' on' : ''}`, href: this.href(x), 'aria-current': x === this.type ? 'page' : null, dataset: { type: x } }, label, x === 'all' ? null : h('span', { class: 'num' }));
       this.tabs.replaceChildren(link('all', t('all')), ...have.map((x) => link(x, t(`k_${x}`))));
-      this.tabs.addEventListener('click', this.pick ??= (e) => { const a = e.target.closest('a[data-t]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); this.setType(a.dataset.t); });
+      this.tabs.addEventListener('click', this.pick ??= (e) => { const a = e.target.closest('a[data-type]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); this.setType(a.dataset.type); });
     }
-    for (const a of this.tabs.children) { const s = a.querySelector('span'); if (s) { const v = compact(this.data.totals[a.dataset.t] || 0); if (s.textContent !== v) s.textContent = v; } }
+    for (const a of this.tabs.children) { const s = a.querySelector('span'); if (s) { const v = compact(this.data.totals[a.dataset.type] || 0); if (s.textContent !== v) s.textContent = v; } }
   }
   href(type) { return `#q=${encodeURIComponent(this.q)}${type === 'all' ? '' : `&t=${type}`}`; }
   setType(type) {

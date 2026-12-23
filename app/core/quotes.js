@@ -1,0 +1,83 @@
+// What things cost right now. Only services that let a web page read them, without a key:
+//
+//   Kraken        real currency trades, around the clock (WebSocket). Its yen pairs trade too
+//                 thinly to be right, so the yen comes from the next one
+//   Hyperliquid   contracts that follow indices, bonds, metals, oil and shares. They trade
+//                 day and night, so they are close to the official number but aren't it
+//   Coinbase      reference rates for the currencies Kraken doesn't trade, once a minute
+//   Frankfurter   the European Central Bank's daily fixings since 1999, for long charts
+//
+// The page keeps one call open, quotes(), and gets at most four small updates a second.
+import { getJSON } from './http.js';
+
+const K = 'k'; const H = 'h'; const C = 'c';
+/** id: [group, source, symbol there, digits, country or two] */
+export const THINGS = {
+  EURUSD: ['fx', K, 'EUR/USD', 4], GBPUSD: ['fx', K, 'GBP/USD', 4], USDCNY: ['fx', C, 'CNY', 4], EURCNY: ['fx', C, 'CNY', 4], USDJPY: ['fx', H, 'xyz:JPY', 2], USDCHF: ['fx', K, 'USD/CHF', 4], USDCAD: ['fx', K, 'USD/CAD', 4], AUDUSD: ['fx', K, 'AUD/USD', 4], EURGBP: ['fx', K, 'EUR/GBP', 4], EURCHF: ['fx', K, 'EUR/CHF', 4],
+  USDSEK: ['fx', C, 'SEK', 3], USDNOK: ['fx', C, 'NOK', 3], USDDKK: ['fx', C, 'DKK', 3], USDPLN: ['fx', C, 'PLN', 3], USDINR: ['fx', C, 'INR', 2], USDKRW: ['fx', C, 'KRW', 1], USDHKD: ['fx', C, 'HKD', 4], USDSGD: ['fx', C, 'SGD', 4], USDTWD: ['fx', C, 'TWD', 2], USDTHB: ['fx', C, 'THB', 2], USDBRL: ['fx', C, 'BRL', 3], USDMXN: ['fx', C, 'MXN', 2], USDTRY: ['fx', C, 'TRY', 2], USDZAR: ['fx', C, 'ZAR', 2],
+  SPX: ['index', H, 'xyz:SP500', 1, 'US'], NDX: ['index', H, 'xyz:XYZ100', 0, 'US'], N225: ['index', H, 'xyz:JP225', 0, 'JP'], K200: ['index', H, 'xyz:KR200', 2, 'KR'], NIFTY: ['index', H, 'xyz:NIFTY', 0, 'IN'], EWT: ['index', H, 'xyz:EWT', 2, 'TW'], EWZ: ['index', H, 'xyz:EWZ', 2, 'BR'],
+  US2Y: ['bond', H, 'para:2Y', 3, 'US'], US10Y: ['bond', H, 'para:10Y', 3, 'US'], US30Y: ['bond', H, 'para:30Y', 3, 'US'], TLT: ['bond', H, 'xyz:TLT', 2, 'US'],
+  XAU: ['goods', H, 'xyz:GOLD', 1], XAG: ['goods', H, 'xyz:SILVER', 2], XPT: ['goods', H, 'xyz:PLATINUM', 1], HG: ['goods', H, 'xyz:COPPER', 3], WTI: ['goods', H, 'xyz:CL', 2], BRENT: ['goods', H, 'xyz:BRENTOIL', 2], GAS: ['goods', H, 'xyz:NATGAS', 3],
+  NVDA: ['share', H, 'xyz:NVDA', 2, 'US'], AAPL: ['share', H, 'xyz:AAPL', 2, 'US'], MSFT: ['share', H, 'xyz:MSFT', 2, 'US'], GOOGL: ['share', H, 'xyz:GOOGL', 2, 'US'], AMZN: ['share', H, 'xyz:AMZN', 2, 'US'], META: ['share', H, 'xyz:META', 2, 'US'], TSLA: ['share', H, 'xyz:TSLA', 2, 'US'], TSM: ['share', H, 'xyz:TSM', 2, 'TW'], ASML: ['share', H, 'xyz:ASML', 1, 'NL'], NOK: ['share', H, 'xyz:NOK', 3, 'FI'], TENCENT: ['share', H, 'xyz:TENCENT', 2, 'CN'], BABA: ['share', H, 'xyz:BABA', 2, 'CN'], SMSN: ['share', H, 'xyz:SMSN', 2, 'KR'], SOFTBANK: ['share', H, 'xyz:SOFTBANK', 2, 'JP'],
+};
+export const GROUPS = ['fx', 'index', 'bond', 'goods', 'share'];
+const byS = (s) => Object.entries(THINGS).filter(([, v]) => v[1] === s);
+const HL = 'https://api.hyperliquid.xyz/info'; const KR = 'https://api.kraken.com/0/public'; const live = { fresh: true, noStore: true, timeout: 15000 };
+let line = Promise.resolve();
+/** Hyperliquid counts requests, so they queue up: eight a second at most, and a pause when it says so. */
+async function post(body, signal) {
+  for (let k = 0; ; k++) {
+    const turn = line; let next; line = new Promise((r) => { next = r; }); await turn; setTimeout(next, 125); if (signal?.aborted) throw signal.reason ?? new DOMException('Cancelled', 'AbortError');
+    try { return await getJSON(HL, { ...live, signal, init: { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } }); } catch (e) { if (e?.name === 'AbortError' || k > 3) throw e; await wait(2500 * (k + 1), signal); }
+  }
+}
+const wait = (ms, signal) => new Promise((r) => { const end = () => { clearTimeout(t); signal?.removeEventListener('abort', end); r(); }; const t = setTimeout(end, ms); signal?.addEventListener('abort', end, { once: true }); });
+
+/** A socket that comes back by itself. `ask` is sent on opening, `hear` gets every message. */
+function socket(url, ask, hear, signal, down) {
+  let ws = null; let tries = 0; let beat = 0;
+  const open = () => {
+    if (signal.aborted) return; try { ws = new WebSocket(url); } catch { down?.(); return; } let got = false;
+    ws.onopen = () => { for (const m of ask) ws.send(JSON.stringify(m)); clearInterval(beat); beat = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ method: 'ping' })); }, 30000); };
+    ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch { return; } if (!got) { got = true; tries = 0; } hear(m); };
+    ws.onclose = () => { clearInterval(beat); if (signal.aborted) return; if (!got) down?.(); setTimeout(open, Math.min(30000, 1500 * 2 ** tries++)); };
+  };
+  open(); signal.addEventListener('abort', () => { clearInterval(beat); try { ws?.close(); } catch { /* never opened */ } }, { once: true });
+}
+
+/** Streams [price, percent since yesterday] per id until it is cancelled. */
+export async function quotes(_a, emit, signal) {
+  const now = {}; const before = {}; let dirty = {}; let last = 0; let timer = 0; const seen = new Set(); const state = { k: 0, h: 0, c: 0 };
+  const send = () => { timer = 0; last = Date.now(); const q = dirty; dirty = {}; emit({ q, at: last, state }); };
+  const put = (id, p, src) => { if (!(p > 0)) return; state[src] = Date.now(); if (now[id] === p && seen.has(id)) return; now[id] = p; seen.add(id); dirty[id] = [p, before[id] ? (p / before[id] - 1) * 100 : null, THINGS[id][0] === 'bond' && id !== 'TLT' && before[id] ? p - before[id] : null]; if (!timer) timer = setTimeout(send, Math.max(0, 250 - (Date.now() - last))); };
+
+  const kr = new Map(byS(K).map(([id, v]) => [v[2], id])); const hl = new Map(byS(H).map(([id, v]) => [v[2], id]));
+  const ticker = async () => { const j = await getJSON(`${KR}/Ticker?pair=${[...kr.keys()].map((s) => s.replace('/', '')).join(',')}`, { ...live, signal }); for (const [k, v] of Object.entries(j.result || {})) { const s = k.replace(/^Z([A-Z]{3})Z([A-Z]{3})$/, '$1$2'); const id = THINGS[s] ? s : null; if (!id) continue; before[id] = Number(v.o) || before[id]; put(id, (Number(v.a[0]) + Number(v.b[0])) / 2, K); } };
+  const mids = async () => { for (const dex of ['xyz', 'para']) { const [meta, ctx] = await post({ type: 'metaAndAssetCtxs', dex }, signal); meta.universe.forEach((u, i) => { const id = hl.get(u.name); if (!id) return; before[id] = Number(ctx[i].prevDayPx) || before[id]; put(id, Number(ctx[i].midPx || ctx[i].markPx), H); }); } };
+  const rates = async () => { const [j, y] = await Promise.all([getJSON('https://api.coinbase.com/v2/exchange-rates?currency=USD', { ...live, signal }), Object.keys(before).some((k) => THINGS[k][1] === C) ? null : fix(signal)]); const of = (r, id) => { const a = id.slice(0, 3); return Number(r[id.slice(3)]) / (a === 'USD' ? 1 : Number(r[a])); }; if (y) for (const [id] of byS(C)) before[id] = of(y, id); for (const [id] of byS(C)) put(id, of(j.data.rates, id), C); };
+  const every = async (ms, job) => { while (!signal.aborted) { await job().catch(() => {}); await wait(ms, signal); } };
+
+  await Promise.allSettled([ticker(), mids()]); every(60000, rates); let krDown = false; let hlDown = false;
+  socket('wss://ws.kraken.com/v2', [{ method: 'subscribe', params: { channel: 'ticker', symbol: [...kr.keys()], event_trigger: 'bbo' } }], (m) => { if (m.channel === 'ticker') { krDown = false; for (const d of m.data || []) { const id = kr.get(d.symbol); if (id) put(id, (d.bid + d.ask) / 2 || d.last, K); } } }, signal, () => { krDown = true; });
+  socket('wss://api.hyperliquid.xyz/ws', ['xyz', 'para'].map((dex) => ({ method: 'subscribe', subscription: { type: 'allMids', dex } })), (m) => { if (m.channel === 'allMids') { hlDown = false; for (const [k, v] of Object.entries(m.data?.mids || {})) { const id = hl.get(k); if (id) put(id, Number(v), H); } } }, signal, () => { hlDown = true; });
+  // Yesterday's prices move on too, and where sockets are blocked this keeps the numbers coming.
+  every(15000, async () => { if (krDown) await ticker(); if (hlDown) await mids(); }); every(300000, async () => { await wait(300000, signal); if (!signal.aborted) { await ticker(); await mids(); } });
+  await new Promise((r) => signal.addEventListener('abort', r, { once: true })); clearTimeout(timer); return null;
+}
+/** The central bank's fixing before the latest one, per dollar. */
+async function fix(signal) { const d = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${d}..?base=USD`, { signal, timeout: 15000 }).catch(() => null); const days = Object.keys(j?.rates || {}).sort(); return days.length ? j.rates[days[Math.max(0, days.length - 2)]] : null; }
+
+/** How far back, and in what steps. */
+export const SPANS = { h: 3600e3, d: 864e5, w: 7 * 864e5, m: 30 * 864e5, y: 365 * 864e5, all: 0 };
+const cache = new Map();
+/** A line for a chart: { t: seconds, v } from `span` ago until now. */
+export async function candles({ id, span = 'd', small = false }, _e, signal) {
+  const key = `${id}|${span}|${small}`; const c = cache.get(key); if (c && Date.now() - c.at < (span === 'h' ? 20e3 : small ? 600e3 : 120e3)) return c.value;
+  const [, src, sym] = THINGS[id]; const now = Date.now(); const from = SPANS[span] ? now - SPANS[span] : 0; let list = []; let start = null;
+  const ecb = async () => { const inv = /USD$/.test(id); const cur = inv ? [id.slice(0, 3), 'USD'] : [id.slice(0, 3), id.slice(3)]; const a = new Date(from || Date.UTC(1999, 0, 4)).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${a}..?base=${cur[0]}&symbols=${cur[1]}`, { signal, timeout: 25000 }); return Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[cur[1]]]); };
+  if (src === K && span !== 'all') { const step = { h: 1, d: small ? 30 : 5, w: 15, m: 60, y: 1440 }[span]; const j = await getJSON(`${KR}/OHLC?pair=${sym.replace('/', '')}&interval=${step}`, { ...live, signal }); const rows = Object.values(j.result || {}).find(Array.isArray) || []; list = rows.map((r) => [r[0], Number(r[4])]); }
+  else if (src === H) { const step = { h: '1m', d: small ? '30m' : '5m', w: '1h', m: '4h', y: '1d', all: '1d' }[span]; const rows = await post({ type: 'candleSnapshot', req: { coin: sym, interval: step, startTime: from || now - 3 * 365 * 864e5, endTime: now } }, signal); list = (rows || []).map((r) => [Math.round(r.T / 1000), Number(r.c)]); }
+  else { list = await ecb(); if (span !== 'all' && list.length < 3) { const j = await getJSON(`https://api.frankfurter.dev/v1/${new Date(now - 12 * 864e5).toISOString().slice(0, 10)}..?base=${id.slice(0, 3)}&symbols=${id.slice(3)}`, { signal, timeout: 15000 }); list = Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[id.slice(3)]]); } }
+  list = list.filter(([t, v]) => v > 0 && (!from || t * 1000 >= from || src === C)); if (from && list.length && list[0][0] * 1000 > from + (now - from) * 0.12) start = list[0][0]; // it hasn't been around that long
+  const value = { t: Float64Array.from(list, (x) => x[0]), v: Float64Array.from(list, (x) => x[1]), start, daily: src === C || (src === K && span === 'all') }; cache.set(key, { at: now, value }); return value;
+}

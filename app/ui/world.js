@@ -5,7 +5,8 @@ import { t, lang } from '../i18n.js';
 
 const books = {};
 const book = (type, style = 'long') => (books[`${type}.${lang()}.${style}`] ||= new Intl.DisplayNames([lang() === 'zh' ? 'zh-CN' : 'en-GB'], { type, style, fallback: 'code' }));
-export const landName = (cc) => { if (!cc) return ''; if (cc[0] === '@') return t(`cont_${cc.slice(1)}`); try { return book('region', cc === 'HK' || cc === 'MO' ? 'short' : 'long').of(cc); } catch { return cc; } };
+const GONE = new Set(['SU', 'YU', 'XC', 'DD', 'AH', 'EA', 'XS', 'XM']); // no longer on the map, or never were
+export const landName = (cc) => { if (!cc) return ''; if (cc[0] === '@') return t(`cont_${cc.slice(1)}`); if (GONE.has(cc)) return t(`land_${cc}`); try { return book('region', cc === 'HK' || cc === 'MO' ? 'short' : 'long').of(cc); } catch { return cc; } };
 export const langName = (code) => { try { const n = book('language').of(code); return n === code ? code.toUpperCase() : n; } catch { return code; } };
 /** 芬兰赫尔辛基 / Helsinki, Finland. `x` has a town and a country, or only one of them. */
 export function placeName(x) {

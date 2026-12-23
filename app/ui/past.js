@@ -10,6 +10,7 @@ import { go, note } from './router.js';
 import { Dial } from './dial.js';
 import { modes, chooser, landItems, langItems } from './radio.js';
 import { placeName, landName, langName, dateText } from './world.js';
+import { setYear, door, doors } from './when.js';
 import { continentOf, CONTINENTS } from '../core/stations.js';
 
 const { engine } = player;
@@ -56,10 +57,10 @@ export function pastPage() {
     E.reset = quiet(t('clearFilters'), { onclick: () => { E.q.value = ''; set({ from: 0, land: '', lang: '', kind: '', q: '', day: '' }); } });
     E.year = h('output', { class: 'band-year num' }); E.bars = h('div', { class: 'band-bars', 'aria-hidden': 'true' }); E.range = h('input', { type: 'range', class: 'band-range', step: '1', 'aria-label': t('yearScale'), oninput: () => pick(+E.range.value) }); E.any = quiet(t('allYears'), { class: 'band-any', onclick: () => set({ from: 0 }) });
     E.band = h('div', { class: 'band' }, h('div', { class: 'band-top' }, E.year, E.any), h('div', { class: 'band-scale' }, E.bars, h('i', { class: 'band-needle', 'aria-hidden': 'true' }), E.range));
-    E.note = h('span'); E.plate = h('div', { class: 'plate' }, h('div', { class: 'dial flat waiting' })); E.here = h('section', { class: 'here', 'aria-label': t('atNeedle'), hidden: true }); E.list = h('div', { class: 'air-list' }); E.stations = h('div', { class: 'keeps' }, waiting(4));
+    E.note = h('span'); E.plate = h('div', { class: 'plate' }, h('div', { class: 'dial flat waiting' })); E.here = h('section', { class: 'here', 'aria-label': t('atNeedle'), hidden: true }); E.list = h('div', { class: 'air-list' }); E.doors = h('div'); E.stations = h('div', { class: 'keeps' }, waiting(4));
     el.replaceChildren(h('header', { class: 'air-head' }, modes('past'), h('div', { class: 'sec-tools' }, E.reset, iconBtn('share', t('shareLink'), { onclick: () => sharePage(hash(), t('mode_past')) }))),
       section(t('timeChannels'), E.shelf, { note: t('timeChannelsNote') }),
-      section(t('yearDial'), h('div', null, E.kinds, h('div', { class: 'air-filters' }, h('div', { class: 'picks' }, E.land, E.lang, E.day), E.q), h('div', { class: 'time-machine' }, E.plate, E.band), E.here, E.list), { note: E.note }),
+      section(t('yearDial'), h('div', null, E.kinds, h('div', { class: 'air-filters' }, h('div', { class: 'picks' }, E.land, E.lang, E.day), E.q), h('div', { class: 'time-machine' }, E.plate, E.band), E.doors, E.here, E.list), { note: E.note }),
       section(t('keptStations'), E.stations, { note: t('keptStationsNote') }));
     if (w) fill(); drawFilters();
   }
@@ -83,11 +84,12 @@ export function pastPage() {
     E.bars.replaceChildren(...out); E.year.textContent = g.day ? dateText(`2000-${g.day}`, { year: false }) : g.from ? String(g.from) : `${w.y0}–${w.y1}`; E.any.hidden = !g.from; E.band.classList.toggle('any', !g.from);
     E.range.value = String(g.from || w.y1); E.range.setAttribute('aria-valuetext', g.from ? String(g.from) : t('allYears')); E.band.style.setProperty('--p', ((g.from || w.y1) - w.y0 + 0.5) / (w.y1 - w.y0 + 1));
   }
-  let fast = 0; const pick = (y) => { g.day = ''; g.from = y; E.year.textContent = String(y); E.band.style.setProperty('--p', (y - w.y0 + 0.5) / (w.y1 - w.y0 + 1)); E.band.classList.remove('any'); clearTimeout(fast); fast = setTimeout(() => set({ from: y }), 70); };
+  let fast = 0; const pick = (y) => { g.day = ''; g.from = y; setYear(y); E.year.textContent = String(y); E.band.style.setProperty('--p', (y - w.y0 + 0.5) / (w.y1 - w.y0 + 1)); E.band.classList.remove('any'); clearTimeout(fast); fast = setTimeout(() => set({ from: y }), 70); };
 
   async function set(v) {
     const land = g.land; Object.assign(g, v); drawFilters(); if (visible) note(hash()); if (!w) return;
     const my = ++turn; const r = await call('pastFind', { g, n: 40 }).catch(() => null); if (my !== turn) return; if (!r) { E.list.replaceChildren(message(t('loadFailedShort'), { label: t('retry'), run: () => set({}) })); return; }
+    if (g.from) setYear(g.from); E.doors.replaceChildren(doors(...(g.from ? [door(`#/records?y=${g.from}`, t('yearRecords', { y: g.from }), t('doorRecords')), door(`#/markets/past?y=${g.from}`, t('yearMarkets', { y: g.from }), t('marketsPast'))] : [])));
     total = r.total; shown = r.list; dial.show(r.counts); drawBand(r.years); drawList(); here = -1; E.here.hidden = true; dial._mark(-1); dial.at = -1;
     if (g.land && g.land !== land) { const ids = []; for (let i = 0; i < w.names.length; i++) if (r.counts[i] && (g.land[0] === '@' ? continentOf(w.names[i][2]) === g.land.slice(1) : w.names[i][2] === g.land)) ids.push(i); const to = dial.frame(ids, { most: 9 }); if (to) dial.fly(to); }
   }

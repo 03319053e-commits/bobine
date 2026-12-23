@@ -72,11 +72,16 @@ function lead(x, o) {
 const airSub = (x, o) => h('span', { class: 'row-sub' }, o.place === false || !(placeName(x) || x.artist) ? null : h('span', null, placeName(x) || x.artist), x.past && o.when !== false && x.date?.length > 4 ? h('span', { class: 'num' }, dateText(x.date, { year: o.when === 'full' })) : o.when === 'full' && x.past && x.date ? h('span', { class: 'num' }, dateText(x.date)) : null, x.styles?.length ? h('span', { class: o.place === false ? '' : 'dim' }, styleNames(x)) : null,
   x.langs?.length && o.tongue !== false && (o.place === false || x.past) ? h('span', { class: 'dim tongue' }, x.langs.slice(0, 2).map(langName).join(', ')) : null, x.far ? h('span', { class: 'dim' }, t('farAway')) : null, x.past && x.album ? h('span', { class: 'dim from' }, x.album) : null, o.origin === false || x.past ? null : h('span', { class: 'dim' }, x.origin));
 
+export const labelHref = (id) => `#/label/${enc(id).replace('%3A', ':')}`;
+/** Second line of a record on the timeline: who, on which label, and the evening if it was one. */
+const recordSub = (x) => h('span', { class: 'row-sub' }, x.artist ? h('span', null, x.artist) : null, x.tl.label ? (x.tl.lab ? h('a', { class: 'row-link dim', href: labelHref(x.tl.lab) }, x.tl.label) : h('span', { class: 'dim' }, x.tl.label)) : null, x.date?.length > 7 && x.tl.m === 'off' ? h('span', { class: 'dim num' }, dateText(x.date, { year: false })) : null);
+const recordBadge = (x) => h('span', { class: 'badge medium' }, t(x.tl.m === 'off' ? `kd2_${x.tl.k || 'live'}` : `md_${x.tl.m}`));
+
 /** One playable thing. o: { no, sortable, remove, bare, album:false, origin:false } */
 export function trackRow(x, o = {}) {
   const who = artistOf(x);
   const liked = likes.has(x.key);
-  const sub = (x.kind === 'station' && (x.cc || x.styles)) || x.past ? airSub(x, o) : o.bare && x.kind !== 'show' ? null : h('span', { class: 'row-sub' },
+  const sub = x.tl && !x.album && o.origin !== true ? recordSub(x) : (x.kind === 'station' && (x.cc || x.styles)) || x.past ? airSub(x, o) : o.bare && x.kind !== 'show' ? null : h('span', { class: 'row-sub' },
     x.artist ? (who ? h('a', { class: 'row-link', href: artistHref(who) }, x.artist) : h('span', null, x.artist)) : null,
     o.album !== false && x.album && x.album !== x.title ? (x.albumRef ? h('a', { class: 'row-link dim', href: albumHref({ ...x.albumRef, title: x.album, artist: x.artist, art: x.art }) }, x.album) : h('span', { class: 'dim' }, x.album)) : null,
     x.kind === 'show' && x.date ? h('span', { class: 'dim num' }, x.date) : null,
@@ -87,7 +92,7 @@ export function trackRow(x, o = {}) {
     lead(x, o),
     h('span', { class: 'row-text' }, h('span', { class: 'row-title' }, x.title), sub),
     iconBtn('heart', liked ? t('unlike') : t('like'), { class: `row-like${liked ? ' on' : ''}`, 'data-act': 'like', 'aria-pressed': String(liked) }),
-    trackBadge(x),
+    x.tl && !x.variants?.length ? recordBadge(x) : trackBadge(x),
     x.live ? h('span', { class: 'row-dur live' }, t('live')) : h('span', { class: 'row-dur num' }, x.duration ? fmtTime(x.duration) : ''),
     o.remove ? iconBtn('x', t('remove'), { 'data-act': 'remove' }) : null,
     iconBtn('dots', t('more'), { 'data-act': 'menu', 'aria-haspopup': 'menu' }));

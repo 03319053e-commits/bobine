@@ -17,6 +17,9 @@ import { chaptersFrom } from './formats.js';
 import { SOURCES, adapterFor, audius, archive, hearthis, radio, wavlake, indie } from './sources/index.js';
 import { indieIndex } from './sources/indie.js';
 import * as air from './air.js';
+import { tlOpen, tlSlice, tlYear, tlFacts, tlMore, tlOne, tlThrough, labFind, labOne, labMore } from './records.js';
+import { quotes, candles } from './quotes.js';
+import { mkOpen, mkYear, mkStats } from './markets.js';
 
 let session = null;
 
@@ -97,6 +100,7 @@ export function scanPage(html, base) {
 const { airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo, pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows } = air;
 
 export const handlers = {
+  tlOpen, tlSlice, tlYear, tlFacts, tlMore, tlOne, tlThrough, labFind, labOne, labMore, quotes, candles, mkOpen, mkYear, mkStats,
   airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo: ({ id }) => stationInfo(id), pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows,
 
   async search(args, emit) {

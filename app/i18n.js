@@ -1,5 +1,6 @@
 // Words. The engravings on the machine (NIVEAU, LAMPE, IPS…) stay as they are.
 import * as radio from './i18n-radio.js';
+import * as archive from './i18n-archive.js';
 
 const zh = {
   // navigation and search
@@ -58,7 +59,7 @@ const zh = {
   // settings
   language: '语言', lighting: '灯光', day: '日间', night: '夜灯', playback: '播放', data: '数据', dataNote: '歌单、喜欢和历史只存在这个浏览器里。换设备前可以先备份。', shortcuts: '快捷键', about: '关于',
   k_space: '播放或暂停', k_seek: '快退、快进 10 秒', k_skip: '上一首、下一首', k_vol: '音量', k_find: '搜索', k_like: '喜欢', k_shuffle: '随机', k_repeat: '循环', k_loop: '标记 A–B 循环', k_mute: '静音', k_meter: '换一种表', k_lamp: '夜灯', k_focus: '专注模式', k_quality: '走带速度', k_help: '打开这一页',
-  aboutP1: 'Bobine 只收录音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开能看到原始页面和授权。', aboutP2: '搜索、播放和歌单都在你的浏览器里完成，没有自己的服务器。分享链接把整份歌单写在网址里。', aboutP3: '商业平台的内容只通过它们的官方播放器播放，不会抽取音轨。', sourceCode: '源代码', credits: '音源与致谢',
+  aboutP1: 'Bobine 是一台开盘机和三座档案：唱片、广播、市场。能播放的只有音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开能看到原始页面和授权；还在版权期内的唱片只有数字。', aboutP2: '搜索、播放和歌单都在你的浏览器里完成，没有自己的服务器。分享链接把整份歌单写在网址里。', aboutP3: '商业平台的内容只通过它们的官方播放器播放，不会抽取音轨。', sourceCode: '源代码', credits: '音源与致谢',
 };
 
 const en = {
@@ -108,10 +109,10 @@ const en = {
 
   language: 'Language', lighting: 'Lighting', day: 'Day', night: 'Night', playback: 'Playback', data: 'Your data', dataNote: 'Playlists, likes and history live in this browser only. Back up before you switch devices.', shortcuts: 'Shortcuts', about: 'About',
   k_space: 'Play or pause', k_seek: 'Back or forward 10 s', k_skip: 'Previous or next', k_vol: 'Volume', k_find: 'Search', k_like: 'Like', k_shuffle: 'Shuffle', k_repeat: 'Repeat', k_loop: 'Mark an A–B loop', k_mute: 'Mute', k_meter: 'Another meter', k_lamp: 'Night light', k_focus: 'Focus mode', k_quality: 'Tape speed', k_help: 'This page',
-  aboutP1: 'Bobine only lists music published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
+  aboutP1: 'Bobine is an open-reel deck and three archives: records, radio and markets. It only plays what was published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence; records still in copyright are numbers only.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
 };
 
-Object.assign(zh, radio.zh); Object.assign(en, radio.en);
+Object.assign(zh, radio.zh, archive.zh); Object.assign(en, radio.en, archive.en);
 const packs = { zh, en };
 let cur = 'zh';
 export const lang = () => cur;

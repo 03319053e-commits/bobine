@@ -19,6 +19,9 @@ import { initSettings, drawSettings } from './ui/settings.js';
 import { composersPage } from './ui/composers.js';
 import { radioPage } from './ui/radio.js';
 import { pastPage, channelPage, keepPage } from './ui/past.js';
+import { recordsPage } from './ui/records.js';
+import { labelsPage, labelPage } from './ui/labels.js';
+import { marketsPage, marketsPastPage } from './ui/markets.js';
 
 const { engine, bus } = player;
 setLang(detect(settings.lang));
@@ -72,23 +75,22 @@ bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sam
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
+for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
 
 let lastSearch = null;
 function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }
 router.bus.addEventListener('page', ({ detail: pg }) => {
   if (pg.route.name === 'search') lastSearch = location.hash;
   for (const a of $$('#tabs a')) if (a.dataset.tab === pg.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  const looking = ['search', 'discover'].includes(pg.route.name); $('.lib-top').classList.toggle('finding', looking); if (looking) $('#find-btn').setAttribute('aria-current', 'page'); else $('#find-btn').removeAttribute('aria-current');
   ink();
   if (!player.current()) document.title = pg.title ? `${pg.title} — Bobine` : 'Bobine';
   if (pg.route.name !== 'search') { const q = $('#q'); if (document.activeElement !== q) q.value = ''; }
   if (cover) { const from = cover; cover = null; flyCover(from, pg); }
 });
-$('#tabs').addEventListener('click', (e) => {
-  const a = e.target.closest('a'); if (a?.dataset.tab !== 'search') return;
-  e.preventDefault(); e.stopPropagation();
-  if (lastSearch && router.current()?.route.name !== 'search') router.go(lastSearch); else { $('#q').focus(); $('#q').select(); }
-});
+/** Search waits behind the magnifier. It goes back to the last results, or to the page of ideas. */
+function find() { const at = router.current()?.route.name; if (at !== 'search' && at !== 'discover') router.go(lastSearch || '#/find'); if (narrow()) $('#library').scrollIntoView(); $('#q').focus(); $('#q').select(); }
+$('#find-btn').addEventListener('click', find);
 addEventListener('resize', ink);
 document.fonts?.ready.then(ink);
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', `${Math.round(e.target.offsetHeight)}px`)).observe($('.lib-top'));
@@ -120,7 +122,7 @@ addEventListener('keydown', (e) => {
   const x = player.current();
   const does = {
     ' ': () => player.togglePlay(), ArrowRight: () => (e.shiftKey ? (deck.kick('next'), player.next()) : player.seekBy(10)), ArrowLeft: () => (e.shiftKey ? (deck.kick('prev'), player.prev()) : player.seekBy(-10)),
-    ArrowUp: () => engine.setVolume(engine.volume + 0.05), ArrowDown: () => engine.setVolume(engine.volume - 0.05), '/': () => { if (narrow()) $('#library').scrollIntoView(); $('#q').focus(); $('#q').select(); },
+    ArrowUp: () => engine.setVolume(engine.volume + 0.05), ArrowDown: () => engine.setVolume(engine.volume - 0.05), '/': find,
     l: () => x && toggleLike(x), s: () => { player.setShuffle(!settings.shuffle); toast(t(settings.shuffle ? 'shuffleOn' : 'shuffleOff')); }, r: () => { player.setRepeat({ off: 'all', all: 'one', one: 'off' }[settings.repeat]); toast(t(`rep_${settings.repeat}`)); }, b: () => player.markLoop(),
     m: () => { engine.setMuted(!engine.muted); toast(t(engine.muted ? 'muted' : 'unmuted')); }, v: nextMeter, n: () => setLamp(!settings.lamp), f: () => focusMode(), Escape: () => { if (document.body.classList.contains('focus')) focusMode(false); else closeMenu(); },
     1: () => player.setQuality('eco'), 2: () => player.setQuality('high'), 3: () => player.setQuality('lossless'), '?': () => $('#settings-btn').click(),

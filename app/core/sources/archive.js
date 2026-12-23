@@ -6,6 +6,7 @@ import { getJSON } from '../http.js';
 import { asText, naturalCompare, parseLength } from '../util.js';
 import { norm, stripHtml, matchScore } from '../text.js';
 import { artist, albumKey, licenseFromUrl } from '../model.js';
+import { pickOne } from '../openly.js';
 import { knownArtists, trustItem, isRip, namesKnown, titledKnown } from '../trust.js';
 
 const ADV = 'https://archive.org/advancedsearch.php';
@@ -325,8 +326,12 @@ export default {
 
   async resolve(stub) {
     const tracks = tracksOf(stub.id, await loadMeta(stub.id));
+    if (stub.tl && !stub.file) { // a row of the timeline stands for a whole item
+      const x = pickOne(tracks, stub); if (!x) throw new Error('Track not found in item'); const whole = tracks.length > 1;
+      return { ...x, key: stub.key, tl: stub.tl, title: whole ? x.title : stub.title, artist: stub.artist || x.artist, artistRef: whole ? x.artistRef : null, album: whole ? stub.title : null, albumRef: whole ? { src: 'archive', id: stub.id } : null, date: stub.date || x.date, art: x.art || stub.art, license: stub.license || x.license, stub: false };
+    }
     const copy = stub.file && `/${stub.file.split('/').map(encodeURIComponent).join('/')}`; // the file named may be one of a track's several copies
-    const hit = tracks.find((t) => t.file === stub.file) || tracks.find((t) => copy && t.variants.some((v) => v.url?.endsWith(copy))) || tracks.find((t) => t.title === stub.title) || (stub.file ? null : tracks[0]);
+    const hit = tracks.find((t) => t.file === stub.file) || tracks.find((t) => copy && t.variants.some((v) => v.url?.endsWith(copy))) || tracks.find((t) => t.title === stub.title) || (stub.file ? null : pickOne(tracks, stub)); // a shared row of the timeline names the item only
     if (!hit) throw new Error('Track not found in item');
     if (stub.past) return { ...hit, ...stub, duration: hit.duration, variants: hit.variants, wave: hit.wave, dl: hit.dl, stub: false }; // a broadcast keeps the name it was listed under
     return { ...hit, stub: false };
