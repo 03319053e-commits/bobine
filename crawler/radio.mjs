@@ -229,7 +229,7 @@ const all = await directory(); log(`${all.length} listings`);
 const { locate, hans } = await geonames(all);
 const list = candidates(all, locate); const chosen = arg('reuse') || arg('recheck') ? [] : choose(list); if (chosen.length) log(`${chosen.length} to try`);
 
-const good = [];
+const good = []; const NO = /^(40[1-9]|410|451|file|http hop|redirect)$/; // a clear answer
 /** What earlier runs know about a station, under any of its listings. */
 const known = (s) => { const out = []; for (const id of s.ids) for (const v of before.get(id) || []) if (!TAKEN.test(v.url) && !out.some((x) => x.url === v.url)) out.push(v); return out; };
 /** Nothing left of a station, or only the slow relay? Its other listings may know another address. */
@@ -239,18 +239,23 @@ const again = arg('recheck'); const before = arg('reuse') || again ? new Map(unp
 const best = (l) => l.sort((a, b) => relayed(a.url) - relayed(b.url) || (b.blind ? 0 : 1) - (a.blind ? 0 : 1) || b.cors - a.cors || a.hls - b.hls || (b.kbps || 100) - (a.kbps || 100));
 if (again) await each(list.filter((s) => known(s).length), 90, async (s, k) => {
   // Only a clear answer counts against an address that worked before; a bad moment doesn't.
-  const out = []; for (const v of known(s)) { if (relayed(v.url)) { out.push(v); continue; } const st = { tries: [bare(v.url), v.url].filter(Boolean).map((url) => ({ url, hls: v.hls })), codec: v.codec, kbps: v.kbps, ssl: true }; const r = await test(st); if (r) { if (!out.some((o) => o.url === r.url)) out.push({ ...v, url: r.url, cors: r.blind ? v.cors : r.cors, codec: r.codec || v.codec }); } else if (/^(40[1-9]|410|451|file|http hop|redirect)$/.test(st.why)) { if (arg('verbose')) log('  out', st.why, s.name, v.url.slice(0, 110)); } else out.push(v); }
+  const out = []; for (const v of known(s)) { if (relayed(v.url)) { out.push(v); continue; } const st = { tries: [bare(v.url), v.url].filter(Boolean).map((url) => ({ url, hls: v.hls })), codec: v.codec, kbps: v.kbps, ssl: true }; const r = await test(st); if (r) { if (!out.some((o) => o.url === r.url)) out.push({ ...v, url: r.url, cors: r.blind ? v.cors : r.cors, codec: r.codec || v.codec }); } else if (NO.test(st.why)) { if (arg('verbose')) log('  out', st.why, s.name, v.url.slice(0, 110)); } else out.push(v); }
   await more(s, out);
   if (k % 1500 === 0) log(`  ${k} ${mins()}`); if (out.length) good.push({ ...s, streams: best(out).slice(0, 3) });
 });
 else if (before) await each(list, 40, async (s) => { const l = known(s); if (!l.length) return; await more(s, l); good.push({ ...s, streams: best(l).slice(0, 3) }); });
+// Some servers don't answer the machine this runs on, or not in time, and answer everybody else. A station from the last
+// list stays unless somebody clearly says no; the directory, which asks every station once a day, still has to list it.
+const last = !before && !arg('no-probe') && !arg('out') && existsSync(OUT) ? new Map(unpack(JSON.parse(readFileSync(OUT, 'utf8'))).stations.map((s) => [s.id, s.streams])) : new Map(); let stayed = 0;
 if (!before) await each(chosen, arg('no-probe') ? 1 : 90, async (s, k) => {
   const out = [];
   for (const x of s.streams.slice(0, 5)) { const r = arg('no-probe') ? { url: x.tries[0].url, codec: x.codec || 'STREAM', kbps: x.kbps, cors: true, hls: !!x.tries[0].hls } : await test(x); if (r && !out.some((o) => o.url === r.url)) out.push(r); if (out.length === 3) break; }
   if (k % 1500 === 0) log(`  ${k} ${mins()}`);
+  if (!out.length) { const no = new Set(s.streams.filter((x) => NO.test(x.why)).flatMap((x) => x.tries.map((y) => y.url))); for (const id of s.ids) for (const v of last.get(id) || []) if (!no.has(v.url) && !TAKEN.test(v.url) && !out.some((o) => o.url === v.url)) out.push(v); if (out.length) stayed++; }
   if (!out.length) return;
-  good.push({ ...s, streams: best(out) });
+  good.push({ ...s, streams: best(out).slice(0, 3) });
 });
+if (stayed) log(`${stayed} of the last list didn't answer here and stay`);
 log(`${good.length} play (${mins()})`, JSON.stringify(Object.fromEntries(Object.entries(why).sort((a, b) => b[1] - a[1]).slice(0, 16))));
 // Icecast servers can say what is playing. Ask each one once, whether pages may read it.
 if (!arg('no-probe') && (!before || arg('songs'))) {
