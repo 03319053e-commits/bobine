@@ -39,15 +39,17 @@ jobs:
         run: node crawler/radio.mjs
       - if: contains(env.WHAT, 'airwaves')
         run: node crawler/airwaves.mjs
-      # Counts from the newest Discogs dump, names from the Internet Archive; each needs the other's list of labels.
-      # If one of their servers has a bad day the old lists stay, the markets are still renewed, and the run ends red.
+      # What can be played comes from the Internet Archive; if that has a bad day the old lists stay, the markets
+      # are still renewed, and the run ends red. The counts come from the monthly Discogs dump. Its server doesn't
+      # answer GitHub's machines at the moment: then the counts stay as they are until somebody runs pressings.mjs.
       - if: contains(env.WHAT, 'records')
         id: records
         run: |
-          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records &&
-          node --max-old-space-size=6000 crawler/pressings.mjs --cache /tmp/discogs --also /tmp/records/heard.json &&
-          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records ||
-          { git checkout -- data; echo "failed=yes" >> "$GITHUB_OUTPUT"; }
+          list() { node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records; }
+          if ! list; then git checkout -- data; echo "failed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          cp -r data /tmp/listed
+          if node --max-old-space-size=6000 crawler/pressings.mjs --cache /tmp/discogs --also /tmp/records/heard.json && list; then exit 0; fi
+          rm -rf data && cp -r /tmp/listed data; echo "::warning::No new Discogs dump; the counts stay as they are."
       - if: contains(env.WHAT, 'markets')
         run: pip install --quiet pandas openpyxl xlrd && python3 crawler/markets.py
       # Whatever came out has to add up before it is published, and no list may lose a fifth of itself overnight:

@@ -214,7 +214,7 @@ node crawler/records.mjs     # 再跑一次只要几秒，给录音补上厂牌�
 pip install pandas openpyxl xlrd && python3 crawler/markets.py       # 历史走势（不到一分钟）
 ```
 
-GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新电台，每月 6 日更新唱片时间线和市场历史，核对无误后提交并发布。其他几份可以在那里手动更新。
+GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新电台，每月 6 日更新唱片时间线里能播放的录音和市场历史，核对无误后提交并发布。Discogs 目前不答复 GitHub 的机器，所以发行数要在自己的电脑上更新。其他几份可以在那里手动更新。
 
 **想加入或移除你的网站或电台？** 网站请提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。电台请直接在 [Radio Browser](https://www.radio-browser.info) 上添加或更正，下次更新就会带过来。
 
