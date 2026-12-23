@@ -97,7 +97,7 @@ export function radioPage() {
 
   function mount() {
     dial?.dispose();
-    dial = new Dial({ label: t('dialLabel'), zh: lang() === 'zh', name: (i, n) => (n ? `${nameOf(i)} ${n}` : nameOf(i)), time: timeIn, on: { settle, pass, tap: (i, how) => { if (how === 'key' || i === here) listen(); else { engine.unlock(); dial.tune(i, { by: 'tap', s: Math.max(dial.cam.s, dial.min * 2) }); } }, drag: (on) => { if (on) onAir = isOn(); }, hush } });
+    dial = new Dial({ label: t('dialLabel'), zh: lang() === 'zh', name: (i, n) => (n ? `${nameOf(i)} ${n}` : nameOf(i)), time: timeIn, on: { settle, pass, tap: (i, how) => { if (how === 'key' || i === here) listen(); else { engine.unlock(); dial.tune(i, { by: 'tap' }); } }, drag: (on) => { if (on) onAir = isOn(); }, hush } });
     E.dial = dial; dial.places(w.lat, w.lon);
     const zoom = h('div', { class: 'dial-zoom' }, iconBtn('plus', t('zoomIn'), { onclick: () => dial.zoom(1.8) }), iconBtn('minus', t('zoomOut'), { onclick: () => dial.zoom(1 / 1.8) }));
     dial.el.append(zoom); E.plate.replaceChildren(dial.el);
@@ -123,7 +123,7 @@ export function radioPage() {
   function start(list, i = 0) { E.mine = list[i].key; player.playList(list, i, { from: { title: here >= 0 ? placeName(placeOf(here)) : t('radio'), href: hash() } }); }
   function listen() { const l = E.local || []; if (!l.length) return; engine.unlock(); if (isOn() && l.some((x) => x.key === player.current().key)) player.pause(); else start(l, 0); }
   const step = (dx) => { engine.unlock(); const i = dial.next(dx, 0); if (i >= 0) { onAir = isOn(); dial.tune(i, { by: 'step' }); } };
-  async function random() { engine.unlock(); const x = await call('airRandom', { f }).catch(() => null); if (!x) return; const i = find(x); if (i < 0) { player.playList([x], 0); toast(x.title); return; } E.pick = x.key; dial.tune(i, { by: 'random', s: Math.max(dial.min * 1.9, Math.min(dial.cam.s, dial.min * 4)) }); }
+  async function random() { engine.unlock(); const x = await call('airRandom', { f }).catch(() => null); if (!x) return; const i = find(x); if (i < 0) { player.playList([x], 0); toast(x.title); return; } E.pick = x.key; dial.tune(i, { by: 'random' }); }
   const find = (x) => (x?.town ? w.names.findIndex((n) => n[0] === x.town.en && n[2] === x.cc) : -1);
 
   /** A link to one station: turn there and have it ready to play. */
@@ -186,7 +186,7 @@ export function radioPage() {
     // Chosen somewhere else, from a list or a preset: whatever the dial was about to play no longer counts.
     const x = player.current(); const mine = x?.key === E.mine; if (!mine) { picked++; onAir = false; if (engine.near < 1) engine.detune(0); }
     drawPresets(); if (!visible || !w || x?.src !== 'radio') return; const i = find(x);
-    if (i >= 0 && !dial.dragging && (mine ? i !== here && !dial.anim : i !== here || dial.anim)) dial.tune(i, { by: 'follow', s: Math.max(dial.cam.s, dial.min * 1.9) });
+    if (i >= 0 && !dial.dragging && (mine ? i !== here && !dial.anim : i !== here || dial.anim)) dial.tune(i, { by: 'follow' });
   };
   const onState = (e) => { if ((e.detail === 'playing' || e.detail === 'error' || e.detail === 'paused') && engine.near < 1 && !dial?.dragging) engine.detune(0); };
   player.bus.addEventListener('track', onTrack); player.bus.addEventListener('state', onState);

@@ -72,7 +72,7 @@ export function pastPage() {
     E.boxes = w.channels.map(channelBox); const row = E.boxes.slice(); E.shelf.replaceChildren(shelf(row, (x) => x));
     E.stations.replaceChildren(...w.stations.map((s) => h('a', { class: 'keep', href: `#/radio/station/${enc(s.id)}` }, h('b', null, s.name), h('span', null, placeName(s)), h('span', { class: 'dim' }, s.langs.map(langName).join(', ')), h('span', { class: 'num' }, `${s.from.slice(0, 4)}–${s.to.slice(0, 4)}`), h('span', { class: 'dim num' }, t(s.keep === 'hours' ? 'hoursN' : 'showsN', { n: compact(s.n) })))));
     dial?.dispose();
-    dial = new Dial({ label: t('pastDialLabel'), zh: lang() === 'zh', name: (i, n) => (n ? `${label(i)} ${n}` : label(i)), time: () => '', on: { settle, tap: (i, how) => { if (how === 'key' || i === here) listen(); else dial.tune(i, { by: 'tap', s: Math.max(dial.cam.s, dial.min * 2) }); } } });
+    dial = new Dial({ label: t('pastDialLabel'), zh: lang() === 'zh', name: (i, n) => (n ? `${label(i)} ${n}` : label(i)), time: () => '', on: { settle, tap: (i, how) => { if (how === 'key' || i === here) listen(); else dial.tune(i, { by: 'tap' }); } } });
     dial.night = false; dial.scale = false; dial.el.classList.add('flat'); dial.places(w.lat, w.lon); dial.el.append(h('div', { class: 'dial-zoom' }, iconBtn('plus', t('zoomIn'), { onclick: () => dial.zoom(1.8) }), iconBtn('minus', t('zoomOut'), { onclick: () => dial.zoom(1 / 1.8) }))); E.plate.replaceChildren(dial.el); E.dial = dial;
     dial.cam.x = 12; dial.cam.y = 30;
     const ys = Object.keys(w.years).map(Number); w.y0 = Math.min(...ys); w.y1 = Math.max(...ys); E.range.min = w.y0; E.range.max = w.y1;

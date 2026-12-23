@@ -33,6 +33,7 @@ export class Dial {
     this.canvas = h('canvas', { class: 'dial-sheet', 'aria-hidden': 'true' });
     this.el = h('div', { class: 'dial', tabindex: '0', role: 'group', 'aria-label': label }, this.canvas, h('i', { class: 'dial-needle', 'aria-hidden': 'true' }), h('i', { class: 'dial-lens', 'aria-hidden': 'true' }), this.tip = h('span', { class: 'dial-tip', hidden: true, 'aria-hidden': 'true' }));
     this.g = this.canvas.getContext('2d', { alpha: true });
+    this.el.dial = this; // for the tests
     this.cam = { x: 10, y: 45, s: 0 }; this.v = { x: 0, y: 0 };
     this.n = 0; this.px = new Float32Array(0); this.py = new Float32Array(0); this.counts = null; this.at = -1; this.near = -1;
     this.anim = null; this.held = new Map(); this.night = true; this.scale = true; this.pulses = [];
@@ -86,13 +87,14 @@ export class Dial {
     return best;
   }
 
-  /** Glide somewhere. Long flights rise and come down again. */
+  /** Glide somewhere. The scale only changes if another one is asked for (a country, the zoom
+      keys): moving across the sheet never makes the picture smaller, not even on the way. */
   fly(to, { ms, then } = {}) {
     this.v.x = this.v.y = 0; const from = { ...this.cam }; const s1 = clamp(to.s || from.s, this.min || 1, this.max || 60);
     const dx = wrap(to.x - from.x); const end = this._keep({ x: from.x + dx, y: to.y, s: s1 }); const dy = end.y - from.y;
     if (calm() || !this.w || !this.seen) { this.cam = end; this.anim = null; this.paint(); then?.(); return; }
-    const far = Math.hypot(dx, dy) * Math.min(from.s, s1); const dip = clamp(Math.log2(1 + far / (this.w * 0.9)), 0, 2.2);
-    this.anim = { from, dx, dy, s1, dip, t: 0, ms: ms || clamp(320 + far * 0.45, 380, 1150), then }; this._go();
+    const far = Math.hypot(dx, dy) * Math.min(from.s, s1);
+    this.anim = { from, dx, dy, s1, t: 0, ms: ms || clamp(320 + far * 0.4, 380, 1150), then }; this._go();
   }
   tune(i, { s, by = 'pick' } = {}) { if (i < 0) return; this.fly({ x: this.px[i], y: this.py[i], s: s || this.cam.s }, { then: () => this._settle(i, by) }); }
   /** Frame a set of places, e.g. a country, by where its stations are: a far island doesn't
@@ -138,7 +140,7 @@ export class Dial {
       const q = this.held.get(e.pointerId); const dx = p[0] - q[0]; const dy = p[1] - q[1]; this.held.set(e.pointerId, p);
       if (this.held.size === 2) { const [a, b] = [...this.held.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); this.zoom(d / (spread || d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true); spread = d; this.cam.x -= dx / 2 / this.cam.s; this.cam.y += dy / 2 / this.cam.s; moved = 99; this._keep(this.cam); return; }
       moved += Math.abs(dx) + Math.abs(dy); if (moved < 5) return;
-      if (!this.dragging) { this.dragging = true; el.classList.add('drag'); this.on.drag?.(true); }
+      if (!this.dragging) { this.dragging = true; el.classList.add('turning'); this.on.drag?.(true); }
       const now = performance.now(); const dt = Math.max(1, now - last) / 1000; last = now;
       this.cam.x -= dx / this.cam.s; this.cam.y += dy / this.cam.s; this._keep(this.cam);
       const k = 1 - Math.exp(-dt / 0.05); this.v.x += (-dx / this.cam.s / dt - this.v.x) * k; this.v.y += (dy / this.cam.s / dt - this.v.y) * k;
@@ -175,7 +177,7 @@ export class Dial {
   }
   /** Let go: roll on, and come to rest on a station if there is one. */
   _coast() {
-    if (this.dragging) { this.dragging = false; this.el.classList.remove('drag'); }
+    if (this.dragging) { this.dragging = false; this.el.classList.remove('turning'); }
     const rx = this.cam.x + this.v.x * TAU_COAST; const ry = this._keep({ ...this.cam, y: this.cam.y + this.v.y * TAU_COAST }).y;
     const i = this.find(rx, ry, 74);
     const x = i >= 0 ? this.cam.x + wrap(this.px[i] - rx) + (rx - this.cam.x) : rx; const y = i >= 0 ? this.py[i] : ry;
@@ -198,8 +200,8 @@ export class Dial {
       if (rest) { c.x = a.to.x; c.y = a.to.y; this.v.x = this.v.y = 0; this.anim = null; a.then?.(); }
     } else if (a) {
       a.t += (dt * 1000) / a.ms; const t = Math.min(1, a.t); const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-      const s = Math.exp(Math.log(a.from.s) + (Math.log(a.s1) - Math.log(a.from.s)) * e) / (1 + a.dip * Math.sin(Math.PI * e) * 0.55);
-      this.cam = this._keep({ x: a.from.x + a.dx * e, y: a.from.y + a.dy * e, s: Math.max(this.min, s) });
+      const s = a.s1 === a.from.s ? a.s1 : a.from.s * (a.s1 / a.from.s) ** e;
+      this.cam = this._keep({ x: a.from.x + a.dx * e, y: a.from.y + a.dy * e, s });
       if (t >= 1) { this.cam.x = wrap(this.cam.x); this.anim = null; a.then?.(); }
     }
     if (this.dragging || a?.spring) { // which station passes under the needle, and how far off it is

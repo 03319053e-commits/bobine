@@ -3,7 +3,7 @@
    2. Keep a copy of the app itself, so it opens without a connection.
    App files are always checked against the server first, so an update shows up on
    the next visit instead of waiting for a cache to expire. */
-const CACHE = 'bobine-app-9';
+const CACHE = 'bobine-app-10';
 const SCOPE = self.registration.scope;
 
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(stock().catch(() => {})); });

@@ -261,8 +261,8 @@ svg .f { fill: currentColor; stroke: none; }
 .row-like { opacity: 0; }
 .row:hover .row-like, .row:focus-within .row-like, .row-like.on { opacity: 1; }
 .rows.tight .row { min-height: 44px; contain-intrinsic-size: auto 44px; }
-.drag { flex: none; width: 22px; height: 34px; margin: 0 -6px 0 -4px; display: grid; place-items: center; color: var(--slate-2); cursor: grab; touch-action: none; }
-.drag svg { width: 14px; height: 14px; }
+.row > .drag { flex: none; width: 22px; height: 34px; margin: 0 -6px 0 -4px; display: grid; place-items: center; color: var(--slate-2); cursor: grab; touch-action: none; }
+.row > .drag svg { width: 14px; height: 14px; }
 .row.dragging { background: var(--mist); box-shadow: 0 6px 18px rgba(12, 22, 51, .16); z-index: 2; }
 .queue .row.played { opacity: .55; }
 .queue .row.current { background: var(--mist-2); }

@@ -199,6 +199,19 @@ async def run(base):
         check('between stations there is noise', await page.evaluate('bobine.player.engine.hiss.x > 0.3 && bobine.player.engine.near < 0.7')); await page.wait_for_timeout(200); await page.mouse.up()
         check('letting go falls back to the station', await until(page, 'bobine.player.engine.near === 1 && bobine.player.engine.hiss.x === 0') and (await st())['title'] == before, await st())
         await page.focus('.dial'); await page.keyboard.press('ArrowLeft'); await page.wait_for_timeout(60); await page.click('.air-list .row:has-text("Tokyo") .row-hit'); await page.wait_for_timeout(1900); check('a station chosen while the dial is turning is the one that stays', (await st())['title'] == 'Tokyo Jazz' and await page.evaluate(here) == '东京', await st())
+        # Moving across the map must never change the size of the picture: not while a hand is on it, not on the way to another town.
+        watch = "(()=>{const el=document.querySelector('.dial'),d=el.dial;window.sizes=[];window.look=1;const f=()=>{sizes.push([el.offsetWidth,el.offsetHeight,+d.cam.s.toFixed(5),d.w]);if(look)requestAnimationFrame(f)};f()})()"
+        async def steady(act, wait=900):
+            await page.evaluate(watch); await act(); await page.wait_for_timeout(wait); s = await page.evaluate('(window.look=0,sizes)'); return len(s) > 10 and all(v == s[0] for v in s), [s[0], next((v for v in s if v != s[0]), None)]
+        async def pull(dx, dy=0):
+            await page.mouse.move(x, y + 60); await page.mouse.down()
+            for k in range(1, 13): await page.mouse.move(x + dx * k / 12, y + 60 + dy * k / 12); await page.wait_for_timeout(12)
+            await page.mouse.up()
+        async def swipe():
+            await page.mouse.move(x, y)
+            for k in range(10): await page.mouse.wheel(40, 0); await page.wait_for_timeout(14)
+        for what, act in (('dragging', lambda: pull(190)), ('dragging at a slant', lambda: pull(-170, 40)), ('a sideways swipe', swipe), ('a click at the edge', lambda: page.mouse.click(box['x'] + box['width'] * .93, y)), ('the next town', lambda: page.click('.here-tools .icon-btn >> nth=1')), ('a random station', lambda: page.click('.here-tools .btn'))):
+            ok, info = await steady(act); check(f'the map keeps its size: {what}', ok, info)
         await page.evaluate("bobine.player.playList([{ ...bobine.player.current() }], 0)"); await page.click('.air-list .row:has-text("Samba") .row-hit'); check('a host without permission still plays', await until(page, "bobine.player.current()?.title === 'Rádio Samba' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable"), await st())
 
         await page.evaluate("bobine.player.playList([{ ...bobine.player.current(), key: 'radio:hush', title: 'Hush', variants: [{ id: 'live', codec: 'WAV', url: 'https://air.example/hush.wav', mime: '', cors: true, live: true }] }], 0)")
