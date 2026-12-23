@@ -4,7 +4,7 @@ export const zh = {
   radio: '广播', openDial: '在世界刻度盘上找', mode_live: '正在播出', mode_past: '历史频道',
   byStyle: '按风格选台', byLand: '地区', byLang: '语言', byPart: '当地时间', byKind: '按类型选', anywhere: '全球', anyLang: '全部', anyTime: '不限', findInList: '查找', noMatchInList: '没有匹配的。', allOf: '{name}，全部',
   part_dawn: '清晨', part_day: '白天', part_evening: '傍晚', part_night: '深夜', part_dawn_h: '5–9 点', part_day_h: '9–17 点', part_evening_h: '17–22 点', part_night_h: '22–5 点', partNote: '那边此刻正是',
-  lossOnly: '无损台', lossRadio: '只看用 FLAC 无损直播的台', findStation: '台名或城市', foundStation: '这里就是 {name}', stationGone: '这个台已经不在目录里了', clearFilters: '清除筛选',
+  lossOnly: '无损台', lossRadio: '只看用 FLAC 无损直播的台', findStation: '台名或城市', foundStation: '这里就是 {name}', stationGone: '这个台已经不在目录里了', farAway: '境外较慢', clearFilters: '清除筛选',
 
   dialLabel: '世界刻度盘。拖动调台；方向键跳到下一座城市，回车播放。', pastDialLabel: '录音地图。拖动查看；方向键跳到下一个地方，回车播放。', zoomIn: '放大', zoomOut: '缩小',
   atNeedle: '指针下的地方', openSea: '这里没有电台', openSeaNote: '再转一点，或者用左右箭头找下一座城市。', nextWest: '往西，下一座城市', nextEast: '往东，下一座城市', surprise: '随便听听',
@@ -46,7 +46,7 @@ export const en = {
   radio: 'Radio', openDial: 'Find them on the world dial', mode_live: 'On air now', mode_past: 'Past broadcasts',
   byStyle: 'Filter by style', byLand: 'Region', byLang: 'Language', byPart: 'Local time', byKind: 'Filter by kind', anywhere: 'World', anyLang: 'Any', anyTime: 'Any', findInList: 'Find', noMatchInList: 'No match.', allOf: 'All of {name}',
   part_dawn: 'Early morning', part_day: 'Daytime', part_evening: 'Evening', part_night: 'Night', part_dawn_h: '5–9', part_day_h: '9–17', part_evening_h: '17–22', part_night_h: '22–5', partNote: 'Where it is now',
-  lossOnly: 'Lossless', lossRadio: 'Only stations that stream lossless FLAC', findStation: 'Name or town', foundStation: 'This is {name}', stationGone: 'That station is no longer in the directory', clearFilters: 'Clear filters',
+  lossOnly: 'Lossless', lossRadio: 'Only stations that stream lossless FLAC', findStation: 'Name or town', foundStation: 'This is {name}', stationGone: 'That station is no longer in the directory', farAway: 'Slow outside China', clearFilters: 'Clear filters',
 
   dialLabel: 'World dial. Drag to tune; arrow keys jump to the next town, Enter plays.', pastDialLabel: 'Map of recordings. Drag to look around; arrow keys jump to the next place, Enter plays.', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
   atNeedle: 'Under the needle', openSea: 'Nothing here', openSeaNote: 'Turn a little further, or use the arrows to find the next town.', nextWest: 'Next town to the west', nextEast: 'Next town to the east', surprise: 'Surprise me',

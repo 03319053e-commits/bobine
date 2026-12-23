@@ -2,6 +2,7 @@
 // passed the directory's last check are kept.
 import { getJSON, isAbort } from '../http.js';
 import { httpsOnly } from '../util.js';
+import { turnsAway } from '../stations.js';
 
 const HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info', 'https://all.api.radio-browser.info'];
 let preferred = 0;
@@ -46,7 +47,7 @@ function map(s) {
     plays: s.clickcount || 0, variants,
   };
 }
-const usable = (s) => s && s.lastcheckok === 1 && /^https:\/\//.test(s.url_resolved || '');
+const usable = (s) => s && s.lastcheckok === 1 && /^https:\/\//.test(s.url_resolved || '') && !turnsAway(s.url_resolved);
 const COMMON = 'hidebroken=true&is_https=true&order=clickcount&reverse=true';
 
 function collect(lists, max) {

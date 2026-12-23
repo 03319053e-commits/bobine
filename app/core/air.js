@@ -3,7 +3,7 @@
 // loaded the first time they are needed and then stay in memory.
 import { getJSON, isAbort } from './http.js';
 import { pad2, httpsOnly } from './util.js';
-import { unpack, styleBit, styleList, STYLES, continentOf, fromDirectory, MIME } from './stations.js';
+import { unpack, styleBit, styleList, STYLES, continentOf, fromDirectory, MIME, turnsAway, relayed } from './stations.js';
 import { directory } from './sources/radio.js';
 
 const file = (name) => fetch(new URL(`../../data/${name}`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
@@ -16,6 +16,10 @@ const land = (cc) => { try { return (cc && en.of(cc)) || ''; } catch { return ''
 let live = null; let known = null;
 const stations = () => (live ||= file('radio.json').then((j) => {
   const all = unpack(j); known = new Map(all.stations.map((s) => [s.id, s]));
+  // Far from China, stations that only a slow relay carries come after the ones that will play well.
+  const abroad = !/^(Asia\/(Shanghai|Urumqi|Chongqing|Harbin|Kashgar)|PRC)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); const near = (l) => l.sort((a, b) => a.far - b.far);
+  for (const s of all.stations) s.far = abroad && s.streams.every((v) => relayed(v.url));
+  if (abroad) { near(all.stations); for (const p of all.places) near(p.list); }
   for (const s of all.stations) s.words = flat(`${s.name} ${s.place && !s.soft ? `${s.place.en} ${s.place.zh}` : ''}`);
   return all;
 }).catch((e) => { live = null; throw e; }));
@@ -26,7 +30,7 @@ export function stationTrack(s) {
   return {
     kind: 'station', key: `radio:${s.id}`, src: 'radio', id: s.id, title: s.name, artist: [p && !s.soft ? p.en : null, land(s.cc)].filter(Boolean).join(', '),
     town: p && !s.soft ? { i: p.i, en: p.en, zh: p.zh } : null, cc: s.cc || null, tz: s.zone || null, langs: s.langs, styles: styleList(s.style), album: null, duration: null, live: true,
-    art: httpsOnly(s.art) || null, link: s.home || null, license: null, origin: 'Radio Browser', plays: s.plays,
+    art: httpsOnly(s.art) || null, link: s.home || null, license: null, origin: 'Radio Browser', plays: s.plays, ...(s.far ? { far: true } : {}),
     variants: s.streams.map((v, i) => ({ id: i ? `live${i + 1}` : 'live', codec: v.codec, kbps: v.kbps, lossless: v.codec === 'FLAC', url: v.url, mime: v.hls ? '' : MIME[v.codec] || '', cors: v.cors, ...(v.hls ? { hls: true } : {}), ...(v.tells ? { tells: true } : {}), live: true })),
   };
 }
@@ -87,7 +91,7 @@ export async function airFacets({ f = {} }) {
 }
 /** Somewhere you wouldn't have gone: any place counts the same, however many stations it has. */
 export async function airRandom({ f = {} }) {
-  const list = await pick(f); if (!list.length) return null; const by = new Map(); for (const s of list) { const k = s.place ? s.place.i : `c${s.cc}`; if (!by.has(k)) by.set(k, []); by.get(k).push(s); }
+  const every = await pick(f); const good = every.filter((s) => !s.far); const list = good.length ? good : every; if (!list.length) return null; const by = new Map(); for (const s of list) { const k = s.place ? s.place.i : `c${s.cc}`; if (!by.has(k)) by.set(k, []); by.get(k).push(s); }
   const spots = [...by.values()]; const spot = spots[Math.floor(Math.random() * spots.length)]; return stationTrack(spot[Math.floor(Math.random() * Math.min(5, spot.length))]);
 }
 
@@ -99,7 +103,7 @@ export async function airMore({ f = {}, from = 0 }, _e, signal) {
   if (f.q) p.set('name', f.q); if (f.style) p.set('tag', TAG[f.style] || f.style); if (f.lang) p.set('language', lname.of(f.lang).toLowerCase()); if (f.land && f.land[0] !== '@') p.set('countrycode', f.land);
   const rows = await directory(`/json/stations/search?${p}`, { signal }); await stations().catch(() => null);
   const seen = new Set(); const list = [];
-  for (const r of rows) { if (r.lastcheckok !== 1 || !/^https:/.test(r.url_resolved || '') || /H\.264|FLV/.test(r.codec || '') || known?.has(r.stationuuid)) continue; const k = r.url_resolved.replace(/[?#].*$/, ''); if (seen.has(k)) continue; seen.add(k); list.push(stationTrack(fromDirectory(r))); }
+  for (const r of rows) { if (r.lastcheckok !== 1 || !/^https:/.test(r.url_resolved || '') || turnsAway(r.url_resolved) || /H\.264|FLV/.test(r.codec || '') || known?.has(r.stationuuid)) continue; const k = r.url_resolved.replace(/[?#].*$/, ''); if (seen.has(k)) continue; seen.add(k); list.push(stationTrack(fromDirectory(r))); }
   return { list, more: rows.length >= 100, next: from + 100 };
 }
 
@@ -116,7 +120,6 @@ export function songSource(url, tells = false) {
   if ((m = /^(https:\/\/[^/]+)\/listen\/([^/]+)\/[^/]+/i.exec(url)) && !/radioking/.test(url)) return { kind: 'azura', url: `${m[1]}/api/nowplaying/${m[2]}` };
   if ((m = /streamtheworld\.com(?::\d+)?\/(?:api\/livestream-redirect\/)?([A-Z0-9_]{4,}?)(?:_SC|\.mp3|\.aac|[/?]|$)/i.exec(url))) return { kind: 'triton', url: `https://np.tritondigital.com/public/nowplaying?mountName=${m[1].toUpperCase()}&numberToFetch=4&eventType=track` };
   if ((m = /live365\.com\/([ab]\d{4,})/i.exec(url))) return { kind: 'live365', url: `https://api.live365.com/station/${m[1]}` };
-  if ((m = /somafm\.com\/(?:hls\/([a-z0-9]+)\/|([a-z0-9]+)-\d+-)/i.exec(url))) return { kind: 'soma', url: `https://somafm.com/songs/${m[1] || m[2]}.json` };
   if ((m = /radiofrance\.fr\/([a-z]+)[-/]/i.exec(url)) && FRANCE[m[1]]) return { kind: 'france', url: `https://api.radiofrance.fr/livemeta/pull/${FRANCE[m[1]]}` };
   if (/^https:\/\/[^/]*\bkexp/i.test(url)) return { kind: 'kexp', url: 'https://api.kexp.org/v2/plays/?limit=8' };
   if ((m = /ntslive\.net\/stream(2?)(?:$|\?)/i.exec(url))) return { kind: 'nts', url: 'https://www.nts.live/api/v2/live', path: m[1] || '1' };
@@ -134,7 +137,6 @@ export function readSongs(kind, j, path = '') {
     case 'radioco': return [j.current_track, ...(j.history || []).slice(0, 6)].map((x) => { const s = split(x?.title); return s && one(s.title, s.artist, Date.parse(x.start_time)); });
     case 'azura': return [j.now_playing, ...(j.song_history || []).slice(0, 6)].map((x) => x?.song && one(x.song.title || x.song.text, x.song.artist, x.played_at * 1000, x.duration ? (x.played_at + x.duration) * 1000 : null));
     case 'live365': return [j['current-track'], ...(j['last-played'] || []).slice(0, 6)].map((x) => x && one(x.title, x.artist, Date.parse(String(x.start || '').replace(' ', 'T')), Date.parse(String(x.end || '').replace(' ', 'T'))));
-    case 'soma': return (j.songs || []).slice(0, 7).map((x) => one(x.title, x.artist, x.date * 1000));
     case 'jar': return [one(j.title, j.artist)];
     case 'kexp': return (j.results || []).filter((x) => x.play_type === 'trackplay').map((x) => one(x.song, x.artist, Date.parse(x.airdate)));
     case 'nts': { const x = (j.results || []).find((c) => c.channel_name === path)?.now; return [x && one(x.broadcast_title, '', Date.parse(x.start_timestamp), Date.parse(x.end_timestamp))]; }

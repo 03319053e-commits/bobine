@@ -70,7 +70,7 @@ function lead(x, o) {
 }
 /** Second line of a station or an old broadcast: where, what kind, which language, when. */
 const airSub = (x, o) => h('span', { class: 'row-sub' }, o.place === false || !(placeName(x) || x.artist) ? null : h('span', null, placeName(x) || x.artist), x.past && o.when !== false && x.date?.length > 4 ? h('span', { class: 'num' }, dateText(x.date, { year: o.when === 'full' })) : o.when === 'full' && x.past && x.date ? h('span', { class: 'num' }, dateText(x.date)) : null, x.styles?.length ? h('span', { class: o.place === false ? '' : 'dim' }, styleNames(x)) : null,
-  x.langs?.length && o.tongue !== false && (o.place === false || x.past) ? h('span', { class: 'dim tongue' }, x.langs.slice(0, 2).map(langName).join(', ')) : null, x.past && x.album ? h('span', { class: 'dim from' }, x.album) : null, o.origin === false || x.past ? null : h('span', { class: 'dim' }, x.origin));
+  x.langs?.length && o.tongue !== false && (o.place === false || x.past) ? h('span', { class: 'dim tongue' }, x.langs.slice(0, 2).map(langName).join(', ')) : null, x.far ? h('span', { class: 'dim' }, t('farAway')) : null, x.past && x.album ? h('span', { class: 'dim from' }, x.album) : null, o.origin === false || x.past ? null : h('span', { class: 'dim' }, x.origin));
 
 /** One playable thing. o: { no, sortable, remove, bare, album:false, origin:false } */
 export function trackRow(x, o = {}) {

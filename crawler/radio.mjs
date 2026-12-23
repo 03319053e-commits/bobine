@@ -5,6 +5,7 @@
 //   node crawler/radio.mjs --geo DIR            use saved GeoNames files
 //   node crawler/radio.mjs --no-probe           skip the network checks (for a quick look)
 //   node crawler/radio.mjs --reuse radio.json   trust an earlier result instead of probing again
+//   node crawler/radio.mjs --recheck radio.json knock once more on the doors in an earlier result
 //                                    --songs    … but do ask the servers again whether they name the song
 //
 // The list comes from Radio Browser, the community directory (public domain). A browser on an
@@ -18,7 +19,7 @@ import { join } from 'node:path';
 import { AGENT } from './polite.mjs';
 import { gazetteer } from './places.mjs';
 import { songSource } from '../app/core/air.js';
-import { stylesOf, langsOf, cleanName, nameKey, packStreams, packIds, unpack, STYLES, CODECS } from '../app/core/stations.js';
+import { stylesOf, langsOf, cleanName, nameKey, packStreams, packIds, unpack, STYLES, CODECS, turnsAway, relayed } from '../app/core/stations.js';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true; };
 const OUT = new URL('../data/radio.json', import.meta.url);
@@ -53,6 +54,7 @@ async function geonames(listings) {
 
 const ADULT = /\b(porn\w*|xxx|erotic\w*|sex|sexy|hentai|fetish)\b/i;
 const RIPS = /\[GTA|gtaradio|\bOST rip\b/i; // soundtracks lifted out of games
+const TAKEN = /\/\/[^/]*(tunein[\w-]*\.cdnstream1\.com|kuwo\.cn|base44\.app)[:/]/i; // other platforms' own channels, and songs
 const FILM = /\b(480|576|720|1080)[pi]\b|\b(HD ?TV|IPTV)\b/i; // television, with a picture nobody would see
 // Hosting services: thousands of unrelated stations share these domains.
 const HOSTS = /(zeno\.fm|zenolive|streamtheworld|laut\.fm|live365|radio\.co|radioking|streamguys|securenet|infomaniak|amperwave|radioca\.st|revma|ihrhls|cdnstream|fastcast4u|asurahosting|radiojar|qtfm|qingting|hostingradio|streamon|sharp-stream|streamabc|uber\.radio|my-control-panel|myradiostream|rndfnk|live24|airtime\.pro|maindigitalstream|internet-radio|shoutca\.st|radioboss|torontocast|broadcast\.radio|leanstream|akamaized|cloudfront|streema|voscast|azuracast|caster\.fm|listen2myradio|citrus3|servidor|stream(ing)?\d*\.)/;
@@ -61,22 +63,27 @@ const LIMIT = { 'zeno.fm': 900, 'laut.fm': 260 };
 const BAD_PORT = new Set([1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080]);
 const LIST = /\.(m3u|pls|asx|xspf)(\?|$)/i;
 
+// Listings are often copied out of other players, with that player's name, advertising consent and somebody's session in them.
+const TAGS = /^(aw_0_.*|awparams|amsparams|aggregator|dist|tgt|ttag|partnertok|companionads|listenerid|listening-from.*|us_privacy|gdpr.*|sbmid|sabc|playsessionid|uuid|t302|wssession|wsipsercert|wsmonitor|wsbindip|wsserid|nocache|cb|_|__cb|___cb|rp_source|origine|source|provider|referer|ref|pname|clienttype|territory|zt|zs|rj-ttl|rj-tok)$/i;
+/** The same address without them, or null if there is nothing to take off. */
+const bare = (u) => { const i = u.indexOf('?'); if (i < 0) return null; const q = u.slice(i + 1).split('&').filter((x) => x && !TAGS.test(x.split('=')[0].replace(/^amp;/, ''))); const v = u.slice(0, i) + (q.length ? `?${q.join('&')}` : ''); return v === u ? null : v; };
 /** Addresses worth trying for one listing, the most durable first. */
 function addresses(s) {
   const out = []; const add = (u, o = {}) => { if (u && !out.some((x) => x.url === u)) out.push({ url: u, ...o }); };
   const qt = /(?:qtfm\.cn|qingting\.fm)\/live\/(\d+)/.exec(s.url_resolved || s.url); // one MP3 address serves what the segmented one does, and lets pages read it
   if (qt) { add(`https://lhttp.qtfm.cn/live/${qt[1]}/64k.mp3`); add(`https://lhttp.qingting.fm/live/${qt[1]}/64k.mp3`); return out; }
+  const fi = /\/\/stream-redirect\.bauermedia\.fi(\/[^?]+)/.exec(s.url_resolved || s.url); if (fi) add(`https://streaming.radioplay.fi${fi[1]}`); // the same broadcaster's other door, which is open more often
   const token = /[?&](rj-tok|sABC|token|zt|listening-from|aw_|expires|sig|playSessionID)/i.test(s.url_resolved || '');
   const list = token ? [s.url, s.url_resolved] : [s.url_resolved, s.url];
-  for (const u of list) if (/^https:/.test(u || '') && !LIST.test(u)) add(u, { hls: !!s.hls });
+  for (const u of list) if (/^https:/.test(u || '') && !LIST.test(u)) { const b = bare(u); if (b) add(b, { hls: !!s.hls }); add(u, { hls: !!s.hls }); }
   for (const u of list) if (/^http:\/\/[^/:]+(:80)?\//.test(u || '') && !LIST.test(u)) add(u.replace(/^http:\/\/([^/:]+)(:80)?/, 'https://$1'), { hls: !!s.hls, up: true });
-  return out.slice(0, 3);
+  return out.slice(0, 4);
 }
 
 function candidates(all, locate) {
   const by = new Map(); const urls = new Map();
   for (const s of all) {
-    if (s.lastcheckok !== 1 || !s.name?.trim() || /H\.264|FLV/.test(s.codec || '') || ADULT.test(`${s.name} ${s.tags}`) || RIPS.test(`${s.name} ${s.url}`) || FILM.test(s.name)) continue;
+    if (s.lastcheckok !== 1 || !s.name?.trim() || /H\.264|FLV/.test(s.codec || '') || ADULT.test(`${s.name} ${s.tags}`) || RIPS.test(`${s.name} ${s.url}`) || FILM.test(s.name) || turnsAway(s.url_resolved || s.url) || TAKEN.test(s.url_resolved || s.url)) continue;
     let a; try { a = addresses(s).filter((x) => { const p = new URL(x.url).port; return !p || !BAD_PORT.has(+p); }); } catch { continue; }
     if (!a.length) continue;
     const name = cleanName(s.name); if (name.length < 2) continue;
@@ -86,13 +93,13 @@ function candidates(all, locate) {
     const old = by.get(key) || urls.get(a[0].url);
     if (old) {
       if (!old.streams.some((x) => x.tries[0].url === a[0].url)) old.streams.push(stream);
-      old.plays += s.clickcount || 0; old.votes += s.votes || 0; old.tags += `,${s.tags}`;
+      old.ids.push(s.stationuuid); old.plays += s.clickcount || 0; old.votes += s.votes || 0; old.tags += `,${s.tags}`;
       if ((!old.at || old.at.how === 'land' || at?.how === 'home') && at && at.how !== 'land') old.at = at;
       if ((s.clickcount || 0) > old.top) { old.top = s.clickcount; old.id = s.stationuuid; if (name.length <= old.name.length + 6) old.name = name; }
       for (const l of langsOf(s.language, s.languagecodes)) if (!old.langs.includes(l) && old.langs.length < 3) old.langs.push(l);
       urls.set(a[0].url, old); continue;
     }
-    const st = { id: s.stationuuid, name, cc: s.countrycode || '', tags: s.tags || '', langs: langsOf(s.language, s.languagecodes), at, plays: s.clickcount || 0, top: s.clickcount || 0, votes: s.votes || 0, streams: [stream], fam: family(a[0].url), host: new URL(a[0].url).hostname };
+    const st = { id: s.stationuuid, ids: [s.stationuuid], name, cc: s.countrycode || '', tags: s.tags || '', langs: langsOf(s.language, s.languagecodes), at, plays: s.clickcount || 0, top: s.clickcount || 0, votes: s.votes || 0, streams: [stream], fam: family(a[0].url), host: new URL(a[0].url).hostname };
     by.set(key, st); urls.set(a[0].url, st);
   }
   const list = [...by.values()];
@@ -142,14 +149,15 @@ async function open(url, { ms = 11000, bytes = 1500, text = false } = {}) {
   try {
     for (let hop = 0; hop < 6; hop++) {
       const u = new URL(url); if (u.protocol !== 'https:') return { ok: false, why: 'http hop' };
-      const r = await fetch(url, { redirect: 'manual', signal: ac.signal, headers: { origin: ORIGIN, 'user-agent': AGENT, accept: '*/*' } });
+      const r = await fetch(url, { redirect: 'manual', signal: ac.signal, headers: { origin: ORIGIN, referer: `${ORIGIN}/`, 'user-agent': AGENT, accept: '*/*' } }); // some hosts look at where the page lives
       const allow = r.headers.get('access-control-allow-origin'); if (allow !== '*' && allow !== ORIGIN) cors = false;
       if (r.status >= 300 && r.status < 400) { const to = r.headers.get('location'); r.body?.cancel().catch(() => {}); if (!to) return { ok: false, why: 'redirect' }; url = new URL(to, url).toString(); continue; }
       if (!r.ok || !r.body) { r.body?.cancel().catch(() => {}); return { ok: false, why: String(r.status), status: r.status }; }
       const type = (r.headers.get('content-type') || '').split(/[;,]/)[0].trim(); const rd = r.body.getReader(); const parts = []; let n = 0; const max = text ? 200000 : bytes;
       while (n < max) { const { value, done } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (!text && n >= bytes) break; }
       rd.cancel().catch(() => {});
-      return { ok: n > 0, cors, type, url, n, head: Buffer.concat(parts.map((p) => Buffer.from(p))).toString('latin1').slice(0, max), kbps: parseInt(r.headers.get('icy-br'), 10) || null, icy: !!r.headers.get('icy-name') || /icecast|shoutcast/i.test(r.headers.get('server') || '') };
+      const size = +r.headers.get('content-length') || 0; const file = size > 0 && size < 2e9 && /bytes/.test(r.headers.get('accept-ranges') || ''); // a song somebody listed as a station
+      return { ok: n > 0, file, cors, type, url, n, head: Buffer.concat(parts.map((p) => Buffer.from(p))).toString('latin1').slice(0, max), kbps: parseInt(r.headers.get('icy-br'), 10) || null, icy: !!r.headers.get('icy-name') || /icecast|shoutcast/i.test(r.headers.get('server') || '') };
     }
     return { ok: false, why: 'loop' };
   } catch (e) { return { ok: false, why: e.cause?.code || e.name }; } finally { clearTimeout(timer); ac.abort(); }
@@ -178,7 +186,8 @@ async function test(stream) {
     if (u.port && u.port !== '443') { if (stream.ssl && !t.up) return { url: t.url, codec: stream.codec || 'STREAM', kbps: stream.kbps, cors: false, hls: false, blind: true }; continue; }
     let r = await open(t.url, { ms: /qtfm|qingting|\.cn\//.test(t.url) ? 20000 : 11000, text: t.hls });
     if (r.ok && !t.hls && isPlaylist(r.type, r.head)) r = await open(t.url, { text: true });
-    if (!r.ok) { why[r.why] = (why[r.why] || 0) + 1; continue; }
+    if (!r.ok) { why[r.why] = (why[r.why] || 0) + 1; stream.why = r.why; continue; }
+    if (r.file && !isPlaylist(r.type, r.head)) { why.file = (why.file || 0) + 1; stream.why = 'file'; continue; }
     if (isPlaylist(r.type, r.head)) {
       if (!/#EXT-X-/.test(r.head)) { why.playlist = (why.playlist || 0) + 1; continue; }
       if (!r.cors) { why['hls unreadable'] = (why['hls unreadable'] || 0) + 1; continue; }
@@ -218,19 +227,29 @@ async function chinese(towns) {
 const t0 = Date.now(); const mins = () => `${((Date.now() - t0) / 60000).toFixed(1)} min`;
 const all = await directory(); log(`${all.length} listings`);
 const { locate, hans } = await geonames(all);
-const list = candidates(all, locate); const chosen = arg('reuse') ? [] : choose(list); if (chosen.length) log(`${chosen.length} to try`);
+const list = candidates(all, locate); const chosen = arg('reuse') || arg('recheck') ? [] : choose(list); if (chosen.length) log(`${chosen.length} to try`);
 
 const good = [];
-const before = arg('reuse') ? new Map(unpack(JSON.parse(readFileSync(arg('reuse'), 'utf8'))).stations.map((s) => [s.id, s.streams])) : null;
-if (before) for (const s of list) if (before.has(s.id)) good.push({ ...s, streams: before.get(s.id) });
+/** What earlier runs know about a station, under any of its listings. */
+const known = (s) => { const out = []; for (const id of s.ids) for (const v of before.get(id) || []) if (!TAKEN.test(v.url) && !out.some((x) => x.url === v.url)) out.push(v); return out; };
+/** Nothing left of a station, or only the slow relay? Its other listings may know another address. */
+async function more(s, out) { if (!out.every((v) => relayed(v.url))) return; for (const x of s.streams.slice(0, 8)) if (!relayed(x.tries[0].url) && !out.some((o) => x.tries.some((y) => y.url === o.url))) { const r = await test(x); if (r && !out.some((o) => o.url === r.url)) out.push(r); } }
+const again = arg('recheck'); const before = arg('reuse') || again ? new Map(unpack(JSON.parse(readFileSync(again || arg('reuse'), 'utf8'))).stations.map((s) => [s.id, s.streams])) : null;
+// Readable and tested first, then the better quality; a relay on the other side of the world last.
+const best = (l) => l.sort((a, b) => relayed(a.url) - relayed(b.url) || (b.blind ? 0 : 1) - (a.blind ? 0 : 1) || b.cors - a.cors || a.hls - b.hls || (b.kbps || 100) - (a.kbps || 100));
+if (again) await each(list.filter((s) => known(s).length), 90, async (s, k) => {
+  // Only a clear answer counts against an address that worked before; a bad moment doesn't.
+  const out = []; for (const v of known(s)) { if (relayed(v.url)) { out.push(v); continue; } const st = { tries: [bare(v.url), v.url].filter(Boolean).map((url) => ({ url, hls: v.hls })), codec: v.codec, kbps: v.kbps, ssl: true }; const r = await test(st); if (r) { if (!out.some((o) => o.url === r.url)) out.push({ ...v, url: r.url, cors: r.blind ? v.cors : r.cors, codec: r.codec || v.codec }); } else if (/^(40[1-9]|410|451|file|http hop|redirect)$/.test(st.why)) { if (arg('verbose')) log('  out', st.why, s.name, v.url.slice(0, 110)); } else out.push(v); }
+  await more(s, out);
+  if (k % 1500 === 0) log(`  ${k} ${mins()}`); if (out.length) good.push({ ...s, streams: best(out).slice(0, 3) });
+});
+else if (before) await each(list, 40, async (s) => { const l = known(s); if (!l.length) return; await more(s, l); good.push({ ...s, streams: best(l).slice(0, 3) }); });
 if (!before) await each(chosen, arg('no-probe') ? 1 : 90, async (s, k) => {
   const out = [];
   for (const x of s.streams.slice(0, 5)) { const r = arg('no-probe') ? { url: x.tries[0].url, codec: x.codec || 'STREAM', kbps: x.kbps, cors: true, hls: !!x.tries[0].hls } : await test(x); if (r && !out.some((o) => o.url === r.url)) out.push(r); if (out.length === 3) break; }
   if (k % 1500 === 0) log(`  ${k} ${mins()}`);
   if (!out.length) return;
-  // Readable and tested first; then the better quality.
-  out.sort((a, b) => (b.blind ? 0 : 1) - (a.blind ? 0 : 1) || b.cors - a.cors || a.hls - b.hls || (b.kbps || 100) - (a.kbps || 100));
-  good.push({ ...s, streams: out });
+  good.push({ ...s, streams: best(out) });
 });
 log(`${good.length} play (${mins()})`, JSON.stringify(Object.fromEntries(Object.entries(why).sort((a, b) => b[1] - a[1]).slice(0, 16))));
 // Icecast servers can say what is playing. Ask each one once, whether pages may read it.
@@ -261,9 +280,12 @@ const places = [...placed.values()].sort((a, b) => b.n - a.n);
 const zh = arg('no-probe') ? new Map() : await chinese(places);
 // A few big places whose Wikidata item or label isn't the one people use.
 const NAMES = { Hamburg: '汉堡', Budapest: '布达佩斯', Monaco: '摩纳哥', 'Vatican City': '梵蒂冈', Tokyo: '东京', 'Guatemala City': '危地马拉城', Singapore: '新加坡', Bremen: '不来梅', Gibraltar: '直布罗陀', 'Hong Kong': '香港', Macau: '澳门', Djibouti: '吉布提', 'San Marino': '圣马力诺', Luxembourg: '卢森堡', 'Gasteiz / Vitoria': '维多利亚', 'Ho Chi Minh City': '胡志明市', 'Santiago de Compostela': '圣地亚哥-德孔波斯特拉' };
+// GeoNames often puts a Chinese city at its central subdistrict, and Wikidata then gives that one's name.
+const CENTRES = { 胜利街道: '东营', 百城街道: '百色', 思茅区: '普洱', 五松社区: '铜陵', 大良街道: '顺德', 古南街道: '綦江', 花洲街道: '邓州', 宜城街道: '宜兴', 恩城街道: '恩平', 城中街道: '应城', 万盛街道: '万盛', 真州镇: '仪征', 石河子镇: '石河子', 东城街道: '南川', 干州街道: '吉首', 桃州镇: '广德', 娄山关街道: '桐梓', 登州街道: '蓬莱', 辛集镇: '辛集', 重庆主城区: '重庆', 栾城镇: '栾城', 上虞区: '上虞', 桃园区: '桃园', 普兰店区: '普兰店' };
 for (const p of places) {
   const z = zh.get(p.gid); const town = p.key[0] === 't';
   p.zh = NAMES[p.name] || (z && (town ? hans(z).replace(/^(.{2,})[市縣县]$/, '$1') : hans(z))) || p.zh;
+  if (p.cc === 'CN' || p.cc === 'TW') p.zh = CENTRES[p.zh] || p.zh; else if (p.cc === 'HK') p.zh ||= '香港';
   if (p.zh && !/^[\u3400-\u9fff·．.\-]+$/.test(p.zh)) p.zh = null;
 }
 places.forEach((p, i) => { p.i = i; });

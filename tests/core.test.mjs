@@ -295,7 +295,11 @@ test('radio tags fall into styles, whatever the language', async () => {
 test('station names lose their technical tails, and listings of one station meet', async () => {
   const { cleanName, nameKey } = await import('../app/core/stations.js');
   assert.equal(cleanName('__80 EXITOS'), '80 EXITOS'); assert.equal(cleanName('CNR-1 中国之声（HLS）'), 'CNR-1 中国之声'); assert.equal(cleanName('Radio Paradise Main Mix 320 MP3'), 'Radio Paradise Main Mix'); assert.equal(cleanName('KEXP 90.3 FM (AAC 64k)'), 'KEXP 90.3 FM'); assert.equal(cleanName('Radio 24'), 'Radio 24');
-  assert.equal(nameKey('Radio Helsinki (128k)'), nameKey('helsinki FM')); assert.notEqual(nameKey('Radio 1'), nameKey('Radio 2'));
+  assert.equal(nameKey('Radio Helsinki (128k)'), nameKey('helsinki FM')); assert.notEqual(nameKey('Radio 1'), nameKey('Radio 2')); assert.equal(nameKey('BRTV北京交通广播'), nameKey('北京交通广播 FM103.9')); assert.notEqual(nameKey('北京交通广播'), nameKey('北京音乐广播')); assert.notEqual(nameKey('经典947'), nameKey('经典981')); assert.notEqual(nameKey('AsiaFM亚洲音乐台'), nameKey('Big B Radio亚洲音乐台'));
+});
+
+test('hosts that refuse this page, and relays that are slow from afar', async () => {
+  const { turnsAway, relayed } = await import('../app/core/stations.js'); assert.equal(turnsAway('https://ice4.somafm.com/groovesalad-128-mp3'), true); assert.equal(turnsAway('https://notsomafm.com.example/x'), false); assert.equal(relayed('https://lhttp.qtfm.cn/live/4915/64k.mp3'), true); assert.equal(relayed('https://satellitepull.cnr.cn/live/wxzgzs/playlist.m3u8'), false); assert.equal(turnsAway(undefined), false);
 });
 
 test('languages are recognised by code, by name and by misspelling', async () => {
@@ -316,7 +320,7 @@ test('platforms are recognised from the stream address, and their answers read',
   const { songSource, readSongs } = await import('../app/core/air.js'); const k = (u, t) => songSource(u, t)?.kind;
   assert.equal(k('https://stream.zeno.fm/6n6ewddtad0uv'), 'zeno'); assert.equal(k('https://80s.stream.laut.fm/80s'), 'laut'); assert.equal(k('https://s2.radio.co/s22ae5a8a6/listen'), 'radioco'); assert.equal(k('https://onair.example/listen/armisa/radio.mp3'), 'azura'); assert.equal(k('https://listen.radioking.com/listen/1/2'), undefined);
   assert.match(songSource('https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/').url, /mountName=JOY_TURK&/); assert.equal(k('https://a.example/x'), undefined); assert.equal(songSource('https://a.example/x.mp3', true).path, '/x.mp3');
-  assert.match(songSource('https://hls.somafm.com/hls/groovesalad/FLAC/program.m3u8').url, /songs\/groovesalad\.json$/); assert.match(songSource('https://ice4.somafm.com/gsclassic-128-mp3').url, /songs\/gsclassic\.json$/); assert.match(songSource('https://stream.radiofrance.fr/fip/fip_hifi.m3u8?id=x').url, /pull\/7$/); assert.equal(k('https://icecast.radiofrance.fr/fbalsace-midfi.mp3'), undefined); assert.equal(songSource('https://stream-relay-geo.ntslive.net/stream2').path, '2'); assert.equal(k('https://kexp.streamguys1.com/kexp160.aac'), 'kexp');
+  assert.match(songSource('https://stream.radiofrance.fr/fip/fip_hifi.m3u8?id=x').url, /pull\/7$/); assert.equal(k('https://icecast.radiofrance.fr/fbalsace-midfi.mp3'), undefined); assert.equal(songSource('https://stream-relay-geo.ntslive.net/stream2').path, '2'); assert.equal(k('https://kexp.streamguys1.com/kexp160.aac'), 'kexp');
   const s0 = Math.floor(Date.now() / 1000); const step = (start, o) => ({ start: s0 + start, end: s0 + start + 100, embedType: 'song', ...o });
   assert.deepEqual(readSongs('france', { steps: { a: step(-150, { title: 'Before', authors: 'A & B', highlightedArtists: ['A'] }), b: step(-50, { title: 'Now', authors: 'C' }), c: step(50, { title: 'Later' }) } }).map((x) => `${x.artist} ${x.title}`), ['C Now', 'A Before']);
   assert.equal(readSongs('france', { steps: { a: step(-50, { embedType: 'expression', title: 'Bojan Z', titleConcept: 'Banzzaï' }) } })[0].artist, 'Banzzaï');

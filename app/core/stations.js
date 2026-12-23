@@ -66,8 +66,17 @@ export function cleanName(name) {
   s = s.replace(/(?:\s*\|\s*(?:HQ|DLF|ORF|ARD))+$/, '');
   return s.length > 72 ? `${s.slice(0, 70).trim()}…` : s;
 }
+/** SomaFM's servers refuse players on github.io, netlify.app and the like. That is their decision, so it isn't listed. */
+export const turnsAway = (url) => /^https?:\/\/(?:[^/]*\.)?somafm\.com[:/]/i.test(url || '');
+/** Qingting relays hundreds of Chinese stations from servers that are hardly faster than the sound itself once you are far away. */
+export const relayed = (url) => /^https?:\/\/[^/]*(?:qtfm\.cn|qingting\.fm)\//i.test(url || '');
 /** Two listings with the same key in the same country are one station. */
-export const nameKey = (name) => plain(cleanName(name)).replace(/(?<!\p{L})(the|radio|fm|am|online|live|stream|webradio)(?!\p{L})/gu, ' ').replace(/[^\p{L}\p{N}]+/gu, '') || plain(name);
+export function nameKey(name) {
+  // "BRTV北京交通广播 FM103.9" and "北京交通广播" are one station; "AsiaFM亚洲音乐台" and "Big B Radio亚洲音乐台" are two.
+  const full = cleanName(name).normalize('NFKC'); const brand = /[a-z]{2}/i.test(full.replace(/(?<![a-z])(?:FM|AM|[MK]Hz|CNR|CRI|BRTV|CCTV|HD|HQ)(?![a-z])/gi, ' '));
+  const han = brand ? '' : full.replace(/[^\u3400-\u9fff]/g, '').replace(/(?:人民)?广播电台|电台|频率$|频道$/g, ''); if (han.length >= 4) return han;
+  return plain(cleanName(name)).replace(/(?<!\p{L})(the|radio|fm|am|online|live|stream|webradio)(?!\p{L})/gu, ' ').replace(/[^\p{L}\p{N}]+/gu, '') || plain(name);
+}
 
 // ---- languages ------------------------------------------------------------------------------
 

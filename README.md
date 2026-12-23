@@ -25,8 +25,9 @@ An open-reel deck for the open music world. [English below](#english).
 ![广播页](docs/radio.webp)
 
 - **世界刻度盘**：一张按经度铺开的地图就是调台刻度。拖着它找台，台与台之间有沙沙声，松手就吸到最近的城市并播放。地图上的夜色和每座城市的时间都是此刻的。滚动缩放、点击、方向键也都可以。
-- **选台**：14,887 个能在网页里直接播放的电台，按 26 种风格、地区、153 种语言、当地时间（清晨、白天、傍晚、深夜）和无损来筛选，也能搜台名和城市。还不够，就直接去问 7 万条的完整目录。不知道听什么，按“随便听听”。
+- **选台**：14,732 个能在网页里直接播放的电台，按 26 种风格、地区、153 种语言、当地时间（清晨、白天、傍晚、深夜）和无损来筛选，也能搜台名和城市。还不够，就直接去问 7 万条的完整目录。不知道听什么，按“随便听听”。
 - **正在放什么**：约四分之一的台会报出当前歌曲，点开能看到刚才放过的。允许读取的台有真实电平。喜欢的台排成一行预设按钮；分享一个台，对方打开就是刻度盘上的那座城市。
+- **国内的台**：一千多个，其中三百多个（央广、国际台、央视伴音、不少省市台）走自己的线路，在境外也流畅；只能经蜻蜓转发的台在境外会比较慢，列表里有标注，并排在后面。
 - **时光频道**：14 个一直在播的历史频道，谁在这时候打开，听到的都是同一刻。1939 年 9 月 21 日华盛顿 WJSV 的一整天、1944 年 6 月 6 日 NBC 的 37 小时，会对着你现在的钟点播。
 - **拨回某一年**：3,870 段 1934 至 2024 年的广播录音，共 2,884 小时。拖动年份，地图上亮起那一年留下声音的地方；也可以看“那年今日”，或按地区、语言、类型来选。
 - **电台自己的档案**：21 家电台存在 Internet Archive 的节目。其中 WUVT-FM 从 2010 年起几乎每个小时都有录音，可以从“十年前的此刻”听起。
@@ -167,7 +168,7 @@ Bobine is a zero-build static site that searches 17 open sources from your brows
 - **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
-- **Live radio** from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,887 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on.
+- **Live radio** from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on.
 - **Past broadcasts**: 14 channels that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock. A year scale over 3,870 recordings from 1934 to 2024, and the archives of 21 stations, one of them nearly hour by hour since 2010.
 - **Play** any of a track's formats up to 24-bit FLAC. The deck's 3¾ / 7½ / 15 ips knob sets the preference. Gapless, crossfade, varispeed, tone, A–B loop, sleep timer, autoplay, offline copies where the artist allows downloads.
 - **Open your own** links, podcast feeds, playlists, torrents, magnet links and files. YouTube, SoundCloud, Mixcloud, Vimeo and Spotify links play in their official players.
