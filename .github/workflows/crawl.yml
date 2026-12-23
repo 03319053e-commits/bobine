@@ -50,8 +50,14 @@ jobs:
           { git checkout -- data; echo "failed=yes" >> "$GITHUB_OUTPUT"; }
       - if: contains(env.WHAT, 'markets')
         run: pip install --quiet pandas openpyxl xlrd && python3 crawler/markets.py
-      # Whatever came out has to add up before it is published.
+      # Whatever came out has to add up before it is published, and no list may lose a fifth of itself overnight:
+      # then it wasn't the world that changed but the way one of the servers answers.
       - run: node --test tests/*.test.mjs
+      - run: |
+          for f in $(git diff --name-only -- data); do
+            old=$(git cat-file -s "HEAD:$f"); new=$(stat -c %s "$f" 2>/dev/null || echo 0)
+            if [ $((new * 5)) -lt $((old * 4)) ]; then echo "::error::$f shrank from $old to $new bytes"; exit 1; fi
+          done
       - id: save
         run: |
           git config user.name "github-actions[bot]"

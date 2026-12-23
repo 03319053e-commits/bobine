@@ -33,7 +33,7 @@ async function directory() {
   const from = arg('from');
   if (from) return JSON.parse(readFileSync(from, 'utf8'));
   for (const host of ['de1', 'fi1', 'at1', 'de2']) {
-    try { const r = await fetch(`https://${host}.api.radio-browser.info/json/stations?hidebroken=true`, { headers: { 'user-agent': AGENT }, signal: AbortSignal.timeout(240000) }); if (r.ok) return await r.json(); } catch (e) { log(host, e.message); }
+    try { const r = await fetch(`https://${host}.api.radio-browser.info/json/stations?hidebroken=true&limit=500000`, { headers: { 'user-agent': AGENT }, signal: AbortSignal.timeout(240000) }); if (r.ok) { const list = await r.json(); if (list.length > 40000) return list; log(host, `only ${list.length} stations`); } } catch (e) { log(host, e.message); }
   }
   throw new Error('No Radio Browser server answered');
 }
