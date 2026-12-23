@@ -23,12 +23,12 @@ export const THINGS = {
 export const GROUPS = ['fx', 'index', 'bond', 'goods', 'share'];
 const byS = (s) => Object.entries(THINGS).filter(([, v]) => v[1] === s);
 const HL = 'https://api.hyperliquid.xyz/info'; const KR = 'https://api.kraken.com/0/public'; const live = { fresh: true, noStore: true, timeout: 15000 };
-let line = Promise.resolve();
-/** Hyperliquid counts requests, so they queue up: eight a second at most, and a pause when it says so. */
+let line = Promise.resolve(); let hold = 0;
+/** Hyperliquid counts requests, so they queue up: eight a second at most, and a pause for all of them when it says so. */
 async function post(body, signal) {
   for (let k = 0; ; k++) {
-    const turn = line; let next; line = new Promise((r) => { next = r; }); await turn; setTimeout(next, 125); if (signal?.aborted) throw signal.reason ?? new DOMException('Cancelled', 'AbortError');
-    try { return await getJSON(HL, { ...live, signal, init: { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } }); } catch (e) { if (e?.name === 'AbortError' || k > 3) throw e; await wait(2500 * (k + 1), signal); }
+    const turn = line; let next; line = new Promise((r) => { next = r; }); await turn; while (hold > Date.now() && !signal?.aborted) await wait(hold - Date.now(), signal); setTimeout(next, 125); if (signal?.aborted) throw signal.reason ?? new DOMException('Cancelled', 'AbortError');
+    try { return await getJSON(HL, { ...live, signal, init: { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } }); } catch (e) { if (e?.name === 'AbortError' || k > 3) throw e; hold = Math.max(hold, Date.now() + 3000 * (k + 1)); }
   }
 }
 const wait = (ms, signal) => new Promise((r) => { const end = () => { clearTimeout(t); signal?.removeEventListener('abort', end); r(); }; const t = setTimeout(end, ms); signal?.addEventListener('abort', end, { once: true }); });
@@ -47,9 +47,13 @@ function socket(url, ask, hear, signal, down) {
 
 /** Streams [price, percent since yesterday] per id until it is cancelled. */
 export async function quotes(_a, emit, signal) {
-  const now = {}; const before = {}; let dirty = {}; let last = 0; let timer = 0; const seen = new Set(); const state = { k: 0, h: 0, c: 0 };
+  const now = {}; const before = {}; let dirty = {}; let last = 0; let timer = 0; const base = {}; const state = { k: 0, h: 0, c: 0 };
   const send = () => { timer = 0; last = Date.now(); const q = dirty; dirty = {}; emit({ q, at: last, state }); };
-  const put = (id, p, src) => { if (!(p > 0)) return; state[src] = Date.now(); if (now[id] === p && seen.has(id)) return; now[id] = p; seen.add(id); dirty[id] = [p, before[id] ? (p / before[id] - 1) * 100 : null, THINGS[id][0] === 'bond' && id !== 'TLT' && before[id] ? p - before[id] : null]; if (!timer) timer = setTimeout(send, Math.max(0, 250 - (Date.now() - last))); };
+  const put = (id, p, src) => {
+    if (!(p > 0)) return; state[src] = Date.now(); const b = before[id]; if (now[id] === p && base[id] === b) return; // yesterday's price may arrive after today's
+    now[id] = p; base[id] = b; dirty[id] = [p, b ? (p / b - 1) * 100 : null, THINGS[id][0] === 'bond' && id !== 'TLT' && b ? p - b : null];
+    if (!timer) timer = setTimeout(send, Math.max(0, 250 - (Date.now() - last)));
+  };
 
   const kr = new Map(byS(K).map(([id, v]) => [v[2], id])); const hl = new Map(byS(H).map(([id, v]) => [v[2], id]));
   const ticker = async () => { const j = await getJSON(`${KR}/Ticker?pair=${[...kr.keys()].map((s) => s.replace('/', '')).join(',')}`, { ...live, signal }); for (const [k, v] of Object.entries(j.result || {})) { const s = k.replace(/^Z([A-Z]{3})Z([A-Z]{3})$/, '$1$2'); const id = THINGS[s] ? s : null; if (!id) continue; before[id] = Number(v.o) || before[id]; put(id, (Number(v.a[0]) + Number(v.b[0])) / 2, K); } };
@@ -57,7 +61,7 @@ export async function quotes(_a, emit, signal) {
   const rates = async () => { const [j, y] = await Promise.all([getJSON('https://api.coinbase.com/v2/exchange-rates?currency=USD', { ...live, signal }), Object.keys(before).some((k) => THINGS[k][1] === C) ? null : fix(signal)]); const of = (r, id) => { const a = id.slice(0, 3); return Number(r[id.slice(3)]) / (a === 'USD' ? 1 : Number(r[a])); }; if (y) for (const [id] of byS(C)) before[id] = of(y, id); for (const [id] of byS(C)) put(id, of(j.data.rates, id), C); };
   const every = async (ms, job) => { while (!signal.aborted) { await job().catch(() => {}); await wait(ms, signal); } };
 
-  await Promise.allSettled([ticker(), mids()]); every(60000, rates); let krDown = false; let hlDown = false;
+  ticker().catch(() => {}); mids().catch(() => {}); every(60000, rates); let krDown = false; let hlDown = false;
   socket('wss://ws.kraken.com/v2', [{ method: 'subscribe', params: { channel: 'ticker', symbol: [...kr.keys()], event_trigger: 'bbo' } }], (m) => { if (m.channel === 'ticker') { krDown = false; for (const d of m.data || []) { const id = kr.get(d.symbol); if (id) put(id, (d.bid + d.ask) / 2 || d.last, K); } } }, signal, () => { krDown = true; });
   socket('wss://api.hyperliquid.xyz/ws', ['xyz', 'para'].map((dex) => ({ method: 'subscribe', subscription: { type: 'allMids', dex } })), (m) => { if (m.channel === 'allMids') { hlDown = false; for (const [k, v] of Object.entries(m.data?.mids || {})) { const id = hl.get(k); if (id) put(id, Number(v), H); } } }, signal, () => { hlDown = true; });
   // Yesterday's prices move on too, and where sockets are blocked this keeps the numbers coming.

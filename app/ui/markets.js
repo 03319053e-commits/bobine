@@ -28,6 +28,9 @@ const subOf = (id) => { const [g, , , , cc] = THINGS[id]; return g === 'fx' ? (z
 const clockText = (s, day) => { const d = new Date(s * 1000); return day ? new Intl.DateTimeFormat(loc(), { month: 'short', day: 'numeric', ...(day === 2 ? { year: 'numeric' } : {}) }).format(d) : `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
 const TIDE = { h: [600, 0], d: [4 * 3600, 0], w: [86400, 1], m: [5 * 86400, 1], y: [61 * 86400, 1], all: [365.25 * 86400, 2] };
 
+/** The small lines of the last ten minutes, so that a reload doesn't ask for fifty of them again. */
+const lines = (() => { let m = {}; try { m = JSON.parse(sessionStorage.getItem('bobine.lines')) || {}; } catch { /* blocked */ } return { get: (k) => (m[k] && Date.now() - m[k][0] < 600e3 ? m[k][1] : null), set(k, v) { m[k] = [Date.now(), v]; try { sessionStorage.setItem('bobine.lines', JSON.stringify(m)); } catch { /* full or blocked */ } } }; })();
+
 // ---- right now -----------------------------------------------------------------------------------
 
 export function marketsPage() {
@@ -43,7 +46,7 @@ export function marketsPage() {
       const list = Object.keys(THINGS).filter((k) => THINGS[k][0] === g); const grid = h('div', { class: 'quotes' }, list.map((k) => {
         const c = { price: h('b', { class: 'num' }, '–'), move: h('span', { class: 'move num' }), line: h('canvas', { class: 'q-line', 'aria-hidden': 'true' }) }; E.cells[k] = c;
         c.el = h('button', { type: 'button', class: 'quote', 'aria-pressed': 'false', onclick: () => { pick(k); E.top.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); } }, h('span', { class: 'q-name' }, h('b', null, nameOf(k)), h('span', null, subOf(k))), c.line, h('span', { class: 'q-num' }, c.price, c.move));
-        c.el.draw = async () => { const r = await call('candles', { id: k, span: THINGS[k][1] === 'c' ? 'm' : 'd', small: true }).catch(() => null); if (r?.v.length > 1) { c.y = r.v; spark(c.line, r.v, { base: r.v[0] }); } }; io.observe(c.el); return c.el;
+        c.el.draw = async () => { let v = lines.get(k); if (!v) { const r = await call('candles', { id: k, span: THINGS[k][1] === 'c' ? 'm' : 'd', small: true }).catch(() => null); if (r?.v.length > 1) lines.set(k, v = Array.from(r.v, (x) => Number(x.toPrecision(6)))); } if (v) { c.y = v; spark(c.line, v, { base: v[0] }); } }; io.observe(c.el); return c.el;
       })); E.board.append(section(t(`qg_${g}`), grid, { note: t(`qg_${g}_s`) }));
     }
     E.tv = section(t('officialIndices'), h('div', { class: 'tv' }), { note: t('officialIndicesNote') }); E.tv.draw = window2; io.observe(E.tv); E.yields = h('div', { class: 'yields' }, waiting(6)); const y = section(t('tenYears'), E.yields, { tools: h('a', { class: 'btn-quiet', href: '#/markets/past?k=bonds' }, h('span', null, t('sinceWhen', { y: 1753 }))) }); y.draw = drawYields; io.observe(y);
