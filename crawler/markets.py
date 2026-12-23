@@ -4,8 +4,9 @@
     pip install pandas openpyxl xlrd
     python3 crawler/markets.py [--cache /tmp/bobine-markets]
 
-Writes data/markets/{stocks,bonds,money,goods}.json, plus long.json with the years before
-the 1950s. Everything is published for reuse, and each series says where it comes from:
+Writes data/markets/{stocks,bonds,money,goods}.json, macro.json with what surrounds a price
+(trade, interest rates, inflation, slumps), and long.json with the years before the 1950s.
+Everything is published for reuse, and each series says where it comes from:
 
   oecd     OECD, Financial market statistics (CC BY 4.0): 48 share price indices, 46 bond yields
   shiller  Robert Shiller's S&P composite and long rate from 1871, as kept current by
@@ -16,8 +17,12 @@ the 1950s. Everything is published for reuse, and each series says where it come
            consol yields from 1753
   jst      Jordà, Schularick and Taylor, Macrohistory Database R6 (CC BY-NC-SA 4.0), yearly
            from 1870. Kept apart in long.json because of its licence.
-  bis      Bank for International Settlements, US dollar exchange rates, the pound from 1791
-  wb       World Bank, Commodity markets "Pink Sheet" (CC BY 4.0)
+  bis      Bank for International Settlements: US dollar exchange rates, the pound from 1791,
+           and what central banks charge, most of them from 1946
+  wb       World Bank (CC BY 4.0): Commodity markets "Pink Sheet"; value of shares traded in a
+           year, from 1975; consumer prices, from 1960
+  nber     National Bureau of Economic Research, by way of FRED: shares sold in New York from
+           1875 to 1966, the New York Fed's discount rate from 1914, dates of US recessions
 """
 import csv, io, json, os, sys, time, urllib.request, warnings, zipfile
 import numpy as np, pandas as pd
@@ -27,7 +32,9 @@ CACHE = arg('cache', '/tmp/bobine-markets'); OUT = os.path.join(arg('out', os.pa
 YALE = 'https://som.yale.edu/sites/default/files/'; OECD = 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.%s......?startPeriod=1900&format=csvfile'
 URLS = {'oecd-SHARE.csv': OECD % 'SHARE', 'oecd-IRLT.csv': OECD % 'IRLT', 'sp500.csv': 'https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv', 'ny-index.xls': YALE + '2021-12/Price-Weighted-Index-Returns-2020-08-20.xls', 'sse.xls': YALE + '2022-01/sseindices.xls',
         'boe.xlsx': 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/research-datasets/a-millennium-of-macroeconomic-data-for-the-uk.xlsx', 'jst.dta': 'https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta', 'bis-xru.zip': 'https://data.bis.org/static/bulk/WS_XRU_csv_col.zip',
-        'wb-m.xlsx': 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx'}
+        'wb-m.xlsx': 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx',
+        'cbpol.zip': 'https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip', **{f: 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + i for f, i in {'nyse.csv': 'M11002USM444NNBR', 'nyfed.csv': 'M13009USM156NNBR', 'slump.csv': 'USREC'}.items()},
+        **{f: f'https://api.worldbank.org/v2/country/all/indicator/{i}?format=json&per_page=30000' for f, i in {'traded.json': 'CM.MKT.TRAD.CD', 'cpi.json': 'FP.CPI.TOTL.ZG'}.items()}}
 def path(name):
     f = os.path.join(CACHE, name)
     if not os.path.exists(f):
@@ -104,6 +111,39 @@ for key, n in pick.items():
     c = names.index(n); v = pd.to_numeric(w.iloc[top + 2:, c], errors='coerce'); d = {M(int(t[:4]), int(t[5:7])): float(x) for t, x in zip(dates, v) if len(t) >= 7 and t[4] == 'M' and x == x}; s = dict(id=key, unit=units[c], src=['wb']); s['start'], s['v'] = series(d); goods.append(s)
 save('goods.json', dict(made=made, list=goods))
 
+# ---- what surrounds a price: how much was traded, what money cost, how fast prices rose, and slumps
+lands = {x['id'] for x in stocks} | {x['id'] for x in bonds} | {'EA'}; fred = lambda f: {M(int(d[:4]), int(d[5:7])): float(v) for d, v in list(csv.reader(open(path(f))))[1:] if v not in ('', '.')}
+def yearly(name, scale=1, keep=lands):
+    out = {}
+    for r in json.load(open(path(name)))[1]:
+        i = {'XC': 'EA', 'EMU': 'EA'}.get(r['country']['id'], r['country']['id'])
+        if i in keep and r['value'] is not None: out.setdefault(i, {})[int(r['date'])] = r['value'] * scale
+    return out
+def years(d, n): a, b = min(d), max(d); return dict(start=f'{a}-12', every=12, v=[(lambda x: int(x) if x == int(x) else x)(float(f'{d[y]:.{n}g}')) if y in d else None for y in range(a, b + 1)])
+def monthly_series(d): a, v = series(d); return dict(start=a, v=v)
+def growth(p): return {m: round((v / p[m - 12] - 1) * 100, 1) for m, v in p.items() if m - 12 in p}                    # against the same month a year before
+z = zipfile.ZipFile(path('cbpol.zip')); b = pd.read_csv(z.open(z.namelist()[0]), low_memory=False); b = b[b.FREQ == 'M']; cols = [c for c in b.columns if len(c) == 7 and c[4] == '-' and c[5:].isdigit()]; policy = {}
+for _, r in b.iterrows():
+    i = {'XM': 'EA'}.get(r.REF_AREA, r.REF_AREA)
+    if i in lands: v = pd.to_numeric(r[cols], errors='coerce').dropna(); policy[i] = {M(int(c[:4]), int(c[5:])): round(float(x), 3) for c, x in v.items()}
+for i, old in (('GB', boe('M9.', 2, 7)), ('US', fred('nyfed.csv'))): first = min(policy[i]); policy[i] = {**{m: round(v, 3) for m, v in old.items() if m < first}, **policy[i]}
+steps = {}                                      # a rate stays what it is until somebody changes it, so only the changes are kept; null is the end or a hole
+for i, d in policy.items():
+    out = []; last = None
+    for m in range(min(d), max(d) + 2):
+        v = d.get(m)
+        if v != last or not out: out += [m, int(v) if v is not None and v == int(v) else v]; last = v
+    if m > max(policy['US']) and out[-1] is None: out = out[:-2]
+    steps[i] = out
+price = {M(int(r['Date'][:4]), int(r['Date'][5:7])): float(r['Consumer Price Index']) for r in csv.DictReader(open(path('sp500.csv'))) if r['Consumer Price Index']}; dear = {M(int(r['Date'][:4]), int(r['Date'][5:7])): float(r['PE10']) for r in csv.DictReader(open(path('sp500.csv'))) if r['PE10']}
+cpi = {i: years(d, 3) for i, d in yearly('cpi.json').items()}; cpi['US'] = monthly_series(growth(price)); uk = growth(boe('M6', 18, 7)); late = {M(y, 12): v for y, v in yearly('cpi.json', keep={'GB'})['GB'].items() if M(y, 12) > max(uk)}; cpi['GB'] = {**monthly_series(uk), 'late': years({m // 12: v for m, v in late.items()}, 3)}
+r = fred('slump.csv'); slump = []
+for m in sorted(r):
+    if r[m] and (not slump or slump[-1][1] < m - 1): slump.append([m, m])
+    elif r[m]: slump[-1][1] = m
+macro = dict(made=made, volume=dict(US=monthly_series(fred('nyse.csv'))), traded={i: years(d, 3) for i, d in yearly('traded.json', 1e-9).items() if len(d) > 4}, policy=steps, cpi=cpi, cape=dict(US=monthly_series({m: round(v, 1) for m, v in dear.items()})), slump=slump)
+t = json.dumps(macro, ensure_ascii=False, separators=(',', ':')); open(os.path.join(OUT, 'macro.json'), 'w', encoding='utf8').write(t); print('macro.json', len(t) // 1024, 'KB:', len(macro['traded']), 'turnovers,', len(steps), 'policy rates,', len(cpi), 'inflation rates,', len(slump), 'recessions')
+
 # ---- before the monthly numbers begin: one a year, from 1870
 j = pd.read_stata(path('jst.dta')); LAND = {'Australia': 'AU', 'Belgium': 'BE', 'Canada': 'CA', 'Denmark': 'DK', 'Finland': 'FI', 'France': 'FR', 'Germany': 'DE', 'Ireland': 'IE', 'Italy': 'IT', 'Japan': 'JP', 'Netherlands': 'NL', 'Norway': 'NO', 'Portugal': 'PT', 'Spain': 'ES', 'Sweden': 'SE', 'Switzerland': 'CH', 'UK': 'GB', 'USA': 'US'}
 long = []; start = lambda l, i: next((M(int(s['start'][:4]), int(s['start'][5:])) for s in l if s['id'] == i), None); value = lambda l, i, m: next(s for s in l if s['id'] == i)['v'][m - start(l, i)]
@@ -126,6 +166,10 @@ for country, d in j.groupby('country'):
         r = d.ltrate[d.index < m0 // 12].dropna()
         if i == 'DE': r = r[(r.index < 1920) | (r.index > 1924)]
         if len(r) > 3: long.append(dict(kind='bonds', id=i, start=f'{r.index[0]}-12', every=12, v=[round(float(r[y]), 2) if y in r.index else None for y in range(r.index[0], r.index[-1] + 1)]))
+    if i in cpi and 'late' not in cpi[i] and cpi[i].get('every') == 12:
+        first = int(cpi[i]['start'][:4]); p = d.cpi.dropna(); r = ((p / p.shift(1) - 1) * 100)[lambda x: (x.index < first) & (x.index == p.index[p.index.get_indexer(x.index)])].dropna()
+        if i == 'DE': r = r[(r.index < 1920) | (r.index > 1924)]   # nothing on this scale fits 1922 and 1923
+        if len(r) > 3: long.append(dict(kind='cpi', id=i, start=f'{r.index[0]}-12', every=12, v=[round(float(r[y]), 1) if y in r.index else None for y in range(r.index[0], r.index[-1] + 1)]))
     cur = {'JP': 'JPY', 'CH': 'CHF', 'SE': 'SEK', 'NO': 'NOK', 'DK': 'DKK', 'CA': 'CAD', 'AU': 'AUD', 'DE': 'DEM', 'FI': 'FIM', 'FR': 'FRF', 'IT': 'ITL', 'ES': 'ESP'}.get(i); m0 = start(money, cur) if cur else None
     if m0:
         r = d.xrusd[d.index < m0 // 12].dropna()

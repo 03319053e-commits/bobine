@@ -247,6 +247,8 @@ else if (before) await each(list, 40, async (s) => { const l = known(s); if (!l.
 // Some servers don't answer the machine this runs on, or not in time, and answer everybody else. A station from the last
 // list stays unless somebody clearly says no; the directory, which asks every station once a day, still has to list it.
 const last = !before && !arg('no-probe') && !arg('out') && existsSync(OUT) ? new Map(unpack(JSON.parse(readFileSync(OUT, 'utf8'))).stations.map((s) => [s.id, s.streams])) : new Map(); let stayed = 0;
+// And it is tried again even if the choice would fall on others today, so that the list doesn't change its face every week.
+if (last.size) { const have = new Set(chosen); for (const s of list) { if (chosen.length >= 19000) break; if (!have.has(s) && s.ids.some((id) => last.has(id))) chosen.push(s); } log(`${chosen.length} with those of the last list`); }
 if (!before) await each(chosen, arg('no-probe') ? 1 : 90, async (s, k) => {
   const out = [];
   for (const x of s.streams.slice(0, 5)) { const r = arg('no-probe') ? { url: x.tries[0].url, codec: x.codec || 'STREAM', kbps: x.kbps, cors: true, hls: !!x.tries[0].hls } : await test(x); if (r && !out.some((o) => o.url === r.url)) out.push(r); if (out.length === 3) break; }
