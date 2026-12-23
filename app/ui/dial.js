@@ -98,6 +98,7 @@ export class Dial {
   /** Frame a set of places, e.g. a country, by where its stations are: a far island doesn't
       stretch the view. `top` is the busiest place, `mid` a busy one close to the middle. */
   frame(ids, { most = 14 } = {}) {
+    if (!this.w) this._size(); // a page opened in the background hasn't been measured yet
     if (!ids.length || !this.w) return null;
     const n = (i) => this.counts?.[i] || 1; const top = ids.reduce((a, b) => (n(b) > n(a) ? b : a)); const x0 = this.px[top];
     const spread = (v) => { const l = ids.map((i) => [v(i), n(i)]).sort((a, b) => a[0] - b[0]); const sum = l.reduce((a, x) => a + x[1], 0); return [0.04, 0.5, 0.96].map((q) => { let k = 0; return l.find((x) => (k += x[1]) >= sum * q)[0]; }); };
