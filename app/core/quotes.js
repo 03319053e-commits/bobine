@@ -71,17 +71,20 @@ export async function quotes(_a, emit, signal) {
 /** The central bank's fixing before the latest one, per dollar. */
 async function fix(signal) { const d = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${d}..?base=USD`, { signal, timeout: 15000 }).catch(() => null); const days = Object.keys(j?.rates || {}).sort(); return days.length ? j.rates[days[Math.max(0, days.length - 2)]] : null; }
 
-/** How far back, and in what steps. */
-export const SPANS = { h: 3600e3, d: 864e5, w: 7 * 864e5, m: 30 * 864e5, y: 365 * 864e5, all: 0 };
-const cache = new Map();
-/** A line for a chart: { t: seconds, v } from `span` ago until now. */
+/** How far back each view looks, and the seconds in one of its candles. */
+export const SPANS = { h: [3600e3, 60], d: [864e5, 900], w: [7 * 864e5, 3600], m: [30 * 864e5, 14400], y: [365 * 864e5, 86400], all: [0, 86400] };
+const WARM = 60; // candles before the view, so that the means and MACD have something to start from
+const cache = new Map(); const NAMES = { 60: '1m', 900: '15m', 1800: '30m', 3600: '1h', 14400: '4h', 86400: '1d' };
+/** A line for a chart: { t: when each candle opens, o, h, l, c, v, step, from: where the view begins, unit: what the volume is
+    counted in }. The European Central Bank only gives one number a day: then there is just t and c. `small` is a day in half hours. */
 export async function candles({ id, span = 'd', small = false }, _e, signal) {
-  const key = `${id}|${span}|${small}`; const c = cache.get(key); if (c && Date.now() - c.at < (span === 'h' ? 20e3 : small ? 600e3 : 120e3)) return c.value;
-  const [, src, sym] = THINGS[id]; const now = Date.now(); const from = SPANS[span] ? now - SPANS[span] : 0; let list = []; let start = null;
-  const ecb = async () => { const inv = /USD$/.test(id); const cur = inv ? [id.slice(0, 3), 'USD'] : [id.slice(0, 3), id.slice(3)]; const a = new Date(from || Date.UTC(1999, 0, 4)).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${a}..?base=${cur[0]}&symbols=${cur[1]}`, { signal, timeout: 25000 }); return Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[cur[1]]]); };
-  if (src === K && span !== 'all') { const step = { h: 1, d: small ? 30 : 5, w: 15, m: 60, y: 1440 }[span]; const j = await getJSON(`${KR}/OHLC?pair=${sym.replace('/', '')}&interval=${step}`, { ...live, signal }); const rows = Object.values(j.result || {}).find(Array.isArray) || []; list = rows.map((r) => [r[0], Number(r[4])]); }
-  else if (src === H) { const step = { h: '1m', d: small ? '30m' : '5m', w: '1h', m: '4h', y: '1d', all: '1d' }[span]; const rows = await post({ type: 'candleSnapshot', req: { coin: sym, interval: step, startTime: from || now - 3 * 365 * 864e5, endTime: now } }, signal); list = (rows || []).map((r) => [Math.round(r.T / 1000), Number(r.c)]); }
-  else { list = await ecb(); if (span !== 'all' && list.length < 3) { const j = await getJSON(`https://api.frankfurter.dev/v1/${new Date(now - 12 * 864e5).toISOString().slice(0, 10)}..?base=${id.slice(0, 3)}&symbols=${id.slice(3)}`, { signal, timeout: 15000 }); list = Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[id.slice(3)]]); } }
-  list = list.filter(([t, v]) => v > 0 && (!from || t * 1000 >= from || src === C)); if (from && list.length && list[0][0] * 1000 > from + (now - from) * 0.12) start = list[0][0]; // it hasn't been around that long
-  const value = { t: Float64Array.from(list, (x) => x[0]), v: Float64Array.from(list, (x) => x[1]), start, daily: src === C || (src === K && span === 'all') }; cache.set(key, { at: now, value }); return value;
+  const key = `${id}|${span}|${small}`; const kept = cache.get(key); if (kept && Date.now() - kept.at < (span === 'h' ? 20e3 : small ? 600e3 : 60e3)) return kept.value;
+  const [group, src, sym] = THINGS[id]; const now = Date.now(); const [back, fine] = SPANS[span]; const step = small && span === 'd' ? 1800 : fine; const from = back ? now - back : 0; let rows = []; let unit = null;
+  const daily = async () => { const inv = /USD$/.test(id); const [a, b] = inv ? [id.slice(0, 3), 'USD'] : [id.slice(0, 3), id.slice(3)]; const first = new Date(from ? from - (small ? 5 : 100) * 864e5 : Date.UTC(1999, 0, 4)).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${first}..?base=${a}&symbols=${b}`, { signal, timeout: 25000 }); return Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[b]]); };
+  if (src === K && span !== 'all') { const j = await getJSON(`${KR}/OHLC?pair=${sym.replace('/', '')}&interval=${step / 60}`, { ...live, signal }); rows = (Object.values(j.result || {}).find(Array.isArray) || []).map((r) => [r[0], +r[1], +r[2], +r[3], +r[4], +r[6]]); unit = id.slice(0, 3); }
+  else if (src === H) { const list = await post({ type: 'candleSnapshot', req: { coin: sym, interval: NAMES[step], startTime: Math.max(0, (from || now - 3 * 365 * 864e5) - (small ? 0 : WARM * step * 1000)), endTime: now } }, signal); const money = group !== 'bond' || id === 'TLT'; rows = (list || []).map((r) => [Math.round(r.t / 1000), +r.o, +r.h, +r.l, +r.c, money ? r.v * r.c : +r.v]); unit = money ? 'USD' : ''; }
+  else rows = await daily();
+  const whole = rows[0]?.length === 6; rows = rows.filter((r) => r[whole ? 4 : 1] > 0); const first = rows.length ? rows[0][0] * 1000 : now; const col = (k) => Float64Array.from(rows, (r) => r[k]);
+  const value = { t: col(0), ...(whole ? { o: col(1), h: col(2), l: col(3), c: col(4), v: col(5) } : { c: col(1) }), step: whole ? step : 86400, from: Math.max(from, first) / 1000, unit, start: from && first > from + back * 0.12 ? first / 1000 : null /* it hasn't been around that long */, daily: !whole };
+  cache.set(key, { at: now, value }); return value;
 }

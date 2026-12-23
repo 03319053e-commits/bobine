@@ -1,0 +1,52 @@
+/* Every colour there is, twice: daylight, blue and white; and the lamp, black and orange.
+   app/theme.js can turn either to another hue, so nothing else in these files names a colour
+   of its own. --plate and --label are printed things (tape boxes, embossed labels), which keep
+   dark ink on pale paper by day and by night. */
+
+:root {
+  --paper: #ffffff; --mist: #e6ebf4; --mist-2: #eff3fa; --line: #d8dfea; --glowtop: #eef2f9;
+  --cobalt: #1e3fb8; --cobalt-2: #2f52d4; --cobalt-deep: #142c8a; --on-cobalt: #ffffff;
+  --ink: #0c1633; --slate: #56627f; --slate-2: #667189; --glow: #4d86ff;
+  --w-base: #b9c3d6; --w-fill: #0c1633; --veil: rgba(12, 22, 51, .36); --sh: 12 22 51;
+  --plate: #1e3fb8; --plate-2: #2747c4; --plate-3: #1a37a5; --plate-deep: #142c8a; --on-plate: #f7f9ff; --label: #fbfcfe; --label-line: #d8dfea; --label-ink: #56627f; --label-dark: #0c1633;
+  --toast: #0c1633; --on-toast: #ffffff; --toast-act: #a9c1ff; --mini: #0c1633; --mini-reel: #5a7cf0; --clip: #eaf0fd;
+
+  /* the machine */
+  --ch0: #fbfcfe; --ch1: #f3f6fb; --ch2: #e9eef6; --ch-edge: #c4cddb; --ch-hi: #ffffff;
+  --cr0: #ffffff; --cr1: #cdd5e1; --cr2: #f3f6fa; --cr3: #a9b4c6; --cr-edge: #97a3b8;
+  --al0: #eef2f7; --al1: #d6dde8; --al-edge: #b8c2d2;
+  --pack0: #16244d; --pack1: #0c1633; --pack2: #1b2b58; --tape: #0c1633; --splice: #9db7ff;
+  --fl0: #2a4ccc; --fl1: #2244c0; --fl2: #1b3aae;
+  --eng: #1e3fb8; --eng-dim: #66718e; --glyph: #7f8ba6; --track: #d5dce7;
+  --face: #ffffff; --scale: #1e3fb8; --needle-l: #0c1633; --needle-r: #3f6bf0; --scope-ink: #1e3fb8; --scope-dim: rgba(30, 63, 184, .16);
+  --rubber: #1a2547; --rubber-edge: #0c1633; --headc: #33405f; --counter: #0c1633; --drum: #17234b; --digit: #f2f5fc; --skirt: #1a2547; --knurl: #3d4b73;
+  --lamp-off: #cbd4e3; --lamp-edge: #adb8cb; --lamp-on: #79a6ff; --lamp-on-edge: #2f5fe0;
+
+  /* maps, clocks and charts */
+  --dial-paper: #fbfcff; --dial-line: #8fa6e4; --dial-night: #e3e9f6; --face-day: #ffffff; --face-day-ink: #0c1633; --face-day-rim: #b9c3d6; --face-night: #14204a; --face-night-ink: #ffffff; --face-night-rim: #14204a;
+  --sz0: #0b1750; --sz1: #19349f; --sz2: #2f4ec8; --sz3: #5473e0; --sz4: #7b94ec; --sz5: #9fb1ee; --sz-off: #56627f;
+  --tone0: #1e3fb8; --tone1: #0c1633; --tone2: #4f83ff; --tone3: #8a8f99; --plot-fill: rgba(30, 63, 184, .07); --shade: rgba(86, 98, 127, .09);
+}
+:root[data-lamp=night] {
+  --paper: #13110f; --mist: #0b0a09; --mist-2: #201b17; --line: #3a322b; --glowtop: #211a14;
+  --cobalt: #ff9d3c; --cobalt-2: #ffb86e; --cobalt-deep: #ffcf9e; --on-cobalt: #1b0f04;
+  --ink: #f8f0e7; --slate: #c4b4a4; --slate-2: #a69586; --glow: #ffb54a;
+  --w-base: #55473b; --w-fill: #ffc98f; --veil: rgba(5, 4, 3, .66); --sh: 0 0 0;
+  --plate: #b04a06; --plate-2: #b9520a; --plate-3: #9b4104; --plate-deep: #843603; --on-plate: #fff7ee; --label: #f7eee2; --label-line: #dccbb8; --label-ink: #6b5a4a; --label-dark: #1f150c;
+  --toast: #ffe3c4; --on-toast: #1f150c; --toast-act: #8f3d05; --mini: #2b231c; --mini-reel: #ff9d3c; --clip: #ecd0a9;
+
+  --ch0: #2a2622; --ch1: #211d1a; --ch2: #181513; --ch-edge: #473d35; --ch-hi: rgba(255, 216, 176, .17);
+  --cr0: #dcd4cb; --cr1: #92877c; --cr2: #c6bcb1; --cr3: #6a6057; --cr-edge: #514840;
+  --al0: #3a342f; --al1: #2b2622; --al-edge: #50463d;
+  --pack0: #2b221b; --pack1: #0d0a08; --pack2: #352a21; --tape: #a87c52; --splice: #ffe3c2;
+  --fl0: #ffa03f; --fl1: #f0831f; --fl2: #cc6812;
+  --eng: #ff9d3c; --eng-dim: #998675; --glyph: #9d8a78; --track: #3d342c;
+  --face: #ffdca6; --scale: #7a3306; --needle-l: #2a1509; --needle-r: #c8400b; --scope-ink: #7a3306; --scope-dim: rgba(122, 51, 6, .2);
+  --rubber: #54473c; --rubber-edge: #6f5f51; --headc: #b8a08a; --counter: #070504; --drum: #15100c; --digit: #ffb668; --skirt: #2e251e; --knurl: #6d5a4a;
+  --lamp-off: #3d342c; --lamp-edge: #584b40; --lamp-on: #ffc070; --lamp-on-edge: #d9741a;
+
+  --dial-paper: #13110f; --dial-line: #a8682f; --dial-night: #0b0a08; --face-day: #ffe6c8; --face-day-ink: #2a1a0c; --face-day-rim: #ffe6c8; --face-night: #241d17; --face-night-ink: #ffdcb2; --face-night-rim: #7b5a3b;
+  --sz0: #fff2e0; --sz1: #ffd3a1; --sz2: #ffae5f; --sz3: #e4852f; --sz4: #b5631f; --sz5: #844820; --sz-off: #a69586;
+  --tone0: #ff9d3c; --tone1: #efe6db; --tone2: #dc4b2a; --tone3: #8d9ba6; --plot-fill: rgba(255, 157, 60, .1); --shade: rgba(214, 190, 166, .07);
+  color-scheme: dark;
+}

@@ -1,14 +1,12 @@
 /* The radio page: a world-shaped tuning scale, local clocks, and the channels of the past. */
 
-:root { --dial-paper: #fbfcff; --dial-line: #8fa6e4; --dial-night: #e3e9f6; }
-:root[data-lamp=night] { --dial-paper: #0f1735; --dial-line: #5c78c9; --dial-night: #0a1029; }
 
 .dial { position: relative; height: var(--dial-h, 400px); border: 1px solid var(--line); border-radius: 14px; background: var(--dial-paper); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; contain: strict; }
 .dial.turning { cursor: grabbing; }
 .dial:focus-visible { outline-offset: 3px; }
 .dial-sheet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* the sheet rolls over a drum: its edges fall away */
-.dial::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 22px 0 26px -20px rgba(12, 22, 51, .22), inset -22px 0 26px -20px rgba(12, 22, 51, .22), inset 0 6px 10px -8px rgba(12, 22, 51, .25); }
+.dial::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 22px 0 26px -20px rgb(var(--sh) / .22), inset -22px 0 26px -20px rgb(var(--sh) / .22), inset 0 6px 10px -8px rgb(var(--sh) / .25); }
 :root[data-lamp=night] .dial::after { box-shadow: inset 26px 0 30px -18px rgba(0, 0, 0, .7), inset -26px 0 30px -18px rgba(0, 0, 0, .7); }
 .dial-needle, .dial-lens { position: absolute; left: 50%; pointer-events: none; z-index: 1; }
 .dial-needle { top: 0; bottom: 40px; width: 1.5px; margin-left: -.75px; background: linear-gradient(var(--ink) 0 calc(50% - 15px), transparent 0 calc(50% + 15px), var(--ink) 0); }
@@ -24,7 +22,7 @@
 .dial.flat .dial-needle { background: linear-gradient(var(--ink) 0 calc(50% - 15px), transparent 0 calc(50% + 15px), var(--ink) 0); }
 .dial.flat .dial-lens { top: 50%; }
 .dial.waiting { cursor: default; background: repeating-linear-gradient(0deg, transparent 0 5px, var(--mist-2) 5px 7px), var(--dial-paper); }
-.dial-zoom { position: absolute; z-index: 2; right: 10px; top: 10px; display: grid; gap: 1px; border-radius: 8px; overflow: hidden; background: var(--line); box-shadow: 0 1px 4px rgba(12, 22, 51, .16); }
+.dial-zoom { position: absolute; z-index: 2; right: 10px; top: 10px; display: grid; gap: 1px; border-radius: 8px; overflow: hidden; background: var(--line); box-shadow: 0 1px 4px rgb(var(--sh) / .16); }
 .dial-zoom .icon-btn { width: 32px; height: 32px; border-radius: 0; background: var(--paper); color: var(--ink); }
 .dial-zoom .icon-btn:hover { background: var(--mist-2); color: var(--cobalt); }
 
@@ -38,7 +36,7 @@
 .mode { position: relative; font-size: 25px; font-weight: 740; font-stretch: 112%; line-height: 1.35; letter-spacing: -.01em; color: var(--slate-2); text-decoration: none; }
 .mode:hover { color: var(--cobalt); }
 .mode.on { color: var(--ink); }
-.mode.on::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: -3px; height: 3px; border-radius: 2px; background: var(--cobalt); }
+.mode.on::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: -3px; height: 3px; border-radius: 2px; background: var(--cobalt); transform-origin: 0 50%; }
 .chips.styles { margin-top: 16px; margin-bottom: 0; }
 .air-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .picks { display: contents; }
@@ -66,10 +64,8 @@
 .clock .ch { stroke-width: 2.7; }
 .clock .cm { stroke-width: 1.8; }
 .clock .cd { fill: var(--cobalt-2); stroke: none; }
-.clock { --clock-face: #fff; --clock-ink: #0c1633; --clock-rim: #b9c3d6; }
-.clock.night { --clock-face: #14204a; --clock-ink: #fff; --clock-rim: #14204a; }
-:root[data-lamp=night] .clock { --clock-face: #dfe7fb; --clock-rim: #dfe7fb; }
-:root[data-lamp=night] .clock.night { --clock-face: #19244c; --clock-ink: #dfe7fb; --clock-rim: #4b5f9f; }
+.clock { --clock-face: var(--face-day); --clock-ink: var(--face-day-ink); --clock-rim: var(--face-day-rim); }
+.clock.night { --clock-face: var(--face-night); --clock-ink: var(--face-night-ink); --clock-rim: var(--face-night-rim); }
 .clock.blank { color: var(--slate-2); } .clock.blank > svg { width: 60%; height: 60%; } .clock.blank path { stroke: currentColor; stroke-width: 1.5; } .clock.blank path.f, .clock.blank .f { fill: currentColor; stroke: none; }
 .clock.big { width: 58px; height: 58px; }
 .clock.tiny { width: 16px; height: 16px; }
@@ -77,7 +73,7 @@
 .art.face { display: grid; place-items: center; background: none; overflow: visible; }
 .art.face .spin-reel { background: none; }
 .row.playing .art.face .clock { visibility: hidden; }
-.art.era { display: grid; place-items: center; border-left: 4px solid #1e3fb8; border-radius: 3px; background: #fbfcfe; box-shadow: inset 0 0 0 1px #d8dfea; color: #1e3fb8; }
+.art.era { display: grid; place-items: center; border-left: 4px solid var(--plate); border-radius: 3px; background: var(--label); box-shadow: inset 0 0 0 1px var(--label-line); color: var(--plate); }
 .art.era b { font-size: 13px; font-weight: 740; font-stretch: 100%; letter-spacing: -.01em; }
 .row.playing .art.era b { visibility: hidden; }
 .row-no.wide { width: 44px; font-weight: 620; color: var(--ink); }
@@ -115,15 +111,15 @@
 
 /* ---- channels of the past ----------------------------------------------------------------------- */
 
-.channel .box-art { container-type: inline-size; overflow: hidden; border-left: 5px solid #1e3fb8; border-radius: 3px; background: #fbfcfe; color: #1e3fb8; box-shadow: 0 1px 2px rgba(12, 22, 51, .2), 0 8px 18px -10px rgba(12, 22, 51, .45), inset 0 0 0 1px #d8dfea; }
+.channel .box-art { container-type: inline-size; overflow: hidden; border-left: 5px solid var(--plate); border-radius: 3px; background: var(--label); color: var(--plate); box-shadow: 0 1px 2px rgb(var(--sh) / .2), 0 8px 18px -10px rgb(var(--sh) / .45), inset 0 0 0 1px var(--label-line); }
 .era-label { position: absolute; left: 9%; right: 6%; top: 7%; line-height: 1; }
 .era-label b { display: block; font-size: 25cqi; font-weight: 780; font-stretch: 112%; letter-spacing: -.02em; }
 .era-label span { display: block; margin-top: 4%; min-height: 1em; font-size: 11.5cqi; font-weight: 620; font-stretch: 108%; }
-.era-now { position: absolute; left: 0; right: 0; bottom: 0; height: 51%; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 0 9% 8%; border-top: 1px solid #d8dfea; color: #0c1633; background: #fff; }
-.era-now small { font-size: 11px; font-weight: 600; color: #56627f; }
+.era-now { position: absolute; left: 0; right: 0; bottom: 0; height: 51%; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 0 9% 8%; border-top: 1px solid var(--label-line); color: var(--label-dark); background: #fff; }
+.era-now small { font-size: 11px; font-weight: 600; color: var(--label-ink); }
 .era-what { font-size: 12.5px; font-weight: 650; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.era-bar { height: 3px; margin-top: 3px; border-radius: 2px; background: #d8dfea; overflow: hidden; }
-.era-bar i { display: block; height: 100%; background: #1e3fb8; transform: scaleX(0); transform-origin: 0 50%; }
+.era-bar { height: 3px; margin-top: 3px; border-radius: 2px; background: var(--label-line); overflow: hidden; }
+.era-bar i { display: block; height: 100%; background: var(--plate); transform: scaleX(0); transform-origin: 0 50%; }
 .rail .tile.channel { flex-basis: 158px; }
 .channel .tile-play { top: calc(49cqi - 18px); right: 8px; }
 .channel:hover .tile-play, .channel:focus-within .tile-play { opacity: 1; transform: none; }
@@ -131,7 +127,7 @@
 .time-machine { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--dial-paper); overflow: hidden; }
 .time-machine .plate { margin: 0; }
 .time-machine .dial { border: 0; border-radius: 0; height: clamp(250px, 40cqw, 380px); }
-.time-machine .dial::after { box-shadow: inset 22px 0 26px -20px rgba(12, 22, 51, .16), inset -22px 0 26px -20px rgba(12, 22, 51, .16); }
+.time-machine .dial::after { box-shadow: inset 22px 0 26px -20px rgb(var(--sh) / .16), inset -22px 0 26px -20px rgb(var(--sh) / .16); }
 .band { position: relative; padding: 10px 18px 6px; border-top: 1px solid var(--line); }
 .band-top { display: flex; align-items: baseline; gap: 14px; min-height: 40px; }
 .band-year { font-size: 33px; font-weight: 780; font-stretch: 114%; line-height: 1.15; letter-spacing: -.015em; color: var(--cobalt); }
@@ -156,7 +152,7 @@
 
 /* one channel, one station */
 .keep-page .plain-head { display: grid; gap: 7px; } .keep-page .plain-head .sec-note { margin: 0; }
-.era-big { flex: none; width: 190px; height: 190px; display: flex; flex-direction: column; padding: 20px 0 0 20px; border-left: 8px solid #1e3fb8; border-radius: 4px; background: #fbfcfe; color: #1e3fb8; box-shadow: 0 1px 2px rgba(12, 22, 51, .2), 0 14px 26px -14px rgba(12, 22, 51, .5), inset 0 0 0 1px #d8dfea; line-height: 1; }
+.era-big { flex: none; width: 190px; height: 190px; display: flex; flex-direction: column; padding: 20px 0 0 20px; border-left: 8px solid var(--plate); border-radius: 4px; background: var(--label); color: var(--plate); box-shadow: 0 1px 2px rgb(var(--sh) / .2), 0 14px 26px -14px rgb(var(--sh) / .5), inset 0 0 0 1px var(--label-line); line-height: 1; }
 .era-big b { font-size: 52px; font-weight: 780; font-stretch: 112%; letter-spacing: -.02em; }
 .era-big span { margin-top: 9px; font-size: 23px; font-weight: 620; }
 .channel-now { margin-top: 12px; font-size: 14px; } .channel-now b { margin-right: 10px; color: var(--cobalt); font-weight: 650; }

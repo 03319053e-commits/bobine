@@ -7,7 +7,7 @@ import { rankVariants, badgeText, detailText, canPlay } from '../core/quality.js
 import { settings, saveSettings, likes } from '../store.js';
 import * as player from '../player.js';
 import { Wave } from '../deck/wave.js';
-import { artistHref, albumHref, artistOf, openPicker, shareOne, toggleLike, popover, markPlaying, trackMenu } from './parts.js';
+import { artistHref, albumHref, artistOf, shareOne, toggleLike, popover, markPlaying, trackMenu } from './parts.js';
 import { showPicture, pictureOn } from './monitor.js';
 import { clock, timeText, placeName } from './world.js';
 import { songList, initOnAir } from './onair.js';
@@ -30,7 +30,7 @@ function setLabel(text) {
 
 export function renderNow() {
   const x = player.current(); const from = $('#now-from'); const by = $('#now-artist');
-  for (const id of ['now-like', 'now-add', 'now-share', 'now-more']) $(`#${id}`).disabled = !x;
+  for (const id of ['now-like', 'now-share', 'now-more']) $(`#${id}`).disabled = !x;
   from.replaceChildren(); by.replaceChildren(); renderLike();
   if (!x) { setLabel('BOBINE'); by.textContent = t('idleHint'); renderVariants(); return; }
   setLabel(x.title || '—');
@@ -162,7 +162,6 @@ export function initNow() {
   seek.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || seek.disabled) return; const r = $('#wave').getBoundingClientRect(); const p = clamp((e.clientX - r.left) / r.width, 0, 1); const s = p * engine.duration; const x = player.current(); const c = x?.chapters ? x.chapters[chapterAt(x, s)] : null; tip.textContent = c ? `${fmtTime(s)}  ${c.title}` : fmtTime(s); tip.style.transform = `translateX(${p * r.width}px) translateX(-50%)`; if (!hovering) { hovering = true; tip.classList.add('on'); } });
   seek.addEventListener('pointerleave', () => { hovering = null; tip.classList.remove('on'); });
   $('#now-like').addEventListener('click', () => { const x = player.current(); if (x) toggleLike(x); });
-  $('#now-add').addEventListener('click', (e) => { const x = player.current(); if (x) openPicker(e.currentTarget, [x]); });
   $('#now-share').addEventListener('click', () => { const x = player.current(); if (x) shareOne(x, engine.currentTime); });
   $('#now-more').addEventListener('click', (e) => { const x = player.current(); if (x) trackMenu(e.currentTarget, x); });
   $('#console-btn').addEventListener('click', (e) => consolePanel(e.currentTarget));

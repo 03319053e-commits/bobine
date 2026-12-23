@@ -1,0 +1,45 @@
+/* What moves, and how. A button gives way under the finger, a panel comes out of the button
+   that opened it, years turn on drums like the counter of the machine, and the lamp warms up.
+   All of it answers something somebody did; nothing here moves by itself. */
+
+/* ---- under the finger ----------------------------------------------------------------- */
+
+.btn, .btn-quiet, .chip, .sw, .pickbtn, .icon-btn, .seg button, .menu-item, .door { transition: scale .22s var(--ease-out), background-color .15s, border-color .15s, color .15s; }
+:is(.btn, .btn-quiet, .chip, .sw, .pickbtn, .seg button):active:not(:disabled) { scale: .955; transition-duration: .06s; }
+.icon-btn:active:not(:disabled) { scale: .86; transition-duration: .06s; }
+:is(.door, .menu-item):active:not(:disabled) { scale: .985; transition-duration: .06s; }
+
+/* ---- panels ----------------------------------------------------------------------------- */
+
+.popover { transform-origin: var(--ox, 50%) var(--oy, 0%); animation: pop .22s var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+.popover.going { opacity: 0; transform: scale(.965); transition: opacity .12s ease-in, transform .12s ease-in; pointer-events: none; }
+dialog[open] { animation: rise .28s var(--ease-out); } dialog.clip-sheet[open] { animation: none; }
+dialog[open]::backdrop { animation: dim .2s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+@keyframes dim { from { opacity: 0; } }
+
+/* ---- years ---------------------------------------------------------------------------------- */
+
+.drums { display: inline-flex; } .drums > i { position: relative; display: block; height: 1em; margin-right: -.035em; overflow: hidden; font-style: normal; } .drums > i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--paper), transparent 13% 89%, var(--paper)); }
+.drums > i > i { display: block; font-style: normal; white-space: pre; } .drums > i > i::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0'; }
+
+/* ---- the lamp --------------------------------------------------------------------------------- */
+
+.relamp::view-transition-old(root), .relamp::view-transition-new(root) { animation-duration: .34s; }
+/* the tube of the meter catches at the second try */
+.d-meter::after { content: ''; position: absolute; inset: 0; opacity: 0; background: #1a1008; pointer-events: none; }
+.warming .d-meter::after { animation: catch 1.05s ease-out; }
+@keyframes catch { 0% { opacity: .86; } 16% { opacity: .84; } 19% { opacity: .22; } 25% { opacity: .74; } 43% { opacity: .7; } 47% { opacity: .1; } 53% { opacity: .42; } 100% { opacity: 0; } }
+
+/* ---- pictures --------------------------------------------------------------------------------------- */
+
+.clip img { opacity: 0; } .clip img.in { opacity: 1; transition: opacity .3s ease-out, transform .18s var(--ease-out), box-shadow .18s; }
+
+/* ---- out of sight ---------------------------------------------------------------------------------------
+
+   While a hand is on a chart, only what can be seen has to keep up. On a slow phone this is the
+   difference between 43 and 57 pictures a second. The small margins keep outlines from being cut. */
+
+.minis, .moves, .quotes, .brief-body > * { content-visibility: auto; } .minis, .moves, .quotes, .brief-body > section { padding-inline: 4px; margin-inline: -4px; }
+.minis { contain-intrinsic-height: auto 900px; } .moves { contain-intrinsic-height: auto 260px; } .quotes { contain-intrinsic-height: auto 420px; } .brief-body > * { contain-intrinsic-height: auto 300px; }

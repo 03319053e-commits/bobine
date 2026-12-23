@@ -1,14 +1,14 @@
 # Bobine
 
-一台蓝白开盘机，和它播放的三座档案：一百四十年的唱片，正在播出和早已播完的广播，还有三个世纪的市场。唱片和广播点开就能听，市场的线此刻还在往前走。
+一台蓝白开盘机，和它播放的四座档案：一百四十年的唱片，正在播出和早已播完的广播，三个世纪的市场，以及那些年里登在报纸上的事。唱片和广播点开就能听，市场的线此刻还在往前走。
 
-An open-reel deck and the three archives it plays: records, radio and markets. [English below](#english).
+An open-reel deck and the four archives it plays: records, radio, markets and the news. [English below](#english).
 
 **在线使用 / Live:** https://03319053e-commits.github.io/bobine/
 
 ![唱片时间线](docs/records.webp)
 
-## 三座档案
+## 四座档案
 
 <a id="records"></a>
 ### 唱片
@@ -39,16 +39,30 @@ An open-reel deck and the three archives it plays: records, radio and markets. [
 
 ![市场的历史走势](docs/markets.webp)
 
-- **历史走势**：49 条股价指数、47 条长期国债收益率、33 种汇率、18 种商品，另有 40 条更早的年度数据接在前面。英国股价从 1709 年开始，英国国债 1753 年，英镑兑美元 1791 年，美国股价 1815 年。可以叠加四条线比较，看最深的一次下跌、多少年才涨回来，或者拖到某一年，看那年各国涨跌。
-- **正在交易**：56 个品种，包括汇率、各国股指、美国国债、贵金属、能源和股票，从 1 小时看到全部历史。开着页面，数字和线会一直动。
+- **历史走势**：49 条股价指数、47 条长期国债收益率、33 种汇率、18 种商品，另有 40 条更早的年度数据接在前面。英国股价从 1709 年开始，英国国债 1753 年，英镑兑美元 1791 年，美国股价 1815 年。
+- **一套坐标**：最多叠四条线，股价、汇率、商品可以混着放。它们在同一个月都是 100，之后共用一把对数尺，拖动指针不会改变线的位置。想换起点，点图下的“改以某月为 100”。
+- **图下的分格**：成交量（纽约证交所 1875–1966 年每月股数，47 国 1975 年以来每年成交额）、MACD、回撤、央行利率和十年期国债、通胀、席勒市盈率，灰带是美国的经济衰退期。用不到的可以关掉。
+- **正在交易**：56 个品种，包括汇率、各国股指、美国国债、贵金属、能源和股票，从 1 小时看到全部历史。蜡烛或折线，配均线、布林带、成交量、MACD、RSI。开着页面，数字和线会一直动。
+- **图旁边就是新闻**。历史走势旁是指针所指那个月的事：为什么涨跌、当时的报纸剪报、大事记，也可以在这里搜。实时图旁是今天的盘面怎么读，和与这个品种有关的报道，它们的时间标在图上。
 
 ![正在交易](docs/live.webp)
 
-实时的指数、国债、商品和股票是合约价，全天交易，贴近但不等于交易所的官方价格；页面下方另有 TradingView 的官方行情窗口。这里的数字只供浏览，不是投资建议。
+实时的指数、国债、商品和股票是合约价，全天交易，贴近但不等于交易所的官方价格，成交量也只是这份合约的；页面下方另有 TradingView 的官方行情窗口。这里的数字和解释只供浏览，不是投资建议。
+
+<a id="news"></a>
+### 新闻
+
+![1933 年 3 月的新闻](docs/news.webp)
+
+- **一百次大波动，为什么**：从 1720 年南海泡沫到今年。每一条说清三件事：发生了什么，价格为什么动，各个市场动了多少。涨跌幅由本站的数据算出，说法附上出处，点数字就在图上看那一段。
+- **当时的报纸**：1870–1963 年美国报纸头版的 14,664 张剪报，每月十来张，专挑钱和国事。点开看全文，还能翻到国会图书馆的整版。
+- **大事记**：1700 年以来 3.3 万条，中英文各一套，2000 年以后的大多附当时的报道。最近几天的从维基百科现取。
+- **搜索**：三百年一起搜，图上显示哪些年提得多。中文关键词也会去搜英文报纸，“石油危机”会同时找 oil crisis。
+- **今天**：纽约时报、华尔街日报、MarketWatch 和德国之声的标题，中英文都有，几家都在报的排在前面，点开是原文。右边把当天的汇率、利率、股指和油价放在一起读，每种读法配一条报道。读法是写死的规则，不是预测。
 
 ### 同一个年份
 
-三座档案共用一个年份。在市场里拖到 1939 年，点“听这一年”，放的就是那年的声音；在唱片里翻到 1945 年，旁边就是那年的广播和股市。
+四座档案共用一个年份。在市场里拖到 1939 年，点“听这一年”，放的就是那年的声音；在唱片里翻到 1945 年，下面就是那年的广播、股市和报纸。
 
 ## 搜索和播放
 
@@ -69,7 +83,10 @@ An open-reel deck and the three archives it plays: records, radio and markets. [
 
 **看**
 - 带盘转速遵循 ω = v / r，磁带厚度按面积守恒变化，拖进度会绕带，用手转带盘可以快进倒带。
-- 双针电平表读左右声道的真实电平，点一下换成相位镜或频谱。按 LAMPE 打开夜灯，按 F 进入专注模式。
+- 双针电平表读左右声道的真实电平，点一下换成相位镜或频谱。按 F 进入专注模式。
+- 日间是蓝白，夜灯是黑橙，默认跟随系统，也可以按机器上的 LAMPE 或 `N` 切换。设置里各有五种现成的颜色可换，也能自己选任意一种，整套颜色会跟着换，文字始终看得清。
+
+![六套颜色](docs/colours.webp)
 
 **留下和分享**
 - 歌单、喜欢、关注、历史只存在你的浏览器里，可以备份成文件。
@@ -140,9 +157,21 @@ An open-reel deck and the three archives it plays: records, radio and markets. [
 | [耶鲁 ICF](https://som.yale.edu/centers/international-center-for-finance/data) | 学术公开数据 | 1815–1870 年的纽约股价，1871–1940 年的上海股价 |
 | [英格兰银行：千年宏观数据](https://www.bankofengland.co.uk/statistics/research-datasets) | 公开数据 | 1709 年以来的英国股价，1753 年以来的英国国债 |
 | [Jordà–Schularick–Taylor 宏观历史数据库](https://www.macrohistory.net/database/) | CC BY-NC-SA 4.0 | 1870 年以来的年度数据，单独存放在 `data/markets/long.json` |
-| [BIS](https://data.bis.org)、[世界银行 Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) | 注明来源、CC BY 4.0 | 汇率（英镑从 1791 年起）、商品价格 |
+| [BIS](https://data.bis.org) | 注明来源 | 汇率（英镑从 1791 年起）、38 国央行利率 |
+| [世界银行](https://data.worldbank.org) | CC BY 4.0 | 商品价格、各国股市成交额、通胀 |
+| [NBER](https://www.nber.org/research/data/nber-macrohistory-database)，经 [FRED](https://fred.stlouisfed.org) | 公开数据 | 纽约证交所 1875–1966 年的成交量、早期贴现率、美国衰退期 |
 | [Kraken](https://www.kraken.com)、[Hyperliquid](https://hyperliquid.xyz)、[Coinbase](https://www.coinbase.com) 的公开行情接口 | 公开接口 | 正在交易的价格 |
 | [TradingView](https://www.tradingview.com) 小组件 | 嵌入官方窗口 | 交易所的官方指数行情，部分有延迟 |
+
+新闻：
+
+| 来源 | 授权 | 用在哪里 |
+| --- | --- | --- |
+| [American Stories](https://huggingface.co/datasets/dell-research-harvard/AmericanStories)（Dell 等，2023） | CC BY 4.0 | 从报纸扫描件里认出的文章：标题、开头和在版面上的位置 |
+| [Chronicling America，美国国会图书馆](https://www.loc.gov/collections/chronicling-america/) | 1930 年及以前属公有领域；其后的，馆方认为没有已知的版权限制 | 剪报的图片，由馆方的图片服务器现场裁出，本站不存 |
+| [维基百科](https://www.wikipedia.org)英文版和中文版 | CC BY-SA 4.0 | 大事记，以及最近几天的事 |
+| 纽约时报、华尔街日报、MarketWatch、德国之声、纽约时报中文网的 RSS | 标题和链接 | 今天的要闻，由你的浏览器直接读取，不保存 |
+| [Federal Reserve History](https://www.federalreservehistory.org)、[NBER](https://www.nber.org)、各国央行等 | 链接 | 一百次大波动的出处，每条都列在文末 |
 
 电台的城市和时区来自 [GeoNames](https://www.geonames.org)（CC BY 4.0），中文地名来自 [Wikidata](https://www.wikidata.org)，地图来自 [Natural Earth](https://www.naturalearthdata.com)。
 
@@ -214,7 +243,18 @@ node crawler/records.mjs     # 再跑一次只要几秒，给录音补上厂牌�
 pip install pandas openpyxl xlrd && python3 crawler/markets.py       # 历史走势（不到一分钟）
 ```
 
-GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新电台，每月 6 日更新唱片时间线里能播放的录音和市场历史，核对无误后提交并发布。Discogs 目前不答复 GitHub 的机器，所以发行数要在自己的电脑上更新。其他几份可以在那里手动更新。
+新闻的三份各有一个来源：
+
+```sh
+pip install opencc-python-reimplemented && python3 crawler/wikidump.py 20261201 /tmp/bobine-news    # 从维基百科的公开转储里取出按日记事的页面，只读约 1 GB
+node crawler/chronicle.mjs                                           # 大事记：挑出与钱和国事有关的
+pip install numpy && python3 crawler/papers.py fetch 1870 1963       # 报纸头版：每年读约 500 MB
+python3 crawler/papers.py choose                                     # 剪报：每月挑十来张
+```
+
+`data/news/events.json` 是手写的，欢迎补充和指正。
+
+GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新电台，每月 6 日更新唱片时间线里能播放的录音和市场历史，核对无误后提交并发布。Discogs 目前不答复 GitHub 的机器，所以发行数要在自己的电脑上更新。新闻不在自动更新之列：快照之后的月份由页面直接去维基百科取。其他几份可以在那里手动更新。
 
 **想加入或移除你的网站或电台？** 网站请提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。电台请直接在 [Radio Browser](https://www.radio-browser.info) 上添加或更正，下次更新就会带过来。
 
@@ -225,12 +265,14 @@ GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新�
 <a id="english"></a>
 ## English
 
-Bobine is an open-reel deck in your browser and the three archives it plays. It is a zero-build static site: everything streams straight from the hosts that keep it, and there is no Bobine server.
+Bobine is an open-reel deck in your browser and the four archives it plays. It is a zero-build static site: everything streams straight from the hosts that keep it, and there is no Bobine server.
 
 - **Records.** Eleven tracks of tape, one per medium, from cylinders and 78s through open reel, LP, 7-inch, 8-track, cassette, CD and CD-R to files, and one for recordings no label put out. The width is how many records came out that year, each track at its own level; the shade is how big their labels were. Both are counted from the 17 million dated releases in Discogs, which is what collectors have entered, not what was sold. Blue marks under a track show the years you can hear today: 438,000 open recordings. Turn the needle to a year, solo a medium, narrow it to a country or a style, or let it play on, one record a year. 2,833 labels have pages of their own.
 - **Radio.** Live radio from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on. Behind it, 14 channels of the past that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock; a year scale over 3,870 recordings from 1934 to 2024; and the archives of 21 stations, one of them nearly hour by hour since 2010.
-- **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series to lay over each other, with the worst fall, the years it took to recover, and who rose and fell in any year. And 56 currencies, indices, bonds, metals, fuels and shares moving now. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
-- **One year for all three.** Stop the markets at 1939 and press *Hear this year*.
+- **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series. Lay up to four over each other: all are 100 in the same month and share one log scale, and moving the needle never moves the lines. Under them volume (New York by the month from 1875), MACD, drawdown, central bank rates, inflation and CAPE. And 56 currencies, indices, bonds, metals, fuels and shares moving now, as candles with averages, Bollinger bands, volume, MACD and RSI. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
+- **News.** Beside every chart stands what was in the papers. A hundred big moves since 1720, each with what happened, why prices moved, by how much, and where to check it. 14,664 clippings from American front pages, 1870 to 1963, which open to be read. A chronicle of 33,000 entries since 1700 in English and Chinese. All of it can be searched, by year or in one go. For today: headlines from The New York Times, The Wall Street Journal, MarketWatch and Deutsche Welle, and what the day's prices say together, by plain rules that are written down in the code.
+- **One year for all four.** Stop the markets at 1939 and press *Hear this year*.
+- **Blue and white by day, black and orange by lamp**, or any other colour you like: pick one and the whole set follows, with text that stays readable.
 - **Search** is behind the magnifier: tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations from 17 sources in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
@@ -246,4 +288,4 @@ The look is inspired by classic Swiss portable recorders. Bobine is not affiliat
 
 ## License
 
-Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Release counts: [Discogs](https://data.discogs.com) data dumps, CC0. Market history: see the [table of sources](#sources); `data/markets/long.json` is adapted from the Jordà–Schularick–Taylor Macrohistory Database and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.
+Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Release counts: [Discogs](https://data.discogs.com) data dumps, CC0. The news: clippings are chosen from [American Stories](https://huggingface.co/datasets/dell-research-harvard/AmericanStories), CC BY 4.0, and shown by the Library of Congress's own image server; `data/news/en-*.json` and `zh-*.json` are taken from Wikipedia and stay under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Market history: see the [table of sources](#sources); `data/markets/long.json` is adapted from the Jordà–Schularick–Taylor Macrohistory Database and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.

@@ -36,6 +36,25 @@ export function parse(hash) {
 export const scroller = () => (narrow() ? document.scrollingElement : $('#library'));
 const top = () => (narrow() ? $('#library').offsetTop : 0);
 
+/** Charts and news need room to read: there the machine steps aside. It glides, and so does the
+    edge of the library; only transforms move, the page itself is laid out once. */
+function room(wide) {
+  const on = document.body.classList.contains('wide'); if (on === !!wide) return false; const deck = $('#deck'); const lib = $('#library'); const moves = !narrow() && !calm() && shown && !document.body.classList.contains('focus'); const a = moves && deck.getBoundingClientRect(); const x = moves && lib.getBoundingClientRect().left; document.body.classList.toggle('wide', !!wide); bus.dispatchEvent(new CustomEvent('room')); if (!moves) return true;
+  const b = deck.getBoundingClientRect(); const x2 = lib.getBoundingClientRect().left; const how = { duration: 460, easing: 'cubic-bezier(.3, .85, .2, 1)' }; for (const el of [deck, lib, $('.now')]) el.getAnimations().forEach((k) => k.id === 'room' && k.cancel());
+  deck.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` }, { transform: 'none' }], { ...how, id: 'room' }); lib.animate([{ transform: `translateX(${x - x2}px)` }, { transform: 'none' }], { ...how, id: 'room' }); $('.now').animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: 420, id: 'room' }); return true;
+}
+
+/** Where a page lies: the archives stand side by side, and so do the two halves of each. */
+const TABS = ['records', 'radio', 'markets', 'news', 'library'];
+function spot(pg) { const { name, args } = pg.route; const half = name === 'labels' ? 1 : !TABS.includes(name) ? -1 : !args?.[0] || name === 'library' ? 0 : args[0] === 'past' ? 1 : -1; return half < 0 ? null : { tab: TABS.indexOf(pg.tab), half, ink: pg.el.querySelector('.mode.on')?.getBoundingClientRect() }; }
+/** A page beside the last one comes in from its own side. Between two halves the heading stays and
+    only its line moves over; anything else fades in, and so does a page that changes the room. */
+function enter(pg, was, host, moved) {
+  const now = was && spot(pg); const way = now ? Math.sign(now.tab - was.tab || now.half - was.half) : 0; if (!way || moved) { host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' }); return; }
+  const half = now.tab === was.tab; const d = way * (narrow() ? 22 : 30); for (const el of half ? [...pg.el.children].filter((x) => !x.classList.contains('air-head')) : [host]) el.animate([{ opacity: 0, transform: `translateX(${d}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  if (half && now.ink && was.ink) pg.el.querySelector('.mode.on').animate([{ transform: `translateX(${was.ink.left - now.ink.left}px) scaleX(${was.ink.width / now.ink.width})` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.3, .85, .2, 1)', pseudoElement: '::after' });
+}
+
 function show(route, { restore = false } = {}) {
   closeMenu();
   const host = $('#view');
@@ -49,9 +68,9 @@ function show(route, { restore = false } = {}) {
     pages.set(route.key, pg);
     for (const [k, p] of pages) { if (pages.size <= KEEP) break; if (p !== shown) { p.dispose?.(); pages.delete(k); } }
   }
-  const same = shown === pg;
+  const same = shown === pg; const was = !same && shown && !calm() ? spot(shown) : null; let moved = false;
+  if (!same) { moved = room(pg.wide); host.replaceChildren(pg.el); }
   shown = pg;
-  if (!same) host.replaceChildren(pg.el);
   pg.route = route;
   pg.show?.(route, { restore });
   document.body.dataset.page = route.name;
@@ -60,7 +79,7 @@ function show(route, { restore = false } = {}) {
   if (!first && !same && (!held || held === document.body || !held.isConnected)) host.focus({ preventScroll: true });
   const y = restore ? pg.scroll || 0 : same ? null : top();
   if (y != null) box.scrollTop = restore || !narrow() || box.scrollTop > y ? y : box.scrollTop;
-  if (!same && !calm()) host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: 'ease-out' });
+  if (!same && !calm()) enter(pg, was, host, moved);
   bus.dispatchEvent(new CustomEvent('page', { detail: pg }));
 }
 

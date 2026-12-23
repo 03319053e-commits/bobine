@@ -1,6 +1,6 @@
 // The start page: a hundred and forty years of records as a multitrack tape, and what can be
 // heard of the year at the needle.
-import { h, btn, iconBtn, quiet, icon, calm } from './dom.js';
+import { h, btn, iconBtn, quiet, icon } from './dom.js';
 import { t, lang, compact } from '../i18n.js';
 import { call } from '../client.js';
 import * as player from '../player.js';
@@ -12,7 +12,7 @@ import { note } from './router.js';
 import { chooser, landItems } from './radio.js';
 import { landName, dateText } from './world.js';
 import { Tracks } from './tracks.js';
-import { theYear, asYear, setYear, twins, door, doors } from './when.js';
+import { theYear, asYear, setYear, twins, door, doors, drums } from './when.js';
 
 const { engine } = player;
 const count = (n) => (n || 0).toLocaleString(lang() === 'zh' ? 'zh-CN' : 'en-GB');
@@ -35,7 +35,7 @@ export function recordsPage() {
     E.land = chooser({ name: t('byLand'), any: t('anywhere'), value: () => f.land, label: landName, on: (v) => slice({ land: v, style: '' }), tabs: CONTINENTS.map((c) => ({ v: `@${c}`, label: t(`cont_${c}`), has: () => true })), load: async () => landItems(Object.fromEntries((await open()).lands), continentOf).map((x) => ({ ...x, n: compact(x.n) })) });
     E.style = chooser({ name: t('rsName'), any: t('all'), value: () => f.style, label: styleName, on: (v) => slice({ style: v, land: '' }), load: async () => (await open()).styles.map(([v, n]) => ({ v, n: compact(n), label: styleName(v), find: `${styleName(v)} ${v}`.toLowerCase() })) });
     E.clear = quiet(t('clearFilters'), { onclick: () => { set({ m: '', s: null }); if (f.land || f.style) slice({ land: '', style: '' }); } });
-    E.year = h('h1', { class: 'year-big num' }); E.sum = h('p', { class: 'year-sum' }); E.what = h('p', { class: 'year-what' });
+    E.year = drums('h1'); E.sum = h('p', { class: 'year-sum' }); E.what = h('p', { class: 'year-what' });
     E.list = h('div', { class: 'year-list' }, waiting(6)); E.facts = h('div', { class: 'year-facts' }); E.note = h('p', { class: 'foot-note tape-note' });
     el.replaceChildren(h('header', { class: 'air-head' }, recordModes('line'), h('div', { class: 'sec-tools' }, E.land, E.style, iconBtn('share', t('shareLink'), { onclick: () => sharePage(hash(), t('yearRecords', { y: f.y })) }))),
       h('div', { class: 'size-row' }, E.sizes, E.clear), h('div', { class: 'tape-wrap' }, tape.el),
@@ -53,7 +53,7 @@ export function recordsPage() {
   /** The numbers at the needle. Cheap enough to run on every step of the hand. */
   function tell() {
     if (!o) return; const i = f.y - o.from; let all = 0; for (let m = 0; m < MEDIA.length - 1; m++) if (!f.m || MEDIA[m] === f.m) all += tape.sum[m][i]; let play = 0; MEDIA.forEach((m, k) => { if (!f.m || m === f.m) play += o.play[k][i]; });
-    E.year.textContent = String(f.y); const firms = o.active.reduce((a, x, s) => a + (f.s == null || f.s === s ? x[i] : 0), 0); const fresh = o.born.reduce((a, x, s) => a + (f.s == null || f.s === s ? x[i] : 0), 0); const where = f.land || f.style;
+    E.year.turn(f.y); const firms = o.active.reduce((a, x, s) => a + (f.s == null || f.s === s ? x[i] : 0), 0); const fresh = o.born.reduce((a, x, s) => a + (f.s == null || f.s === s ? x[i] : 0), 0); const where = f.land || f.style;
     const what = f.m === 'off' ? t('offHeld', { n: count(tape.sum[MEDIA.length - 1][i]) }) : [f.land ? t('cameOutIn', { n: count(all), land: landName(f.land) }) : f.style ? t('cameOutOf', { n: count(all), style: styleName(f.style) }) : t('cameOut', { n: count(all) }), f.m ? t(`on_${f.m}`) : ''].join('');
     E.sum.replaceChildren(h('span', null, what), ...(where || f.m || f.s === 5 ? [] : [h('span', null, t('labelsAtWork', { n: count(firms) })), ...(fresh ? [h('span', null, t('labelsNew', { n: count(fresh) }))] : [])])); E.what.textContent = play ? t(f.land ? 'canHearLand' : f.style ? 'canHearStyle' : 'canHear', { n: count(play) }) : '';
   }
@@ -85,7 +85,7 @@ export function recordsPage() {
     const labels = r.labels.some((c) => c.length) ? section(t('yearLabels'), h('dl', { class: 'firms' }, r.labels.flatMap((c, i) => (c.length ? [h('dt', null, h('i', { style: { background: `var(--sz${i})` } }), t(`sz_${SIZES[i]}`)), h('dd', null, c.map((l) => h('a', { href: labelHref(l.id) }, l.name, h('span', { class: 'num' }, count(l.n)))))] : []))), { tools: h('a', { class: 'btn-quiet', href: `#/labels?y=${y}` }, h('span', null, t('allLabels'))) }) : null;
     const top = r.hits[0]?.n || 1; const hits = r.hits.length ? section(t('yearHits'), h('ol', { class: 'hits' }, r.hits.map((x) => h('li', null, h('a', { href: `https://www.discogs.com/master/${x.id}`, target: '_blank', rel: 'noopener' }, h('b', null, x.title), h('span', null, [x.artist, x.label, x.m ? t(`md_${x.m}`) : ''].filter(Boolean).join(lang() === 'zh' ? '，' : ', '))), h('span', { class: 'hit-bar', 'aria-hidden': 'true' }, h('i', { style: { width: `${Math.max(2, (x.n / top) * 100).toFixed(1)}%` } })), h('span', { class: 'num' }, t('pressings', { n: count(x.n) }))))), { note: t('yearHitsNote') }) : null;
     const us = mk?.find((x) => x.id === 'US' && x.d != null); const gb = mk?.find((x) => x.id === 'GB' && x.d != null); const m = [us, gb].filter(Boolean).map((x) => `${landName(x.id)} ${percent(x.d)}`).join(lang() === 'zh' ? '，' : ', ');
-    E.facts.replaceChildren(...[h('div', { class: 'cols' }, labels, hits), doors(y >= 1920 ? door(`#/radio/past?y=${y}`, t('yearOnAir', { y }), found.air ? t('recordingsHere', { n: count(found.air) }) : t('airNear')) : null, door(`#/markets/past?y=${y}`, t('yearMarkets', { y }), m || t('marketsPast')))].filter(Boolean));
+    E.facts.replaceChildren(...[h('div', { class: 'cols' }, labels, hits), doors(y >= 1920 ? door(`#/radio/past?y=${y}`, t('yearOnAir', { y }), found.air ? t('recordingsHere', { n: count(found.air) }) : t('airNear')) : null, door(`#/markets/past?y=${y}`, t('yearMarkets', { y }), m || t('marketsPast')), door(`#/news/past?y=${y}`, t('yearNews', { y }), t('doorNews')))].filter(Boolean));
   }
 
   // ---- playing ------------------------------------------------------------------------------------

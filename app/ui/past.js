@@ -1,6 +1,6 @@
 // Channels of the past: days that run by the clock again, a map with a year scale, and
 // stations that keep their programmes at the Internet Archive.
-import { h, btn, iconBtn, quiet, icon, calm, narrow } from './dom.js';
+import { h, btn, iconBtn, quiet, icon, narrow } from './dom.js';
 import { t, lang, compact } from '../i18n.js';
 import { call } from '../client.js';
 import * as player from '../player.js';
@@ -89,7 +89,7 @@ export function pastPage() {
   async function set(v) {
     const land = g.land; Object.assign(g, v); drawFilters(); if (visible) note(hash()); if (!w) return;
     const my = ++turn; const r = await call('pastFind', { g, n: 40 }).catch(() => null); if (my !== turn) return; if (!r) { E.list.replaceChildren(message(t('loadFailedShort'), { label: t('retry'), run: () => set({}) })); return; }
-    if (g.from) setYear(g.from); E.doors.replaceChildren(doors(...(g.from ? [door(`#/records?y=${g.from}`, t('yearRecords', { y: g.from }), t('doorRecords')), door(`#/markets/past?y=${g.from}`, t('yearMarkets', { y: g.from }), t('marketsPast'))] : [])));
+    if (g.from) setYear(g.from); E.doors.replaceChildren(doors(...(g.from ? [door(`#/records?y=${g.from}`, t('yearRecords', { y: g.from }), t('doorRecords')), door(`#/markets/past?y=${g.from}`, t('yearMarkets', { y: g.from }), t('marketsPast')), door(`#/news/past?y=${g.from}`, t('yearNews', { y: g.from }), t('doorNews'))] : [])));
     total = r.total; shown = r.list; dial.show(r.counts); drawBand(r.years); drawList(); here = -1; E.here.hidden = true; dial._mark(-1); dial.at = -1;
     if (g.land && g.land !== land) { const ids = []; for (let i = 0; i < w.names.length; i++) if (r.counts[i] && (g.land[0] === '@' ? continentOf(w.names[i][2]) === g.land.slice(1) : w.names[i][2] === g.land)) ids.push(i); const to = dial.frame(ids, { most: 9 }); if (to) dial.fly(to); }
   }

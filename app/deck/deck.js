@@ -105,8 +105,8 @@ const DEFS = `<defs>
   <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-ch0"/><stop offset=".6" class="s-ch1"/><stop offset="1" class="s-ch2"/></linearGradient>
   <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-cr0"/><stop offset=".45" class="s-cr1"/><stop offset=".55" class="s-cr2"/><stop offset="1" class="s-cr3"/></linearGradient>
   <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-al0"/><stop offset="1" class="s-al1"/></linearGradient>
-  <radialGradient id="lampGlow"><stop offset="0" stop-color="#5b8dff" stop-opacity=".9"/><stop offset="1" stop-color="#5b8dff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="reelShadow"><stop offset=".86" stop-color="#0c1633" stop-opacity=".16"/><stop offset="1" stop-color="#0c1633" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lampGlow"><stop offset="0" style="stop-color:var(--lamp-on)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--lamp-on)" stop-opacity="0"/></radialGradient>
+  <radialGradient id="reelShadow"><stop offset=".86" style="stop-color:rgb(var(--sh))" stop-opacity=".16"/><stop offset="1" style="stop-color:rgb(var(--sh))" stop-opacity="0"/></radialGradient>
 </defs>`;
 
 function baseSVG() {

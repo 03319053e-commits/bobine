@@ -4,7 +4,7 @@ Bobine is a static page made of ES modules. No build step, and two libraries tha
 
 Two goals shaped everything: **the tape must keep turning smoothly** while hundreds of results pour in, and **anyone should be able to add a source** in one small file.
 
-The site is an archive first. Three pages, [records](#the-timeline-of-records), [radio](#radio) and [markets](#markets), each show a long stretch of time and share one year; search sits behind the magnifier.
+The site is an archive first. Four pages, [records](#the-timeline-of-records), [radio](#radio), [markets](#markets) and the [news](#the-news), each show a long stretch of time and share one year; search sits behind the magnifier. Three of them have two halves, now and then, and the first has the timeline and its labels.
 
 ```
                     page                                     worker
@@ -16,8 +16,9 @@ The site is an archive first. Three pages, [records](#the-timeline-of-records), 
 │ store.js  IndexedDB + localStorage       │   │ data/index.json  crawled sites│
 │ ui/tracks.js  the timeline of records    │   │ core/records.js  records      │
 │ ui/dial.js    the world as a tuning scale│   │ core/air.js      radio, past  │
-│ ui/plot.js    the lines of the markets   │   │ core/markets.js  history      │
-│                                          │◀──│ core/quotes.js   live prices  │──▶ 3 exchanges
+│ ui/chart.js   candles, lines, panes      │   │ core/markets.js  history      │
+│ ui/brief.js   the news beside a chart    │◀──│ core/quotes.js   live prices  │──▶ 3 exchanges
+│ theme.js      colours                    │   │ core/news.js     news, search │──▶ 4 papers, Wikipedia
 └──────────────────────────────────────────┘   └──────────────────────────────┘
       client.js  call('album', {src, id}, {onPart, signal})   →  core/api.js
 ```
@@ -117,7 +118,35 @@ Two rules about sources: they have to allow reuse, and the numbers have to match
 
 To add an instrument: one line in `THINGS`, and its name as `q_…` in both languages in `i18n-archive.js`. A test complains if one is missing.
 
-**The plot** (`ui/plot.js`) draws both. Three centuries by the month are more points than pixels, so each column of pixels gets one stroke from its lowest to its highest value; that cut a repaint from about 35 ms to 10 at phone speed. Only the lines are on the canvas. The needle and the reading at the pointer are elements that move by `transform`.
+**What surrounds a price** is in `macro.json` and answered by `mkAround({ land })`: shares sold, what the central bank asks, inflation, CAPE, recessions. Volume before 1966 is the New York Stock Exchange's own count from the NBER's history; after 1975 it is the World Bank's value of a whole year. The two are different things, so each has its own height and says its unit; nothing is drawn for the years between, for which no open source was found.
+
+### The chart
+
+`ui/chart.js` draws every chart on the site: one time axis, a large pane for the price, small ones under it, one hair-line through all of them. A page hands it marks (`line`, `bars`, `candles`, `band`) and functions that say in words what there is at a moment; `core/ta.js` works out averages, MACD, Bollinger bands, RSI and drawdown.
+
+**One scale, and it stays put.** Series that have nothing in common, share prices of two countries, an exchange rate and gold, can only be laid over each other if they start from the same point. The first version made every line 100 *at the needle*, which is what many sites do: turn the needle and all the lines jump against each other, and a reader has to find his place again. Now the common month belongs to the stretch of time that is shown (its beginning, or the first month all lines have) and nothing the needle does can change it. Somebody who wants another month to be 100 presses the button for it, and the lines glide there: a factor is a shift on a log scale, so only one number per line has to move. The browser test drags the needle across the chart and compares every scale at every step.
+
+**What it costs.** Three centuries by the month are seven points to a pixel. A stroke through them took 4 ms a line. Laid down column by column, each column a rectangle from the lowest to the highest point in it, the picture is the same and takes 0.6. The needle, the numbers, the lit occasion and the newest price are elements on top, so dragging paints nothing. View, scale and base ease towards where they should be in one loop (`_advance`), which can change its mind at any time and stops when everything has arrived.
+
+## The news
+
+What is needed is not everything that was in the papers, but what helps to read a chart: money and the affairs of states. Three kinds, all in `data/news/` and read by `core/news.js` a few years at a time.
+
+**Occasions** (`events.json`, by hand). A hundred moments when prices moved a lot and somebody can say why: what happened, why it moved prices, which series moved between which months, and where to check it. The percentages are not written there. The page works them out from the site's own series, so text and chart cannot disagree, and the test for it reads every one. `k` holds words people may search for that the text doesn't use.
+
+**Clippings** (`crawler/papers.py`). The *American Stories* data set found the articles on the scanned front pages of Chronicling America and read them by machine. The crawler reads about 500 MB of each year from 1870 to 1963 and gives every article points: subjects in its headline, words that many papers used that day and few used that year, a dateline from a capital, size and place on the page, how well the machine could read it. A dozen a month stay, spread over the days and over the papers. Crime pages, cattle prices and advertisements by banks are left out, and so is the language some of those papers used for people. What is stored is an address: which page, and which rectangle of it. The Library of Congress cuts the picture out of the scan when it is asked for (`cutting()` in `ui/brief.js`).
+
+**The chronicle** (`crawler/wikidump.py`, `crawler/chronicle.mjs`). Wikipedia's pages of months, days and years, in English and Chinese, from its public dump. `core/chronicle.js` turns wiki text into plain lines with the paper that reported them, and weighs each line (`weigh`: money, states, or neither). It runs in the page as well, for the days since the snapshot.
+
+**Today.** Headlines come straight from the feeds of papers that let a web page read them; only titles and links are shown, and nothing is kept. `ABOUT` maps words to subjects, which is how a headline finds its instrument (`relevant`), and `stories()` puts reports of the same thing together. `core/reading.js` looks at a dozen prices and says what their moving together usually means: shares down and yields up, the dollar up and gold down. These are fixed rules with fixed sentences, and the page says so. To add one: a line in `reading()`, its sentence as `rd_…` in both languages.
+
+**Search** (`nwFind`) goes through the same files from the year at hand outwards and streams what it finds; all of it takes about 150 ms once loaded. A Chinese question is also asked in English, with the words the papers of the time used (`ENGLISH`). Several words have to stand near each other.
+
+## Colours
+
+All colours are in `css/ink.css`, twice: daylight, blue and white, and the lamp, black and orange. No other file names one. When somebody picks an accent, `core/ink.js` turns the whole set to it in OKLCH: every colour keeps its lightness and moves its hue and strength with the accent, so what could be read before can still be read. A list of pairs (`READ`) says what stands on what and how much contrast it needs; where a hue comes out too weak, it is moved until it isn't. The unit test tries the extremes.
+
+`theme.js` puts the result on `<html>` as custom properties and leaves a copy in `localStorage`, which the small script in `<head>` reads before the first paint. Whatever is painted by hand listens for the event `inkchange`: charts, the dial, the timeline, drawn covers, TradingView's window.
 
 ## Sound
 
@@ -169,11 +198,18 @@ Same rule: what moves is moved by `transform`, and a canvas is painted when its 
 
 | | desktop | phone, 4× slower |
 | --- | --- | --- |
-| Turning through the years | 60.0 | 60.0 |
-| Another size of label (every wave changes shape) | 60.0 | 52.7 |
-| Prices ticking | 60.0 | 60.0 |
-| Dragging through three centuries | 60.0 | 59.2 |
-| Another stretch of time | 59.8 | 54.2 |
+| Turning through the years | 60.0 | 57.8 |
+| Another size of label (every wave changes shape) | 58.3 | 42.5 |
+| Prices ticking, three panes of candles | 60.0 | 59.8 |
+| Dragging through three centuries, four lines and three panes | 60.0 | 53.5 |
+| Another stretch of time | 58.0 | 40.0 |
+| Leafing through the news year by year | 59.7 | 32.0 |
+
+Two things that helped more than any cleverness in the drawing: sections that are off screen are left out of layout and paint (`content-visibility`, at the end of `css/motion.css`), which was worth ten frames a second on the slow phone, and the long lists of a year are only built when somebody stays with it.
+
+### What moves, and why
+
+Everything in `css/motion.css` answers something somebody did. A page beside the last one comes in from its own side, and between the two halves of an archive the heading stays and only the line under it moves over (`enter()` in `ui/router.js`). Charts and news need room, so there the machine steps aside: the page is laid out once, and the deck and the edge of the library glide to their places by transform (`room()`). Big years turn on drums like the counter of the machine. A chart draws itself from left to right the first time. A clipping grows into the article. The lamp takes a second to catch. With *reduce motion* switched on, all of it is still.
 
 ### One name, one meaning
 
@@ -197,10 +233,11 @@ All text from outside is inserted as text. `ui/dom.js` drops link addresses that
 
 Audio is never copied. One request per site checks that a browser can play from it and whether it sends CORS headers.
 
-The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. The workflow `crawl.yml` runs `radio.mjs` every Monday and the timeline's and the markets' scripts on the 6th of each month, when the new Discogs dump is out. What they write has to pass the unit tests before it is committed. A commit made by a workflow doesn't make GitHub Pages publish, so the last step asks for it. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
+The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. The news has three, described under [The news](#the-news). The workflow `crawl.yml` runs `radio.mjs` every Monday and the timeline's and the markets' scripts on the 6th of each month, when the new Discogs dump is out. What they write has to pass the unit tests before it is committed. Two hosts treat GitHub's machines differently from others: Discogs refuses them, so the counts keep their last state there and have to be renewed on somebody's own computer, and many stations don't answer them in time, so a station from the last list only leaves it when its server clearly says no. A commit made by a workflow doesn't make GitHub Pages publish, so the last step asks for it. The other scripts, the news among them, wait for somebody to press the button or to run them.
 
 ## Tests
 
 - `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, station names, places, the clock of the past channels, crawler. Plain Node.
 - `tests/archive.test.mjs`: listings of records, the packed counts, whether the published numbers add up, public-domain dates, market statistics, names in both languages.
-- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.
+- `tests/news.test.mjs`: indicators, wiki text, headlines, search, the readings, every occasion against the numbers, the news files against their index, colours and contrast.
+- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, the news, colours, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.

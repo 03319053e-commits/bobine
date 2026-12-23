@@ -41,11 +41,11 @@ export class Dial {
     this._hands();
     new ResizeObserver(() => this._size()).observe(this.el);
     new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) this.paint(); }).observe(this.el);
-    this.lamp = new MutationObserver(() => { this.ink = null; if (this.seen) this.paint(); }); this.lamp.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lamp'] });
+    this.onInk = () => { this.ink = null; if (this.seen) this.paint(); }; addEventListener('inkchange', this.onInk);
     this.clock = setInterval(() => { if (this.seen && this.el.isConnected) this.paint(); }, 30000);
     loadLand().then((rows) => { this.rows = rows; this.paint(); }).catch(() => { /* the dots alone still work */ });
   }
-  dispose() { clearInterval(this.clock); this.lamp.disconnect(); }
+  dispose() { clearInterval(this.clock); removeEventListener('inkchange', this.onInk); }
 
   // ---- what it shows ------------------------------------------------------------------
 

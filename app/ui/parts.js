@@ -37,13 +37,16 @@ player.bus.addEventListener('toast', (e) => toast(e.detail.text, e.detail.action
 export function artImg(x, cls = '') {
   const seed = x.key || x.title || x.name || 'x';
   const img = h('img', { class: cls, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', draggable: false });
-  img.addEventListener('error', () => { const fb = genArt(seed); if (img.src !== fb) img.src = fb; });
+  img.addEventListener('error', () => { const fb = genArt(seed); img.dataset.drawn = seed; if (img.src !== fb) img.src = fb; });
   // Many Archive items have no picture, only a drawing of their first track's waveform
   // (always 4 : 1). Those become a printed tape-box label instead.
   if (/archive\.org\/services\/img/.test(x.art || '')) img.addEventListener('load', () => { const r = img.naturalWidth / img.naturalHeight; img.parentElement?.classList.toggle('wavy', r > 3.6 && r < 4.4); });
-  img.src = x.art || genArt(seed);
+  if (!x.art) img.dataset.drawn = seed; img.src = x.art || genArt(seed);
   return img;
 }
+
+// Covers we drew ourselves are drawn again when the colours change.
+addEventListener('inkchange', () => { for (const img of document.querySelectorAll('img[data-drawn]')) img.src = genArt(img.dataset.drawn); });
 
 // ---- badges ------------------------------------------------------------------------------
 
@@ -203,7 +206,7 @@ export function popover(anchor, build, { cls = '', role = 'menu', label, start =
     const r = anchor.getBoundingClientRect(); const vw = document.documentElement.clientWidth; const vh = innerHeight;
     const w = pop.offsetWidth; const hh = pop.offsetHeight;
     pop.style.left = `${Math.min(vw - w - 8, Math.max(8, start ? r.left : r.right - w))}px`;
-    pop.style.top = `${r.bottom + 6 + hh > vh - 8 ? Math.max(8, r.top - hh - 6) : r.bottom + 6}px`;
+    const up = r.bottom + 6 + hh > vh - 8; pop.style.top = `${up ? Math.max(8, r.top - hh - 6) : r.bottom + 6}px`; pop.style.setProperty('--ox', `${Math.round(r.left + r.width / 2 - parseFloat(pop.style.left))}px`); pop.style.setProperty('--oy', up ? '100%' : '0%');
   };
   place();
   pop.place = place;
@@ -221,7 +224,7 @@ export function popover(anchor, build, { cls = '', role = 'menu', label, start =
   setTimeout(() => { document.addEventListener('pointerdown', down, true); document.addEventListener('keydown', key, true); document.addEventListener('scroll', scroll, true); addEventListener('resize', closeMenu); });
   shut = () => {
     const inside = pop.contains(document.activeElement);
-    anchor.setAttribute('aria-expanded', 'false'); pop.remove();
+    anchor.setAttribute('aria-expanded', 'false'); if (calm()) pop.remove(); else { pop.inert = true; pop.classList.add('going'); setTimeout(() => pop.remove(), 130); }
     if (inside && anchor.isConnected) anchor.focus({ preventScroll: true });
     document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key, true); document.removeEventListener('scroll', scroll, true); removeEventListener('resize', closeMenu);
   };

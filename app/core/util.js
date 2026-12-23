@@ -106,14 +106,16 @@ export function b64urlDecode(str) {
   return out;
 }
 
-const artCache = new Map();
+const artCache = new Map(); let ink = { dark: '#1E3FB8', light: '#E9EEFA', on: '#F5F7FB' };
+/** The colours for covers drawn from now on. */
+export function tint(c) { if (c.dark === ink.dark && c.light === ink.light) return; ink = { ...ink, ...c }; artCache.clear(); }
 /** Deterministic cover for tracks without artwork: wound tape seen edge-on. */
 export function genArt(seed) {
   if (artCache.has(seed)) return artCache.get(seed);
   const r = rng(hashStr(seed || 'bobine'));
   const dark = r() < 0.45;
-  const bg = dark ? '#1E3FB8' : '#E9EEFA';
-  const fg = dark ? '#F5F7FB' : '#1E3FB8';
+  const bg = dark ? ink.dark : ink.light;
+  const fg = dark ? ink.on : ink.dark;
   const cx = (15 + r() * 70).toFixed(1);
   const cy = (15 + r() * 70).toFixed(1);
   let rings = '';

@@ -4,6 +4,7 @@ import { t, setLang, detect, lang, applyStatic } from './i18n.js';
 import { settings, saveSettings, initStore, likes, bus as store } from './store.js';
 import { PREFS } from './core/quality.js';
 import { Deck } from './deck/deck.js';
+import { paintWith, lampOn } from './theme.js';
 import * as player from './player.js';
 import * as router from './ui/router.js';
 import { bindActions, toast, toggleLike, markPlaying, markLikes, closeMenu } from './ui/parts.js';
@@ -21,7 +22,9 @@ import { radioPage } from './ui/radio.js';
 import { pastPage, channelPage, keepPage } from './ui/past.js';
 import { recordsPage } from './ui/records.js';
 import { labelsPage, labelPage } from './ui/labels.js';
-import { marketsPage, marketsPastPage } from './ui/markets.js';
+import { marketsPage } from './ui/markets.js';
+import { marketsPastPage } from './ui/longrun.js';
+import { newsPage, newsPastPage } from './ui/news.js';
 
 const { engine, bus } = player;
 setLang(detect(settings.lang));
@@ -35,16 +38,13 @@ const deck = new Deck($('#deck'), {
   onQuality(i) { player.setQuality(PREFS[i]); if (!engine.variant) toast(t(`speed${i}`)); },
   onVolume(v) { engine.setVolume(v); },
   onScrub(d) { player.seekBy(d); },
-  onLamp() { setLamp(!settings.lamp); },
+  onLamp() { setLamp(!lampOn()); },
   onMeter() { nextMeter(); },
 });
 function nextMeter() { const m = METERS[(METERS.indexOf(settings.meter) + 1) % METERS.length]; saveSettings({ meter: m }); deck.setScope(m); }
-function setLamp(on) {
-  saveSettings({ lamp: on });
-  if (on) document.documentElement.dataset.lamp = 'night'; else delete document.documentElement.dataset.lamp;
-  $('meta[name=theme-color]').content = on ? '#0B1230' : '#E6EBF4';
-  deck.setLamp(on); deck.setScope(settings.meter); repaintWave();
-}
+const setLamp = (on) => paintWith({ lamp: on });
+/** After the colours have changed: the parts that are painted by hand. */
+addEventListener('inkchange', () => { deck.setLamp(lampOn()); deck.setScope(settings.meter); repaintWave(); });
 function deckWords() {
   deck.setLabels({ prev: t('prev'), pause: t('pause'), play: t('play'), next: t('next'), speed: t('speed'), speeds: [t('speed0'), t('speed1'), t('speed2')], volume: t('volume'), reel: t('reelScrub'), lamp: t('lamp'),
     meters: { level: t('meter_level'), phase: t('meter_phase'), spectrum: t('meter_spectrum') }, meterNext: t('meterNext'), meterSim: t('meterSim') });
@@ -57,7 +57,7 @@ deck.setQuality(Math.max(0, PREFS.indexOf(settings.quality)));
 deck.setVolume(settings.volume);
 engine.setVolume(settings.volume);
 engine.setTone(settings.tone); engine.setMono(settings.mono); engine.setRate(settings.rate, settings.keepPitch);
-deckWords(); deck.setScope(settings.meter); setLamp(!!settings.lamp);
+deckWords(); paintWith({}, { fade: false });
 
 let vt = 0;
 engine.addEventListener('volume', ({ detail: v }) => { deck.setVolume(engine.muted ? 0 : v); clearTimeout(vt); vt = setTimeout(() => saveSettings({ volume: v }), 300); });
@@ -75,7 +75,7 @@ bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sam
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
+for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), news: (r) => (r.args[0] === 'past' ? newsPastPage : newsPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
 
 let lastSearch = null;
 function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }
@@ -91,7 +91,7 @@ router.bus.addEventListener('page', ({ detail: pg }) => {
 /** Search waits behind the magnifier. It goes back to the last results, or to the page of ideas. */
 function find() { const at = router.current()?.route.name; if (at !== 'search' && at !== 'discover') router.go(lastSearch || '#/find'); if (narrow()) $('#library').scrollIntoView(); $('#q').focus(); $('#q').select(); }
 $('#find-btn').addEventListener('click', find);
-addEventListener('resize', ink);
+addEventListener('resize', ink); router.bus.addEventListener('room', () => repaintWave());
 document.fonts?.ready.then(ink);
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', `${Math.round(e.target.offsetHeight)}px`)).observe($('.lib-top'));
 
@@ -99,7 +99,7 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h'
 let cover = null;
 document.addEventListener('click', (e) => { const el = e.target.closest?.('.tile.box, .best'); cover = el && e.target.closest('a') ? el.querySelector('.box-art') : null; }, true);
 
-const count = () => { const n = player.queue.items.length; $('#queue-count').textContent = n ? String(n) : ''; ink(); };
+const count = () => { const n = player.queue.items.length; $('#queue-count').textContent = n ? String(n) : ''; };
 bus.addEventListener('queue', () => { count(); markPlaying(); });
 store.addEventListener('likes', ({ detail }) => { if (detail?.key) markLikes(detail.key, detail.on); renderLike(); });
 
@@ -108,7 +108,6 @@ function setLanguage(l) {
   applyStatic(); deckWords(); relabelNow(); drawOpen(); router.refresh(); ink();
   if ($('#settings').open) drawSettings({ setLanguage, setLamp });
 }
-$('#lang-btn').addEventListener('click', () => setLanguage(lang() === 'zh' ? 'en' : 'zh'));
 
 // ---- keys --------------------------------------------------------------------------------
 
@@ -124,7 +123,7 @@ addEventListener('keydown', (e) => {
     ' ': () => player.togglePlay(), ArrowRight: () => (e.shiftKey ? (deck.kick('next'), player.next()) : player.seekBy(10)), ArrowLeft: () => (e.shiftKey ? (deck.kick('prev'), player.prev()) : player.seekBy(-10)),
     ArrowUp: () => engine.setVolume(engine.volume + 0.05), ArrowDown: () => engine.setVolume(engine.volume - 0.05), '/': find,
     l: () => x && toggleLike(x), s: () => { player.setShuffle(!settings.shuffle); toast(t(settings.shuffle ? 'shuffleOn' : 'shuffleOff')); }, r: () => { player.setRepeat({ off: 'all', all: 'one', one: 'off' }[settings.repeat]); toast(t(`rep_${settings.repeat}`)); }, b: () => player.markLoop(),
-    m: () => { engine.setMuted(!engine.muted); toast(t(engine.muted ? 'muted' : 'unmuted')); }, v: nextMeter, n: () => setLamp(!settings.lamp), f: () => focusMode(), Escape: () => { if (document.body.classList.contains('focus')) focusMode(false); else closeMenu(); },
+    m: () => { engine.setMuted(!engine.muted); toast(t(engine.muted ? 'muted' : 'unmuted')); }, v: nextMeter, n: () => setLamp(!lampOn()), f: () => focusMode(), Escape: () => { if (document.body.classList.contains('focus')) focusMode(false); else closeMenu(); },
     1: () => player.setQuality('eco'), 2: () => player.setQuality('high'), 3: () => player.setQuality('lossless'), '?': () => $('#settings-btn').click(),
   }[k];
   if (!does) return;

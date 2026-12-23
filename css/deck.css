@@ -1,30 +1,6 @@
 /* The machine. Drawn once; only .d-pack, .d-flange, .d-needle, .d-drum and .d-splice
    move, each on its own layer, by transform alone. */
 
-:root {
-  --ch0: #fbfcfe; --ch1: #f3f6fb; --ch2: #e9eef6; --ch-edge: #c4cddb; --ch-hi: #fff;
-  --cr0: #fff; --cr1: #cdd5e1; --cr2: #f3f6fa; --cr3: #a9b4c6; --cr-edge: #97a3b8;
-  --al0: #eef2f7; --al1: #d6dde8; --al-edge: #b8c2d2;
-  --pack0: #16244d; --pack1: #0c1633; --pack2: #1b2b58; --tape: #0c1633;
-  --fl0: #2a4ccc; --fl1: #2244c0; --fl2: #1b3aae;
-  --eng: #1e3fb8; --eng-dim: #66718e; --glyph: #7f8ba6; --track: #d5dce7;
-  --face: #fff; --scale: #1e3fb8; --needle-l: #0c1633; --needle-r: #3f6bf0;
-  --scope-ink: #1e3fb8; --scope-dim: rgba(30, 63, 184, .16);
-  --rubber: #1a2547; --rubber-edge: #0c1633; --headc: #33405f; --counter: #0c1633; --drum: #17234b; --digit: #f2f5fc;
-  --lamp-off: #cbd4e3; --lamp-edge: #adb8cb;
-}
-:root[data-lamp=night] {
-  --ch0: #1c2850; --ch1: #172145; --ch2: #101838; --ch-edge: #34437a; --ch-hi: rgba(160, 184, 255, .2);
-  --cr0: #c9d4ec; --cr1: #7d8bb0; --cr2: #b4c0dc; --cr3: #58668d; --cr-edge: #45527a;
-  --al0: #2c3963; --al1: #1f2a52; --al-edge: #3b4a7e;
-  --pack0: #1a2857; --pack1: #070c20; --pack2: #1f3068; --tape: #6f84c9;
-  --fl0: #3d63ea; --fl1: #2f52d4; --fl2: #2342b4;
-  --eng: #9db7ff; --eng-dim: #7285bd; --glyph: #7386bd; --track: #2b3a6b;
-  --face: #dfe9ff; --scale: #1e3fb8; --needle-l: #0c1633; --needle-r: #3f6bf0;
-  --rubber: #46568f; --rubber-edge: #5f71b0; --headc: #8fa3d8; --counter: #060a1b; --drum: #0e1735; --digit: #cfe0ff;
-  --lamp-off: #2f3e70; --lamp-edge: #44548a;
-}
-
 .deck {
   --deck-w: min(100%, calc((100dvh - var(--now-h) - 60px) * .8287), 640px);
   position: relative;
@@ -36,7 +12,7 @@
 }
 .deck::before {
   content: ''; position: absolute; inset: 1% 1% .6%; border-radius: 4.6% / 3.9%;
-  box-shadow: 0 26px 50px -18px rgba(12, 22, 51, .32), 0 6px 14px -6px rgba(12, 22, 51, .2);
+  box-shadow: 0 26px 50px -18px rgb(var(--sh) / .32), 0 6px 14px -6px rgb(var(--sh) / .2);
 }
 .deck > * { position: absolute; }
 .deck > svg { display: block; overflow: visible; }
@@ -69,7 +45,7 @@
 /* tape path */
 .tape { fill: none; stroke: var(--tape); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1500; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s .5s cubic-bezier(.4, 0, .2, 1); }
 .d-line { overflow: hidden; }
-.d-splice { position: absolute; left: -5.4%; top: 20%; width: 5.2%; height: 60%; background: #9db7ff; opacity: 0; will-change: transform; }
+.d-splice { position: absolute; left: -5.4%; top: 20%; width: 5.2%; height: 60%; background: var(--splice); opacity: 0; will-change: transform; }
 .guide-body { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: .8; }
 .guide-cap { fill: var(--al0); stroke: var(--al-edge); stroke-width: .6; }
 .capstan { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: .8; }
@@ -90,13 +66,13 @@
   --m: radial-gradient(circle closest-side, transparent 27%, #000 28% 42%, rgba(0, 0, 0, .3) 46% 83%, #000 87%); -webkit-mask: var(--m); mask: var(--m);
 }
 .flange-rim { fill: none; stroke: rgba(255, 255, 255, .32); stroke-width: 1.4; }
-.sticker rect { fill: #fdfdfb; }
-.sticker text { font-size: 7.2px; font-weight: 700; font-stretch: 125%; letter-spacing: .14em; fill: #1e3fb8; }
+.sticker rect { fill: var(--label); }
+.sticker text { font-size: 7.2px; font-weight: 700; font-stretch: 125%; letter-spacing: .14em; fill: var(--plate); }
 .hub { fill: var(--al0); stroke: var(--al-edge); stroke-width: 1; }
 .hub-ring { fill: none; stroke: var(--al-edge); stroke-width: 1; opacity: .6; }
 .hub-slot { fill: var(--al-edge); }
 .spindle { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: .8; }
-.spindle-tab { fill: #8693aa; }
+.spindle-tab { fill: var(--cr3); }
 
 /* meter */
 .bezel { fill: url(#alu); stroke: var(--al-edge); stroke-width: 1; }
@@ -114,9 +90,9 @@
 .deck:not([data-meter=level]) .d-needle, .deck:not([data-meter=level]) .d-pivot { visibility: hidden; }
 
 .d-meter { padding: 0; border: 0; border-radius: 3.1% / 5.3%; background: none; overflow: hidden; cursor: pointer; contain: strict; }
-.d-meter::before { content: ''; position: absolute; inset: 0; background: rgba(77, 134, 255, .07); opacity: 0; transition: opacity .8s; }
+.d-meter::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--glow) 7%, transparent); opacity: 0; transition: opacity .8s; }
 .engaged .d-meter::before { opacity: 1; }
-:root[data-lamp=night] .d-meter { box-shadow: inset 0 0 26px rgba(94, 140, 255, .35); }
+:root[data-lamp=night] .d-meter { box-shadow: inset 0 0 26px color-mix(in srgb, var(--lamp-on) 38%, transparent); }
 .d-needle { position: absolute; left: 50%; top: 31.33%; width: 1.3%; height: 101.33%; margin-left: -.65%; transform: rotate(-45deg); transform-origin: 50% 100%; will-change: transform; }
 .d-needle::before { content: ''; position: absolute; inset: 0; background: var(--needle-l); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); }
 .d-needle.r::before { background: var(--needle-r); }
@@ -147,22 +123,22 @@
 .lever { transition: transform .42s var(--ease-spring); }
 .lever.instant { transition: none; }
 .lever-arm { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: .8; }
-.lever-knob { fill: #1e3fb8; stroke: #142c8a; stroke-width: 1.2; }
+.lever-knob { fill: var(--plate); stroke: var(--plate-deep); stroke-width: 1.2; }
 .lever-hi { fill: rgba(255, 255, 255, .5); }
 .lever-grab { fill: transparent; cursor: grab; touch-action: none; }
 .boss { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: 1; }
 .boss-ring { fill: none; stroke: var(--al-edge); stroke-width: 1; }
 .knob, .pilot { cursor: pointer; outline: none; touch-action: none; }
-.knob-skirt { fill: #1a2547; }
-.knurl { stroke: #3d4b73; stroke-width: 1.2; }
+.knob-skirt { fill: var(--skirt); }
+.knurl { stroke: var(--knurl); stroke-width: 1.2; }
 .knob-cap { fill: url(#chrome); stroke: var(--cr-edge); stroke-width: .8; }
-.knob-pointer { stroke: #1e3fb8; stroke-width: 2.4; stroke-linecap: round; }
+.knob-pointer { stroke: var(--plate); stroke-width: 2.4; stroke-linecap: round; }
 #qrot { transition: transform .32s var(--ease-spring); }
 .q-label { fill: var(--eng-dim); transition: fill .2s; }
 .q-label.on { fill: var(--eng); font-weight: 750; }
 .vol-dot { fill: var(--glyph); }
 .lamp { fill: var(--lamp-off); stroke: var(--lamp-edge); stroke-width: .8; transition: fill .12s, stroke .12s; }
-.lamp.on { fill: #79a6ff; stroke: #2f5fe0; }
+.lamp.on { fill: var(--lamp-on); stroke: var(--lamp-on-edge); }
 .lamp-glow { fill: url(#lampGlow); opacity: 0; transition: opacity .12s; }
 .lamp-glow.on { opacity: 1; }
 .focus-ring { fill: none; stroke: var(--glow); stroke-width: 2; opacity: 0; transition: opacity .15s; }

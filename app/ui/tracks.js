@@ -24,9 +24,9 @@ export class Tracks {
     this.el = h('div', { class: 'multitrack waiting', style: { '--rows': M } }, this.canvas, this.range, this.ghost, this.needle, ...this.names); this.el.tracks = this; // for the tests
     this._hands(); this._step = this._step.bind(this);
     this.ro = new ResizeObserver(() => this._size()); this.ro.observe(this.el);
-    this.lamp = new MutationObserver(() => { this.ink = null; this.paint(); }); this.lamp.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lamp'] });
+    this.onInk = () => { this.ink = null; this.paint(); }; addEventListener('inkchange', this.onInk);
   }
-  dispose() { this.ro.disconnect(); this.lamp.disconnect(); cancelAnimationFrame(this.raf); }
+  dispose() { this.ro.disconnect(); removeEventListener('inkchange', this.onInk); cancelAnimationFrame(this.raf); }
 
   /** What tlOpen() returned. */
   load(o) {

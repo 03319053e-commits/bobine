@@ -7,7 +7,7 @@ import { unpack } from '../app/core/records.js';
 import { pack, MEDIA as TRACKS } from '../crawler/pressings.mjs';
 import { points, yearEnd, stats } from '../app/core/markets.js';
 import { THINGS, GROUPS } from '../app/core/quotes.js';
-import { ticks } from '../app/ui/plot.js';
+import { ticks } from '../app/ui/chart.js';
 import { packsForTest as words } from '../app/i18n.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));

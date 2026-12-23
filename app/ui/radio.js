@@ -1,13 +1,14 @@
 // Live radio from everywhere: a world-shaped dial, filters, and the stations they leave.
 // The list of stations lives in the worker; this page only knows where the places are.
 import { h, btn, iconBtn, quiet, icon, calm, narrow } from './dom.js';
+import { twins } from './when.js';
 import { t, lang, compact } from '../i18n.js';
 import { call } from '../client.js';
-import { likes, settings, saveSettings } from '../store.js';
+import { likes, settings } from '../store.js';
 import * as player from '../player.js';
 import { STYLE_ORDER, CONTINENTS } from '../core/stations.js';
 import { rows, message, waiting, popover, toast, markPlaying, sharePage } from './parts.js';
-import { note, bus as routes } from './router.js';
+import { note } from './router.js';
 import { Dial } from './dial.js';
 import { clock, timeText, timeIn, dayWord, placeName, landName, langName } from './world.js';
 
@@ -15,7 +16,7 @@ const { engine } = player;
 export const PARTS = ['dawn', 'day', 'evening', 'night'];
 
 /** The switch at the top of every radio page. */
-export const modes = (on) => h('nav', { class: 'modes', 'aria-label': t('radio') }, [['live', '#/radio'], ['past', '#/radio/past']].map(([k, u]) => h('a', { href: u, class: `mode${k === on ? ' on' : ''}`, 'aria-current': k === on ? 'page' : null }, t(`mode_${k}`))));
+export const modes = (on) => twins(t('radio'), [['live', '#/radio', t('tab_now')], ['past', '#/radio/past', t('tab_past')]], on);
 
 /** A button that opens a list to choose from. `load()` → [{ v, label, n, group, find }] */
 export function chooser({ name, any, value, label, load, tabs, on }) {

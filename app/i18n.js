@@ -1,6 +1,7 @@
 // Words. The engravings on the machine (NIVEAU, LAMPE, IPS…) stay as they are.
 import * as radio from './i18n-radio.js';
 import * as archive from './i18n-archive.js';
+import * as news from './i18n-news.js';
 
 const zh = {
   // navigation and search
@@ -8,7 +9,7 @@ const zh = {
   searchLabel: '搜索音乐', searchPlaceholder: '搜索音乐，或粘贴链接', searchFor: '搜索', openThis: '打开这个链接',
   rangeLabel: '搜索范围', range_core: '常用', range_extended: '扩展', range_deep: '深度爬取',
   range_core_note: '只问 6 个常用音源，最快', range_extended_note: '再加上混音、播客、独立站点等 6 个音源', range_deep_note: '再加上视频音轨和论坛，并继续翻页、跟进艺人主页和评论里的链接',
-  losslessOnly: '无损', losslessTitle: '只看有无损版本的结果', sourcesLabel: '音源', settings: '设置', openPanel: '打开链接、种子或文件', langSwitch: 'EN',
+  losslessOnly: '无损', losslessTitle: '只看有无损版本的结果', sourcesLabel: '音源', settings: '设置', openPanel: '打开链接、种子或文件',
   kinds: '结果类型', k_tracks: '曲目', k_albums: '专辑', k_artists: '艺人', k_playlists: '歌单', k_stations: '电台', k_shows: '节目与混音', k_videos: '视频音轨', k_posts: '社区推荐',
   asking: '正在问各个音源，{done}/{all} 个已回复，找到 {n} 条', crawling: '正在深入：看过 {hosts} 个网站，发出 {requests} 次请求，还有 {queued} 处待查，找到 {n} 条', found: '找到 {n} 条，来自 {hosts} 个网站', alsoSearched: '同时搜了“{q}”。',
   widen1: '再搜更多音源', widen2: '深度爬取', limited: '额度用完', down: '没响应',
@@ -59,7 +60,7 @@ const zh = {
   // settings
   language: '语言', lighting: '灯光', day: '日间', night: '夜灯', playback: '播放', data: '数据', dataNote: '歌单、喜欢和历史只存在这个浏览器里。换设备前可以先备份。', shortcuts: '快捷键', about: '关于',
   k_space: '播放或暂停', k_seek: '快退、快进 10 秒', k_skip: '上一首、下一首', k_vol: '音量', k_find: '搜索', k_like: '喜欢', k_shuffle: '随机', k_repeat: '循环', k_loop: '标记 A–B 循环', k_mute: '静音', k_meter: '换一种表', k_lamp: '夜灯', k_focus: '专注模式', k_quality: '走带速度', k_help: '打开这一页',
-  aboutP1: 'Bobine 是一台开盘机和三座档案：唱片、广播、市场。能播放的只有音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开能看到原始页面和授权；还在版权期内的唱片只有数字。', aboutP2: '搜索、播放和歌单都在你的浏览器里完成，没有自己的服务器。分享链接把整份歌单写在网址里。', aboutP3: '商业平台的内容只通过它们的官方播放器播放，不会抽取音轨。', sourceCode: '源代码', credits: '音源与致谢',
+  aboutP1: 'Bobine 是一台开盘机和四座档案：唱片、广播、市场、新闻。能播放的只有音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开能看到原始页面和授权；还在版权期内的唱片只有数字。', aboutP2: '搜索、播放和歌单都在你的浏览器里完成，没有自己的服务器。分享链接把整份歌单写在网址里。', aboutP3: '商业平台的内容只通过它们的官方播放器播放，不会抽取音轨。', sourceCode: '源代码', credits: '音源与致谢',
 };
 
 const en = {
@@ -67,7 +68,7 @@ const en = {
   searchLabel: 'Search music', searchPlaceholder: 'Search, or paste a link', searchFor: 'Search', openThis: 'Open this link',
   rangeLabel: 'How far to search', range_core: 'Core', range_extended: 'Wide', range_deep: 'Deep',
   range_core_note: 'Asks the 6 core sources. Fastest.', range_extended_note: 'Adds 6 more: mixes, podcasts, independent sites', range_deep_note: 'Adds film soundtracks and forums, then keeps turning pages and following artist pages and links in comments',
-  losslessOnly: 'Lossless', losslessTitle: 'Only show results with a lossless copy', sourcesLabel: 'Sources', settings: 'Settings', openPanel: 'Open links, torrents or files', langSwitch: '中文',
+  losslessOnly: 'Lossless', losslessTitle: 'Only show results with a lossless copy', sourcesLabel: 'Sources', settings: 'Settings', openPanel: 'Open links, torrents or files',
   kinds: 'Kinds of result', k_tracks: 'Tracks', k_albums: 'Albums', k_artists: 'Artists', k_playlists: 'Playlists', k_stations: 'Radio', k_shows: 'Shows and mixes', k_videos: 'Film sound', k_posts: 'From forums',
   asking: 'Asking around: {done} of {all} have answered, {n} found', crawling: 'Going deeper: {hosts} sites, {requests} requests, {queued} still to check, {n} found', found: '{n} found on {hosts} {hosts|site|sites}', alsoSearched: 'Also searched “{q}”.',
   widen1: 'Ask more sources', widen2: 'Go deeper', limited: 'out of quota', down: 'no answer',
@@ -109,10 +110,10 @@ const en = {
 
   language: 'Language', lighting: 'Lighting', day: 'Day', night: 'Night', playback: 'Playback', data: 'Your data', dataNote: 'Playlists, likes and history live in this browser only. Back up before you switch devices.', shortcuts: 'Shortcuts', about: 'About',
   k_space: 'Play or pause', k_seek: 'Back or forward 10 s', k_skip: 'Previous or next', k_vol: 'Volume', k_find: 'Search', k_like: 'Like', k_shuffle: 'Shuffle', k_repeat: 'Repeat', k_loop: 'Mark an A–B loop', k_mute: 'Mute', k_meter: 'Another meter', k_lamp: 'Night light', k_focus: 'Focus mode', k_quality: 'Tape speed', k_help: 'This page',
-  aboutP1: 'Bobine is an open-reel deck and three archives: records, radio and markets. It only plays what was published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence; records still in copyright are numbers only.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
+  aboutP1: 'Bobine is an open-reel deck and four archives: records, radio, markets and the news. It only plays what was published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence; records still in copyright are numbers only.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
 };
 
-Object.assign(zh, radio.zh, archive.zh); Object.assign(en, radio.en, archive.en);
+Object.assign(zh, radio.zh, archive.zh, news.zh); Object.assign(en, radio.en, archive.en, news.en);
 const packs = { zh, en };
 let cur = 'zh';
 export const lang = () => cur;

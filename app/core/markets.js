@@ -22,6 +22,17 @@ const read = (s, k) => { for (const p of [s, s.early]) if (p) { const i = (k - p
 /** The value at the end of a year: December, or the last month there is. */
 export function yearEnd(s, y) { for (let k = y * 12 + 11; k > y * 12 - 1; k--) { const v = read(s, k); if (v != null) return v; } return null; }
 
+const strip = (s) => { const a = month(s.start); const e = s.every || 1; const m = []; const v = []; s.v.forEach((x, i) => { if (x != null) { m.push(a + i * e); v.push(x); } }); return { m, v, every: e }; };
+let macro = null;
+/** What surrounds a price in one country: shares sold, what the central bank asks, inflation, the price of a year's earnings, slumps. */
+export async function mkAround({ land }) {
+  macro ||= Promise.all([data('markets/macro.json'), data('markets/long.json').catch(() => ({ list: [] }))]).catch((e) => { macro = null; throw e; }); const [j, long] = await macro; const trade = [];
+  if (j.volume[land]) trade.push({ ...strip(j.volume[land]), unit: 'shares' }); if (j.traded[land]) trade.push({ ...strip(j.traded[land]), unit: 'usd' });
+  const p = j.policy[land]; const policy = p ? { m: p.filter((_, i) => i % 2 === 0), v: p.filter((_, i) => i % 2).map((x) => x ?? NaN) } : null; if (policy) { const end = Math.max(...Object.values(j.policy).map((x) => x[x.length - 2])); if (!Number.isNaN(policy.v[policy.v.length - 1])) { policy.m.push(end); policy.v.push(policy.v[policy.v.length - 1]); } }
+  const c = j.cpi[land]; let cpi = null; if (c) { cpi = strip(c); const e = long.list.find((x) => x.kind === 'cpi' && x.id === land); if (e) { const o = strip(e); cpi = { m: [...o.m, ...cpi.m], v: [...o.v, ...cpi.v], every: 12 }; } if (c.late) { const o = strip(c.late); cpi.m.push(...o.m); cpi.v.push(...o.v); } }
+  return { land, trade, policy, cpi, cape: j.cape[land] ? strip(j.cape[land]) : null, slump: land === 'US' ? j.slump : [] };
+}
+
 /** What every market did in one year, and the few numbers people ask for. */
 export async function mkYear({ y, kind = 'stocks' }) {
   const { list } = await load(kind); const out = []; for (const s of list) { const a = yearEnd(s, y - 1); const b = yearEnd(s, y); if (b == null) continue; out.push({ id: s.id, land: s.land, v: b, d: a == null ? null : kind === 'bonds' ? b - a : b / a - 1 }); }

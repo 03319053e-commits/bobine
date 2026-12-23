@@ -9,7 +9,7 @@ import { genArt, uniqBy } from '../core/util.js';
 import { ORIGINS } from '../core/model.js';
 import * as player from '../player.js';
 import { composerName, stave, playMotif } from './composers.js';
-import { hints, rows, trackRow, albumTile, artistTile, shelf, grid, section, message, waiting, artImg, artistHref, sharePage, toggleFollow, playAlbum, markPlaying } from './parts.js';
+import { hints, rows, trackRow, artistTile, shelf, grid, section, message, waiting, artImg, artistHref, sharePage, toggleFollow, playAlbum, markPlaying } from './parts.js';
 
 class ArtistPage {
   constructor(route) {
