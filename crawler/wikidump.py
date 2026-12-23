@@ -13,8 +13,10 @@ import bz2, html, json, os, queue, re, sys, threading, time, urllib.request
 DUMP, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); UA = {'User-Agent': 'BobineArchive/1.0 (https://github.com/03319053e-commits/bobine; static archive)'}
 MONTHS = 'January February March April May June July August September October November December'.split(); LAST = int(DUMP[:4])
 WANT = {
-    'en': re.compile(rf"^(?:(?:{'|'.join(MONTHS)}) (?:1[89]|20)\d\d|Portal:Current events/20\d\d (?:{'|'.join(MONTHS)}) \d+|1[789]\d\d|20\d\d|1[789]\d\d in the United (?:States|Kingdom)|200[012] in the United (?:States|Kingdom))$"),
-    'zh': re.compile(r'^(?:1[789]|20)\d\d年(?:\d{1,2}月|中国|中國|中华人民共和国|中華人民共和國|香港)?$'),
+    # Months, days since 2002, years; and the years of single countries, which say more about money: in English mostly
+    # for 1983 to 2002, between the last month page and the first daily one.
+    'en': re.compile(rf"^(?:(?:{'|'.join(MONTHS)}) (?:1[89]|20)\d\d|Portal:Current events/20\d\d (?:{'|'.join(MONTHS)}) \d+|1[789]\d\d|20\d\d|(?:1[789]|20)\d\d in the United (?:States|Kingdom)|(?:198[3-9]|199\d|200[0-2]) in (?:France|Germany|Japan|India|South Korea|China|Russia|Hong Kong|the Soviet Union))$"),
+    'zh': re.compile(r'^(?:1[789]|20)\d\d年(?:\d{1,2}月|中国|中國|中华人民共和国|中華人民共和國|香港|台湾|臺灣|台灣|日本|美国|美國|俄罗斯|俄羅斯)?$'),
 }
 page = re.compile(r'<page>\s*<title>(.*?)</title>.*?</page>', re.S); body = re.compile(r'<text[^>]*?(?:/>|>(.*?)</text>)', re.S)
 
