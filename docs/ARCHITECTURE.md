@@ -4,6 +4,8 @@ Bobine is a static page made of ES modules. No build step, and two libraries tha
 
 Two goals shaped everything: **the tape must keep turning smoothly** while hundreds of results pour in, and **anyone should be able to add a source** in one small file.
 
+The site is an archive first. Three pages, [records](#the-timeline-of-records), [radio](#radio) and [markets](#markets), each show a long stretch of time and share one year; search sits behind the magnifier.
+
 ```
                     page                                     worker
 ┌──────────────────────────────────────────┐   ┌──────────────────────────────┐
@@ -12,7 +14,10 @@ Two goals shaped everything: **the tape must keep turning smoothly** while hundr
 │ audio/   engine, embeds, torrents, tags  │   │ core/sources/*   adapters     │──▶ MusicBrainz …
 │ deck/    the machine, scopes, waveform   │   │ core/enrich.js   artist facts │
 │ store.js  IndexedDB + localStorage       │   │ data/index.json  crawled sites│
-│ ui/dial.js  the world as a tuning scale  │   │ core/air.js      radio, past  │
+│ ui/tracks.js  the timeline of records    │   │ core/records.js  records      │
+│ ui/dial.js    the world as a tuning scale│   │ core/air.js      radio, past  │
+│ ui/plot.js    the lines of the markets   │   │ core/markets.js  history      │
+│                                          │◀──│ core/quotes.js   live prices  │──▶ 3 exchanges
 └──────────────────────────────────────────┘   └──────────────────────────────┘
       client.js  call('album', {src, id}, {onPart, signal})   →  core/api.js
 ```
@@ -62,6 +67,28 @@ The shapes of tracks, albums and artists are written down at the top of `core/mo
 
 Before adding one, check that the service allows it: its terms, its `robots.txt` (some APIs are off limits to crawlers), and that every item states who published it or under which licence.
 
+## The timeline of records
+
+Two different things meet on it: *how many records came out*, by year, medium and size of label, and *which of them can be heard here*. They come from two crawlers and are only joined by the names of labels.
+
+**How many** (`crawler/pressings.mjs`). The monthly Discogs dump is 11 GB of compressed XML, CC0. It is read as a stream, straight from the download, and only 28 bytes per release are kept in a cache folder; the counting then takes a minute and can be repeated without reading the dump again. A release counts once, on the track of its main format. Sizes are by the number of releases a label has in Discogs: giant from 5,000, large from 1,000, mid from 100, small from 10, tiny below that, and everything "Not On Label" is self-released. Years in which a medium didn't exist are ignored (a CD "from 1958" has the year of the recording).
+
+| File | What is in it | Loaded |
+| --- | --- | --- |
+| `data/pressings.json` | Counts: medium × size × year, labels at work, labels founded | with the page |
+| `data/pressings.bin` | The same grid for 83 countries and 15 styles, as varints with run lengths for the zeros | when somebody picks one |
+| `data/labels.json`, `data/hits.json` | 2,171 labels with their lives; the ten most reissued records of each year | when a year comes to rest |
+| `data/records/index.json` | What can be heard, counted the same way, and the labels it is on | with the page |
+| `data/records/<year>.json` | About a hundred recordings per year by name, in 21 files | with the year |
+
+**What can be heard** (`crawler/records.mjs`) comes from the Internet Archive's search API: cylinders and 78s, tapes of bands that allow taping, field recordings published by the collections that hold them, netlabels. `core/openly.js` turns a listing into a row, and it is shared: the crawler uses it for the lists in `data/`, the page for the ones it asks the Archive for when somebody wants more of a year. It also knows the calendar. American recordings enter the public domain every New Year, so `lastFree()` moves by itself and `opensOn(y)` tells the page what to count down to. The lists already contain the year that opens next. Two rules decide what is put forward. Half of the netlabel releases don't say when they came out; they go under the year they were uploaded, as files. And nobody who presses *play one* should be handed a slur or an obscenity: old titles with slurs are counted but not listed (`SLUR`), and netlabels that live on shock, titles of that kind and anything the Archive itself marks as not to be recommended are left out (`SHOCK`, `COARSE`).
+
+A row of the timeline stands for a whole item. Which file to play is settled when it is played (`pickOne`: not the tuning, not the crowd, the same one all day). It is an ordinary track otherwise, so it can be liked, queued and shared like any other.
+
+**The sheet** (`ui/tracks.js`) is one canvas, painted when what it shows changes. The needle, the numbers and the names are ordinary elements on top, so turning through the years paints nothing: a test counts the strokes. Each track is drawn at its own level, the loudest year reaching the edge, otherwise the cylinders would be invisible next to the CDs. The page says so.
+
+**One year for the whole house** (`ui/when.js`). Turn the records to 1938 and the past broadcasts and the markets are at 1938 too. Every day it starts somewhere else.
+
 ## Radio
 
 Two questions had to be answered before there was anything to draw: *which stations really play in a web page*, and *where are they?*
@@ -79,6 +106,18 @@ Each stream carries three flags: `CORS` (the page may read the samples, so the n
 **What is on.** Radio has no common way to ask. `songSource()` recognises the platform from the stream's address (Zeno, laut.fm, radio.co, AzuraCast, Triton, Live365, Radiojar, Radio France, KEXP, NTS, Icecast) and `readSongs()` turns each answer into the same list. To support another platform, add a line to each.
 
 **The past** (`crawler/airwaves.mjs` → `data/airwaves.json`). Only recordings with a free licence, in the public domain, or put there by the station itself. Two kinds of channel are made from them. A *clock day* (WJSV 1939, NBC on D-Day) follows the listener's own clock. A *loop* takes the time since 1970 modulo its length. `onNow()` answers both, so everybody who tunes in hears the same moment and nothing has to be coordinated. The archives of single stations are asked for live, a day or a page at a time.
+
+## Markets
+
+**History** (`crawler/markets.py` → `data/markets/*.json`). Monthly series, each as a start month and a list of numbers. Older sources are joined to newer ones by scaling them where they overlap (`splice`), never by inventing what lies between: London from 1709 is the Bank of England's series continued with the OECD's, New York from 1815 is Yale's old price index continued with Shiller's. Yearly data from before the 1950s are kept apart in `long.json`, because their licence is a different one (CC BY-NC-SA 4.0), and are put in front of the monthly ones when a page opens (`points()` in `core/markets.js`). Germany's prices between 1914 and 1923 are left out, since a line through the hyperinflation says nothing; `stats()` finds the worst fall and how long it took to recover.
+
+Two rules about sources: they have to allow reuse, and the numbers have to match what is known. The unit tests check a few against the books: the bubble of 1720, −85 % from September 1929 to June 1932 and back in September 1954.
+
+**Now** (`core/quotes.js`). `THINGS` lists 52 instruments and where each one comes from. Prices arrive over two WebSockets (Kraken, Hyperliquid) with polling as the fallback, and are posted to the page at most four times a second; reference rates (Coinbase) are asked for once a minute. Hyperliquid allows a limited number of questions a minute, so the 50 small lines on the page go through a queue. Everything there that looks like an index, a bond or a share is a contract that follows it, and the page says so beside the number. The official indices are shown in TradingView's own window.
+
+To add an instrument: one line in `THINGS`, and its name as `q_…` in both languages in `i18n-archive.js`. A test complains if one is missing.
+
+**The plot** (`ui/plot.js`) draws both. Three centuries by the month are more points than pixels, so each column of pixels gets one stroke from its lowest to its highest value; that cut a repaint from about 35 ms to 10 at phone speed. Only the lines are on the canvas. The needle and the reading at the pointer are elements that move by `transform`.
 
 ## Sound
 
@@ -122,9 +161,25 @@ The needles used to be turned by script on every frame. That looks cheap and isn
 
 When nothing moves, the loop drops to seven checks a second; in a hidden tab, one.
 
+### The new pages
+
+Same rule: what moves is moved by `transform`, and a canvas is painted when its content changes. Frames per second in headless Chrome with software rendering and a record playing, on a desktop window and in a phone-sized one with the processor slowed down four times:
+
+| | desktop | phone, 4× slower |
+| --- | --- | --- |
+| Turning through the years | 60.0 | 60.0 |
+| Another size of label (every wave changes shape) | 60.0 | 52.7 |
+| Prices ticking | 60.0 | 60.0 |
+| Dragging through three centuries | 60.0 | 59.2 |
+| Another stretch of time | 59.8 | 54.2 |
+
+### One name, one meaning
+
+The class names of all pages share one space. The radio's map once shrank to 22 pixels while a hand was on it, because it was given the class `drag` for that moment and so was the handle of a row in the queue. The picture was right again as soon as the hand let go, which is when everybody looked. Two lessons: a state on a component gets a name nothing else uses (`turning`), and the browser test now looks at *every frame* of a movement, not only at the end of it.
+
 ## Offline
 
-When `sw.js` installs, it walks from `index.html` along every import, stylesheet and font reference and stores what it finds, so one visit is enough for the app to open without a connection. The large lists (`index`, `radio`, `airwaves`) are left out of that and kept once they have been used. App files are still checked against the server first on every visit. Change `CACHE` when you release.
+When `sw.js` installs, it walks from `index.html` along every import, stylesheet and font reference and stores what it finds, so one visit is enough for the app to open without a connection. The large lists are left out of that and kept once they have been used: every year, market and region you have looked at is still there without a connection. (A file is found if its address is written out in full, as the two files of the timeline are in `core/records.js`.) App files are still checked against the server first on every visit. Change `CACHE` when you release.
 
 ## Storage and privacy
 
@@ -140,9 +195,10 @@ All text from outside is inserted as text. `ui/dom.js` drops link addresses that
 
 Audio is never copied. One request per site checks that a browser can play from it and whether it sends CORS headers.
 
-The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. None of this runs on a schedule. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
+The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. None of this runs on a schedule. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
 
 ## Tests
 
 - `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, station names, places, the clock of the past channels, crawler. Plain Node.
-- `tests/e2e.py`: a real browser with every service faked, covering search, gapless playback, pages, the dial and the past channels, sharing, local files, reload and phone layout. It also fails on any page error, policy violation or missing word.
+- `tests/archive.test.mjs`: listings of records, the packed counts, whether the published numbers add up, public-domain dates, market statistics, names in both languages.
+- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word.

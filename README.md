@@ -1,26 +1,28 @@
 # Bobine
 
-一台蓝白开盘机，用来听整个开放音乐世界：同时搜索 17 个音源的曲目、专辑、艺人、现场录音、混音和视频音轨，按音质完整串流；转动刻度盘，收听 226 个国家和地区正在播出的电台，或者 1934 年以来的历史广播；也能打开你自己的链接、播客、种子和文件。
+一台蓝白开盘机，和它播放的三座档案：一百四十年的唱片，正在播出和早已播完的广播，还有三个世纪的市场。唱片和广播点开就能听，市场的线此刻还在往前走。
 
-An open-reel deck for the open music world. [English below](#english).
+An open-reel deck and the three archives it plays: records, radio and markets. [English below](#english).
 
 **在线使用 / Live:** https://03319053e-commits.github.io/bobine/
 
-![Bobine](assets/og.png)
+![唱片时间线](docs/records.webp)
 
-## 能做什么
+## 三座档案
 
-**找音乐**
-- 一次搜索，按类型看：曲目、专辑、艺人、歌单、电台、节目与混音、视频音轨、社区推荐。同一首歌出现在多个来源时会合并，播放失败自动换下一个来源。
-- 三档范围：**常用**最快；**扩展**多问混音、播客和音乐人自己的网站；**深度爬取**再加视频音轨和论坛，并继续翻页、跟进艺人主页、读评论里的链接，随时可以停。
-- 中文名也能搜外文目录：“肖邦夜曲”会同时搜 Chopin Nocturne，“贝多芬第五交响曲”会同时搜 Beethoven Symphony 5。
-- **艺人页**：简介、官方链接、热门曲目、唱片目录、相近的艺人；现场乐队可以按年份翻每一晚的录音。
-- **作曲家页**：82 位作曲家，中外文名字都认得。列出代表作，汇集自由授权和公有领域的演奏，早到 1900 年代的唱片。每位作曲家的名字还被写成了一小段旋律，可以点来听。
-- **专辑页**：画出录音的“走带路径”（话筒 → Nagra → DAT → FLAC），列出同一晚的其他录音，提供种子下载。
-- **发现页**：历史上的今天、用 Nagra 录下的现场、作曲家的生日、百年前的唱片、网络厂牌、音乐人自己的网站、电台。
+<a id="records"></a>
+### 唱片
+
+- **时间线**：十一条磁带，一条一种媒介，从蜡筒、78 转、开盘带、LP、7 英寸、八轨、盒带、CD、CD-R 到文件，最后一条留给没有厂牌的录音。1888 年到今天，每一年有多宽，就是那一年发行了多少，每条轨以自己最高的一年为满格；颜色从深到浅是厂牌的大小，从巨头到自己发行。数字来自 Discogs 里 1,704 万张写明年份的唱片，反映的是收藏者登记了多少，不是销量。
+- **拖动指针换年份**，下面是这一年的唱片、在出唱片的厂牌、后来一再重印的唱片。点一条磁带只看一种媒介，点一种大小只看一类厂牌，也可以只看一个国家或一种风格。
+- **磁带下的蓝线**标出现在就能听的年份，共 43.8 万段录音：公有领域的蜡筒和 78 转、乐队允许流传的现场、馆藏机构公开的田野录音、网络厂牌。“一年年播下去”会从这一年开始，每年放一段，指针跟着走。
+- **厂牌**：2,833 家，按大小和年代排列。点开能看到它哪些年出得多、出在什么媒介上，以及现在能听到的唱片。
+- **为什么 LP 时代能听的少**：那些唱片还在版权期内，这里只有数字。美国每年元旦开放一年的老录音，页面会倒数下一批。
+
+厂牌的大小按 Discogs 收录的发行数分：巨头五千张以上（206 家），大厂牌一千以上（1,319 家），中型一百以上（18,832 家），小厂牌十张以上（134,476 家），其余是微型（838,196 家）；没有厂牌、自己发行的单独一类。
 
 <a id="radio"></a>
-**听广播**
+### 广播
 
 ![广播页](docs/radio.webp)
 
@@ -31,6 +33,34 @@ An open-reel deck for the open music world. [English below](#english).
 - **时光频道**：14 个一直在播的历史频道，谁在这时候打开，听到的都是同一刻。1939 年 9 月 21 日华盛顿 WJSV 的一整天、1944 年 6 月 6 日 NBC 的 37 小时，会对着你现在的钟点播。
 - **拨回某一年**：3,870 段 1934 至 2024 年的广播录音，共 2,884 小时。拖动年份，地图上亮起那一年留下声音的地方；也可以看“那年今日”，或按地区、语言、类型来选。
 - **电台自己的档案**：21 家电台存在 Internet Archive 的节目。其中 WUVT-FM 从 2010 年起几乎每个小时都有录音，可以从“十年前的此刻”听起。
+
+<a id="markets"></a>
+### 市场
+
+![市场的历史走势](docs/markets.webp)
+
+- **历史走势**：49 条股价指数、47 条长期国债收益率、33 种汇率、18 种商品，另有 40 条更早的年度数据接在前面。英国股价从 1709 年开始，英国国债 1753 年，英镑兑美元 1791 年，美国股价 1815 年。可以叠加四条线比较，看最深的一次下跌、多少年才涨回来，或者拖到某一年，看那年各国涨跌。
+- **正在交易**：52 个品种，包括汇率、各国股指、美国国债、贵金属、能源和股票，从 1 小时看到全部历史。开着页面，数字和线会一直动。
+
+![正在交易](docs/live.webp)
+
+实时的指数、国债、商品和股票是合约价，全天交易，贴近但不等于交易所的官方价格；页面下方另有 TradingView 的官方行情窗口。这里的数字只供浏览，不是投资建议。
+
+### 同一个年份
+
+三座档案共用一个年份。在市场里拖到 1939 年，点“听这一年”，放的就是那年的声音；在唱片里翻到 1945 年，旁边就是那年的广播和股市。
+
+## 搜索和播放
+
+搜索在右上角的放大镜里，也可以直接按 `/`。它同时问 17 个音源，并按音质完整串流。
+
+- 一次搜索，按类型看：曲目、专辑、艺人、歌单、电台、节目与混音、视频音轨、社区推荐。同一首歌出现在多个来源时会合并，播放失败自动换下一个来源。
+- 三档范围：**常用**最快；**扩展**多问混音、播客和音乐人自己的网站；**深度爬取**再加视频音轨和论坛，并继续翻页、跟进艺人主页、读评论里的链接，随时可以停。
+- 中文名也能搜外文目录：“肖邦夜曲”会同时搜 Chopin Nocturne，“贝多芬第五交响曲”会同时搜 Beethoven Symphony 5。
+- **艺人页**：简介、官方链接、热门曲目、唱片目录、相近的艺人；现场乐队可以按年份翻每一晚的录音。
+- **作曲家页**：82 位作曲家，中外文名字都认得。列出代表作，汇集自由授权和公有领域的演奏，早到 1900 年代的唱片。每位作曲家的名字还被写成了一小段旋律，可以点来听。
+- **专辑页**：画出录音的“走带路径”（话筒 → Nagra → DAT → FLAC），列出同一晚的其他录音，提供种子下载。
+- **发现页**：历史上的今天、用 Nagra 录下的现场、作曲家的生日、百年前的唱片、网络厂牌、音乐人自己的网站、电台。
 
 **听**
 - 每首歌列出全部格式（最高 24 位 FLAC），播放中可以随时切换。机器上的 3¾ / 7½ / 15 ips 旋钮就是音质：省流量 / 高音质 / 无损优先。
@@ -91,13 +121,36 @@ An open-reel deck for the open music world. [English below](#english).
 | [NBC 诺曼底登陆日](https://archive.org/details/NBCCompleteBroadcastDDay)、Internet Talk Radio | 公有领域 | 连续 37 小时的直播；1993 年互联网上最早的谈话节目 |
 | [WUVT-FM](https://archive.org/details/wuvtfm)、美国之音和另外 18 家电台 | 电台自己上传，或 CC 授权 | 按小时或按节目保存的档案 |
 
+唱片时间线：
+
+| 来源 | 授权 | 用在哪里 |
+| --- | --- | --- |
+| [Discogs 每月数据](https://data.discogs.com)（2026-12-01） | CC0 | 每年、每种媒介、每家厂牌的发行数，重印最多的唱片 |
+| [George Blood 78 转项目](https://archive.org/details/georgeblood)、[UCSB 蜡筒档案](https://cylinders.library.ucsb.edu)等，经 Internet Archive | 公有领域 | 1925 年以前的蜡筒和 78 转 |
+| [Live Music Archive](https://archive.org/details/etree) | 乐队允许非商业流传 | 1959 年以来的现场 |
+| [Lomax 肯塔基录音](https://archive.org/details/lomaxky)、[Flanders 民谣收藏](https://archive.org/details/helenhartnessflanders)、[Other Minds](https://archive.org/details/other_minds) | 馆藏机构公开 | 田野录音与新音乐 |
+| [Netlabels](https://archive.org/details/netlabels) | CC 授权 | 1978 年以来的盒带、CD-R 和文件；没写年份的按上传年份算 |
+
+市场：
+
+| 来源 | 授权 | 用在哪里 |
+| --- | --- | --- |
+| [OECD](https://data-explorer.oecd.org) | CC BY 4.0 | 各国股价指数、长期国债收益率，每月 |
+| [Robert Shiller](http://www.econ.yale.edu/~shiller/data.htm)，经 [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) | PDDL | 1871 年以来的标普综合指数 |
+| [耶鲁 ICF](https://som.yale.edu/centers/international-center-for-finance/data) | 学术公开数据 | 1815–1870 年的纽约股价，1871–1940 年的上海股价 |
+| [英格兰银行：千年宏观数据](https://www.bankofengland.co.uk/statistics/research-datasets) | 公开数据 | 1709 年以来的英国股价，1753 年以来的英国国债 |
+| [Jordà–Schularick–Taylor 宏观历史数据库](https://www.macrohistory.net/database/) | CC BY-NC-SA 4.0 | 1870 年以来的年度数据，单独存放在 `data/markets/long.json` |
+| [BIS](https://data.bis.org)、[世界银行 Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) | 注明来源、CC BY 4.0 | 汇率（英镑从 1791 年起）、商品价格 |
+| [Kraken](https://www.kraken.com)、[Hyperliquid](https://hyperliquid.xyz)、[Coinbase](https://www.coinbase.com) 的公开行情接口 | 公开接口 | 正在交易的价格 |
+| [TradingView](https://www.tradingview.com) 小组件 | 嵌入官方窗口 | 交易所的官方指数行情，部分有延迟 |
+
 电台的城市和时区来自 [GeoNames](https://www.geonames.org)（CC BY 4.0），中文地名来自 [Wikidata](https://www.wikidata.org)，地图来自 [Natural Earth](https://www.naturalearthdata.com)。
 
 艺人资料来自 [MusicBrainz](https://musicbrainz.org)、[Cover Art Archive](https://coverartarchive.org)、[ListenBrainz](https://listenbrainz.org)、[Wikidata](https://www.wikidata.org) 和 [Wikipedia](https://www.wikipedia.org)（CC BY-SA）。
 
 ### 收什么，不收什么
 
-只收音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开就是原始页面和授权。直播始终从电台自己的服务器播放，这里只记地址；历史广播只收标明自由授权、公有领域或电台自己存档的录音。
+只收音乐人自己发布、自由授权或公有领域的内容，以及电台的公开直播。每首都标着来源，点开就是原始页面和授权。直播始终从电台自己的服务器播放，这里只记地址；历史广播只收标明自由授权、公有领域或电台自己存档的录音。时间线上还在版权期内的唱片只有数字，没有声音。
 
 - **不索引盗版。** 开放档案馆里也有人把商业专辑标成“公有领域”。搜索会排除翻录合集、翻录式标题、署名为知名签约艺人的匿名上传，以及播客目录里搬运的单曲，规则见 [`app/core/trust.js`](app/core/trust.js)。规则不会百分之百准确，发现漏网的请[提 issue](https://github.com/03319053e-commits/bobine/issues)。
 - **不抽取商业平台的音轨。** 它们的条款不允许，所以只嵌入官方播放器。
@@ -152,6 +205,15 @@ node crawler/airwaves.mjs    # 历史广播：从 Internet Archive 收集目录�
 node crawler/land.mjs        # 刻度盘上的陆地
 ```
 
+唱片时间线和市场各有一个：
+
+```sh
+node crawler/records.mjs     # 能听的录音：从 Internet Archive 收集目录（约五分钟）
+node crawler/pressings.mjs --also /tmp/bobine-records/heard.json    # 发行数：边下载边读 Discogs 的每月数据，11 GB，不落盘
+node crawler/records.mjs     # 再跑一次只要几秒，给录音补上厂牌的大小
+pip install pandas openpyxl xlrd && python3 crawler/markets.py       # 历史走势（不到一分钟）
+```
+
 也可以在 GitHub 的 Actions 里手动运行 “Refresh the index”，选择更新哪一份。它不会自己运行。
 
 **想加入或移除你的网站或电台？** 网站请提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。电台请直接在 [Radio Browser](https://www.radio-browser.info) 上添加或更正，下次更新就会带过来。
@@ -163,18 +225,20 @@ node crawler/land.mjs        # 刻度盘上的陆地
 <a id="english"></a>
 ## English
 
-Bobine is a zero-build static site that searches 17 open sources from your browser and streams straight from each host. There is no Bobine server.
+Bobine is an open-reel deck in your browser and the three archives it plays. It is a zero-build static site: everything streams straight from the hosts that keep it, and there is no Bobine server.
 
-- **Search** tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
+- **Records.** Eleven tracks of tape, one per medium, from cylinders and 78s through open reel, LP, 7-inch, 8-track, cassette, CD and CD-R to files, and one for recordings no label put out. The width is how many records came out that year, each track at its own level; the shade is how big their labels were. Both are counted from the 17 million dated releases in Discogs, which is what collectors have entered, not what was sold. Blue marks under a track show the years you can hear today: 438,000 open recordings. Turn the needle to a year, solo a medium, narrow it to a country or a style, or let it play on, one record a year. 2,833 labels have pages of their own.
+- **Radio.** Live radio from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on. Behind it, 14 channels of the past that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock; a year scale over 3,870 recordings from 1934 to 2024; and the archives of 21 stations, one of them nearly hour by hour since 2010.
+- **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series to lay over each other, with the worst fall, the years it took to recover, and who rose and fell in any year. And 52 currencies, indices, bonds, metals, fuels and shares moving now. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
+- **One year for all three.** Stop the markets at 1939 and press *Hear this year*.
+- **Search** is behind the magnifier: tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations from 17 sources in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
 - **Artist and album pages** with biography, official links, discography, similar artists, concerts by year, the signal path of a recording (microphone → Nagra → DAT → FLAC) and other tapes of the same night.
-- **Live radio** from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on.
-- **Past broadcasts**: 14 channels that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock. A year scale over 3,870 recordings from 1934 to 2024, and the archives of 21 stations, one of them nearly hour by hour since 2010.
 - **Play** any of a track's formats up to 24-bit FLAC. The deck's 3¾ / 7½ / 15 ips knob sets the preference. Gapless, crossfade, varispeed, tone, A–B loop, sleep timer, autoplay, offline copies where the artist allows downloads.
 - **Open your own** links, podcast feeds, playlists, torrents, magnet links and files. YouTube, SoundCloud, Mixcloud, Vimeo and Spotify links play in their official players.
 - **Share** a playlist as one link. The whole list is packed after the `#`, so it never reaches a server.
 
-**What is in and what is out.** Only music published by its makers, freely licensed or in the public domain, plus public radio streams. Uploads that look like commercial rips wearing a free licence are filtered out ([`trust.js`](app/core/trust.js)); please report any that slip through. Sound is never extracted from commercial platforms.
+**What is in and what is out.** Only music published by its makers, freely licensed or in the public domain, plus public radio streams. Records still in copyright appear as numbers only. Uploads that look like commercial rips wearing a free licence are filtered out ([`trust.js`](app/core/trust.js)); please report any that slip through. Sound is never extracted from commercial platforms.
 
 **Run it:** `python3 -m http.server` in a clone. **Test it:** `node --test tests/*.test.mjs` and `python3 tests/e2e.py`. **How it works:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). **Your site in the index, or out of it:** open an issue, edit [`crawler/seeds.txt`](crawler/seeds.txt), or disallow `BobineCrawler` in robots.txt.
 
@@ -182,4 +246,4 @@ The look is inspired by classic Swiss portable recorders. Bobine is not affiliat
 
 ## License
 
-Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.
+Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Release counts: [Discogs](https://data.discogs.com) data dumps, CC0. Market history: see the [table of sources](#sources); `data/markets/long.json` is adapted from the Jordà–Schularick–Taylor Macrohistory Database and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.

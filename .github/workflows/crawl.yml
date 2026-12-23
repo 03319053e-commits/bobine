@@ -6,7 +6,7 @@ on:
       what:
         description: Which list
         type: choice
-        options: [sites, radio, airwaves]
+        options: [sites, radio, airwaves, records, markets]
         default: sites
       only:
         description: One host to update (sites only, leave empty for all)
@@ -16,7 +16,7 @@ permissions:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,6 +30,14 @@ jobs:
         run: node crawler/radio.mjs
       - if: inputs.what == 'airwaves'
         run: node crawler/airwaves.mjs
+      # Counts from the newest Discogs dump, names from the Internet Archive; each needs the other's list of labels.
+      - if: inputs.what == 'records'
+        run: |
+          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records
+          node --max-old-space-size=6000 crawler/pressings.mjs --cache /tmp/discogs --also /tmp/records/heard.json
+          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records
+      - if: inputs.what == 'markets'
+        run: pip install --quiet pandas openpyxl xlrd && python3 crawler/markets.py
       - run: node --test tests/*.test.mjs
       - run: |
           git config user.name "github-actions[bot]"

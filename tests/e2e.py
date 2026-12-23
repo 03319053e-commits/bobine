@@ -5,6 +5,7 @@
 
 CHROME=/path/to/chrome uses an installed browser instead.
 """
+import time
 import asyncio, base64, http.server, io, json, math, os, re, struct, sys, threading, zlib
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
@@ -59,6 +60,10 @@ PAST = {'v': 1, 'made': '2026-12-23', 'sets': [{'id': 'sraa', 'name': 'Shortwave
     'stations': [{'id': 'wuvtfm', 'name': 'WUVT-FM', 'place': 1, 'langs': 'en', 'keep': 'hours', 'n': 900, 'from': '2015-01-01', 'to': '2025-12-31'}]}
 
 
+SIDE = lambda i, title: {'identifier': i, 'title': title, 'creator': ['Ada Jones'], 'year': 1912, 'date': '1912-01-01T00:00:00Z', 'publisher': 'Edison', 'collection': ['georgeblood', '78rpm'], 'downloads': 5}
+NOW = int(time.time())
+
+
 async def fake(route):
     r = route.request; u = urlparse(r.url); q = {k: v[0] for k, v in parse_qs(u.query).items()}
     if u.path == '/data/index.json':
@@ -90,14 +95,28 @@ async def fake(route):
         await js({'results': [ep(1, 'Tape talk, episode 3', 'Reel People', 2400), ep(2, 'T\u0324a\u0324pe 周\u0324\u032e杰\u0324\u032e伦\u0324\u032e-晴\u0324\u032e天', '抖音热歌1000首', 260), ep(3, 'Tape 林俊杰-江南', '经典流行歌曲', 270)]}); return
     if u.hostname == 'en.wikipedia.org': await js({'query': {'pages': [{'title': 'Johann Sebastian Bach', 'thumbnail': {'source': 'https://upload.wikimedia.org/bach.png'}, 'extract': 'A composer of the late Baroque.', 'canonicalurl': 'https://en.wikipedia.org/wiki/Johann_Sebastian_Bach'}]}}); return
     if u.hostname == 'upload.wikimedia.org': await route.fulfill(status=200, headers={**head, 'content-type': 'image/png'}, body=png(60, 80)); return
+    if u.hostname == 'api.kraken.com':
+        if u.path.endswith('Ticker'): await js({'error': [], 'result': {'ZEURZUSD': {'a': ['1.1002'], 'b': ['1.1000'], 'o': '1.0900'}, 'ZGBPZUSD': {'a': ['1.3002'], 'b': ['1.3000'], 'o': '1.3100'}}}); return
+        await js({'error': [], 'result': {'ZEURZUSD': [[NOW - (300 - i) * 300, '1', '1', '1', str(1.05 + i / 6000), '1', '1', 1] for i in range(300)], 'last': NOW}}); return
+    if u.hostname == 'api.hyperliquid.xyz':
+        if r.method == 'OPTIONS': await route.fulfill(status=204, headers={**head, 'access-control-allow-headers': 'content-type'}); return
+        a = r.post_data_json
+        if a['type'] == 'candleSnapshot': await js([{'T': (NOW - (48 - i) * 1800) * 1000, 'c': str(7000 + i)} for i in range(48)]); return
+        names = {'xyz': {'xyz:SP500': ('7300', '7200'), 'xyz:JPY': ('150', '151')}, 'para': {'para:10Y': ('4.5', '4.4')}}[a['dex']]; await js([{'universe': [{'name': k} for k in names]}, [{'midPx': v[0], 'markPx': v[0], 'prevDayPx': v[1]} for v in names.values()]]); return
+    if u.hostname == 'api.coinbase.com': await js({'data': {'currency': 'USD', 'rates': {'CNY': '7.0', 'EUR': '0.9', 'SEK': '10'}}}); return
+    if u.hostname == 'api.frankfurter.dev': await js({'base': 'USD', 'rates': {f'2026-12-{d:02}': {'CNY': 6.9, 'EUR': 0.9, 'SEK': 10.1} for d in range(10, 23)}}); return
+    if u.hostname == 'www.tradingview-widget.com': await route.fulfill(status=200, content_type='text/html', body='<p>TradingView'); return
     if u.hostname == 'archive.org':
         if u.path.startswith(('/download/m7', '/download/day44', '/download/WUVT')): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
         if u.path.startswith('/metadata/WUVT'): await js({'metadata': {'identifier': 'w', 'title': 'WUVT'}, 'files': [{'name': 'x.mp3', 'source': 'original', 'format': 'VBR MP3', 'length': '5'}]}); return
+        if u.path == '/advancedsearch.php' and ('publisher:(' in q.get('q', '') or 'AND year:19' in q.get('q', '')): await js({'response': {'numFound': 2, 'docs': [SIDE('78_one', 'FIRST SIDE'), SIDE('78_two', 'Second side')]}}); return
         if u.path == '/advancedsearch.php' and 'collection:wuvtfm' in q.get('q', ''):
             d = re.findall(r'WUVTFM_(\d{8})', q['q'])[1]; await js({'response': {'numFound': 24, 'docs': [{'identifier': f'WUVTFM_{d}{h:02}' if d < '2017' else f'WUVTFM_{d}_{h:02}00Z'} for h in range(24)]}}); return
         if u.path == '/advancedsearch.php':
             s = q.get('q', ''); await js({'response': {'numFound': 1, 'docs': [] if 'mediatype:collection' in s or 'georgeblood' in s else [ITEM, RIP] if 'tape' in s or 'hiss' in s else [ITEM]}}); return
         if u.path == '/metadata/show77': await js(META); return
+        if u.path.startswith('/metadata/') and u.path != '/metadata/show77': i = u.path[10:]; await js({'metadata': {'identifier': i, 'title': i}, 'files': [{'name': 'side.mp3', 'source': 'original', 'format': 'VBR MP3', 'length': '5', 'title': 'A side'}]}); return
+        if u.path.endswith('/side.mp3'): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
         if u.path.startswith('/services/img') or u.path.endswith('.png'): await route.fulfill(status=200, headers={**head, 'content-type': 'image/png'}, body=WAVEFORM); return
         if u.path.startswith('/download/show77'): await route.fulfill(status=200, headers={**head, 'content-type': 'audio/wav'}, body=SONG); return
     await route.fulfill(status=404, headers=head, body='')
@@ -129,9 +148,52 @@ async def run(base):
             pg.on('console', lambda m: problems.append(m.text[:300]) if 'Content Security Policy' in m.text or 'missing text' in m.text else None)
             return c, pg
 
+        st = lambda: page.evaluate(STATE)
+        print('the timeline')
+        ctx0, page = await fresh(); await page.goto(base); year = "Number(document.querySelector('.year-big')?.textContent)"; rows = "document.querySelectorAll('.year-list .row').length"; tape = "document.querySelector('.multitrack').tracks"
+        check('the page opens on the tape of a hundred and forty years', await until(page, f"document.querySelectorAll('.tape-name').length === 11 && !document.querySelector('.multitrack').classList.contains('waiting') && {year} > 1887"))
+        check('search is out of the way', await page.evaluate("getComputedStyle(document.querySelector('.find')).display") == 'none')
+        await page.goto(base + '#/records?y=1912'); check('a year has its records', await until(page, f"{year} === 1912 && {rows} === 8 && /家厂牌/.test(document.querySelector('.year-sum').textContent)"), await page.inner_text('.year'))
+        check('and its labels, and what was pressed again', await until(page, "document.querySelectorAll('.firms dt').length >= 3 && document.querySelectorAll('.hits li').length >= 3 && document.querySelectorAll('.door').length === 1")); box = await page.locator('.multitrack').bounding_box(); last = int(await page.get_attribute('.tape-range', 'max')); at = lambda y: box['x'] + (y - 1888 + .5) / (last - 1888 + 1) * box['width']
+        await until(page, f"!{tape}.busy"); await page.wait_for_timeout(120)
+        await page.evaluate(f"(()=>{{const c=document.querySelector('.tape-sheet').getContext('2d'),f=c.clearRect;window.painted=0;c.clearRect=function(...a){{painted++;return f.apply(this,a)}}}})()"); y = box['y'] + 200
+        await page.mouse.move(at(1912), y); await page.mouse.down(); seen = []
+        for k in range(1913, 1924): await page.mouse.move(at(k), y); await page.wait_for_timeout(16); seen.append(await page.evaluate(year))
+        check('the numbers follow the hand', seen == list(range(1913, 1924)), seen); check('and nothing is painted for it', await page.evaluate('painted') == 0); await page.mouse.up(); check('letting go stays there', await until(page, f"location.hash === '#/records?y=1923' && {rows} === 8"))
+        await page.focus('.tape-range'); await page.keyboard.press('ArrowLeft'); check('an arrow key goes a year back', await until(page, f"{year} === 1922 && location.hash.includes('y=1922')"))
+        await page.click('.tape-name:has-text("78 转")'); check('a track can be soloed', await until(page, "location.hash.includes('m=shellac') && [...document.querySelectorAll('.year-list .badge')].every((b) => b.textContent === '78 转')"))
+        await page.click('.chip.size >> nth=1'); check('a size of label too', await until(page, "location.hash.includes('s=large') && [...document.querySelectorAll('.year-list .row')].length > 0 && [...document.querySelectorAll('.year-list .row')].every((r) => r.item.tl.s === 1)"), await page.evaluate("[...document.querySelectorAll('.year-list .row')].map((r) => r.item.tl.s)"))
+        await page.click('.year-list .row-hit'); check('a record plays', await until(page, "bobine.player.engine.state === 'playing' && bobine.player.current().tl.y === 1922 && !!document.querySelector('.year-list .row.playing')"), await page.evaluate(STATE))
+        await page.click('.size-row .btn-quiet'); await until(page, "!location.hash.includes('m=')"); await page.click('.year-tools .btn-quiet'); check('one from every year', await until(page, "bobine.player.queue.items.length > 80 && bobine.player.current().tl.y === 1922"), await page.evaluate("bobine.player.queue.items.length"))
+        await page.evaluate("bobine.player.next()"); check('and the needle goes along', await until(page, f"bobine.player.current().tl.y === 1923 && {year} === 1923")); await page.evaluate("bobine.player.pause()")
+        await page.goto(base + '#/records?y=1975&m=lp'); check('years in copyright say so', await until(page, f"{rows} === 0 && /版权期内/.test(document.querySelector('.year-list').textContent)")); await page.click('.year-list .linkish'); check('and lead to what can be heard', await until(page, f"{rows} === 8 && !location.hash.includes('m=lp')"))
+        before = await page.inner_text('.tape-name:has-text("LP")'); await page.click('.pickbtn >> nth=0'); await until(page, "document.querySelectorAll('.pick-list .menu-item').length > 50"); await page.fill('.picker input', 'finland'); await page.press('.picker input', 'Enter'); check('one country at a time', await until(page, "/芬兰发行/.test(document.querySelector('.year-sum').textContent) && location.hash.includes('c=FI')") and await page.inner_text('.tape-name:has-text("LP")') != before)
+        nextyear = time.localtime().tm_year - 100; await page.goto(base + f'#/records?y={nextyear}'); check('the next year to open is announced', await until(page, "/天，.*公有领域/.test(document.querySelector('.opens')?.textContent)"), await page.inner_text('.year-list'))
+        await page.goto(base + '#/labels'); check('labels have lives', await until(page, "document.querySelectorAll('.firm').length === 60 && document.querySelectorAll('.firm .life i').length > 600")); await page.fill('.labels .air-q', 'edison rec'); await until(page, "document.querySelectorAll('.firm').length < 9 && document.querySelector('.firm b').textContent === 'Edison Records'"); await page.click('.firm')
+        check('a label has a page with its records', await until(page, "document.querySelector('.hero-name')?.textContent === 'Edison Records' && document.querySelectorAll('.label-page .row').length === 2 && document.querySelector('.label-page .row-title').textContent === 'First Side'"), await page.inner_text('#view')); check('under an address that lasts', await page.evaluate("location.hash") == '#/label/d:112017', await page.evaluate('location.hash'))
+
+        # A record nobody has played yet is only an entry in a list; kept or shared, it must still turn into sound.
+        await page.goto(base + '#/records?y=1912'); await until(page, f"{year} === 1912 && {rows} === 8"); name = await page.inner_text('.year-list .row >> nth=2 >> .row-title')
+        await page.click('.year-list .row >> nth=2 >> [data-act=like]'); await page.click('.year-list .row >> nth=2 >> [data-act=menu]'); await page.click('.menu-item.accent'); await page.fill('.menu-input', '1912'); await page.press('.menu-input', 'Enter')
+        await page.click('[data-tab=library]'); await page.click('.reel-item a'); check('records of the timeline go on a playlist', await until(page, "document.querySelector('.hero-name')?.textContent === '1912' && document.querySelectorAll('.row').length === 1") and name in await page.text_content('.row'), name)
+        await page.click('.acts .btn-quiet >> nth=1'); await page.wait_for_timeout(300); link = await page.evaluate('navigator.clipboard.readText()'); c7, p7 = await fresh(); await p7.goto(link); await until(p7, "!!document.querySelector('.hero-name')"); await p7.click('.row-hit')
+        check('and play from a shared link', await until(p7, "bobine.player.engine.state === 'playing' && bobine.player.current()?.file === 'side.mp3'"), await p7.evaluate(STATE)); await c7.close()
+        await page.reload(); await page.goto(base + '#/library/likes'); await until(page, "document.querySelectorAll('.row').length === 1"); await page.click('.row-hit'); check('a liked one plays after a reload', await until(page, "bobine.player.engine.state === 'playing' && bobine.player.current()?.tl?.y === 1912"), await page.evaluate(STATE)); await page.evaluate("bobine.player.pause()")
+
+        print('markets'); await page.click('[data-tab=markets]'); check('prices arrive', await until(page, "document.querySelector('.price').textContent === '1.1001' && /\\+0\\.93%/.test(document.querySelector('.rec-num').textContent) && document.querySelectorAll('.quote').length > 45"), await page.inner_text('.rec-top'))
+        check('and a line for the day', await until(page, "document.querySelector('.plot').plot.lines[0]?.x.length > 200")); await page.click('.quote:has-text("标普 500")'); check('another one on the recorder', await until(page, "document.querySelector('.recorder .here-name').textContent === '标普 500' && document.querySelector('.price').textContent === '7,300.0' && location.hash === '#/markets?i=SPX&t=d'"))
+        check('currencies nobody trades here come from the reference rate', await until(page, "document.querySelector('.quote:nth-child(3) .q-num b')?.textContent !== '–' && [...document.querySelectorAll('.quote')].find((q) => q.textContent.includes('USD/CNY')).querySelector('.q-num b').textContent === '7.0000'"))
+        await page.click('.mode >> nth=1'); await page.goto(base + '#/markets/past?y=1929'); check('three centuries of prices', await until(page, "document.querySelector('.plot.long').plot.lines.length === 2 && document.querySelector('.plot.long').plot.view[0] === 1709 * 12 + 3 && document.querySelectorAll('.mini-chart').length > 45"))
+        check('a year of crashes', await until(page, "/华尔街崩盘/.test(document.querySelector('.year-text').textContent) && document.querySelectorAll('.mv.down').length > 8 && /−85%/.test(document.querySelector('.figures').textContent)"), await page.inner_text('.year'))
+        await page.click('.pickd button >> nth=1'); check('a line can be taken off', await until(page, "document.querySelector('.plot.long').plot.lines.length === 1 && location.hash.includes('i=US&')")); await page.click('.chip:has-text("国债")'); check('bonds go back to 1753', await until(page, "document.querySelector('.plot.long').plot.view[0] === 1753 * 12 + 7"))
+        await page.click('.door >> nth=0'); check('the same year waits in the other archive', await until(page, f"{year} === 1929 && !!document.querySelector('.multitrack')"))
+
+        await page.click('#find-btn'); check('search is behind the magnifier', await until(page, "location.hash === '#/find' && document.activeElement?.id === 'q' && getComputedStyle(document.querySelector('.find')).display !== 'none'"))
+        await ctx0.close()
+
         ctx, page = await fresh()
         st = lambda: page.evaluate(STATE)
-        await page.goto(base)
+        await page.goto(base + '#/find')
         print('start page')
         check('shelves load', await until(page, "document.querySelectorAll('.discover .tile').length > 0"))
         check('a waveform thumbnail becomes a tape-box label', await until(page, "!!document.querySelector('.box-art.wavy .box-label b')"))
@@ -161,7 +223,7 @@ async def run(base):
         print('pages')
         await page.click('.best-name'); check('artist page lists tracks', await until(page, "document.querySelectorAll('.artist .row').length === 3"))
         await page.go_back(); check('back returns to the results', await until(page, "location.hash.startsWith('#q=') && document.querySelectorAll('.results .row').length >= 3"))
-        await page.click('.type[data-t=albums]'); check('tabs narrow the results', await until(page, "location.hash.includes('t=albums') && !!document.querySelector('.grid .tile')"))
+        await page.click('.type[data-type=albums]'); check('tabs narrow the results', await until(page, "location.hash.includes('t=albums') && !!document.querySelector('.grid .tile')"))
         await page.click('.grid .tile a'); check('album page shows the signal path', await until(page, "document.querySelectorAll('.step').length === 4 && !!document.querySelector('.step.reel')"))
         await page.click('.hero .btn'); check('album plays with its published waveform', await until(page, "bobine.player.current()?.title === 'Song 1' && bobine.player.engine.state === 'playing'"))
         await page.keyboard.press('3'); check('15 ips prefers the lossless file', await until(page, "bobine.player.engine.variant.id === 'flac'"))
@@ -212,7 +274,7 @@ async def run(base):
             for k in range(10): await page.mouse.wheel(40, 0); await page.wait_for_timeout(14)
         for what, act in (('dragging', lambda: pull(190)), ('dragging at a slant', lambda: pull(-170, 40)), ('a sideways swipe', swipe), ('a click at the edge', lambda: page.mouse.click(box['x'] + box['width'] * .93, y)), ('the next town', lambda: page.click('.here-tools .icon-btn >> nth=1')), ('a random station', lambda: page.click('.here-tools .btn'))):
             ok, info = await steady(act); check(f'the map keeps its size: {what}', ok, info)
-        await page.evaluate("bobine.player.playList([{ ...bobine.player.current() }], 0)"); await page.click('.air-list .row:has-text("Samba") .row-hit'); check('a host without permission still plays', await until(page, "bobine.player.current()?.title === 'Rádio Samba' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable"), await st())
+        await page.evaluate("bobine.player.playList([{ ...bobine.player.current(), key: 'radio:other' }], 0)"); await page.click('.air-list .row:has-text("Samba") .row-hit'); check('a host without permission still plays', await until(page, "bobine.player.current()?.title === 'Rádio Samba' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable"), await st())
 
         await page.evaluate("bobine.player.playList([{ ...bobine.player.current(), key: 'radio:hush', title: 'Hush', variants: [{ id: 'live', codec: 'WAV', url: 'https://air.example/hush.wav', mime: '', cors: true, live: true }] }], 0)")
         await until(page, "bobine.player.engine.state === 'playing' && bobine.player.engine.analysable"); check('a stream that Web Audio only hears as silence is played plainly', await until(page, "bobine.player.current()?.title === 'Hush' && bobine.player.engine.state === 'playing' && !bobine.player.engine.analysable", 12000), await st())
@@ -249,12 +311,12 @@ async def run(base):
         await page.keyboard.press('v'); check('meter changes', await page.evaluate("document.querySelector('#deck').dataset.meter === 'phase'"))
 
         print('own files')
-        await page.click('#open-btn'); await page.set_input_files('#open input[type=file]', [{'name': 'mine.wav', 'mimeType': 'audio/wav', 'buffer': SONG}, {'name': 'list.m3u', 'mimeType': 'audio/x-mpegurl', 'buffer': '#EXTM3U\n#EXTINF:5,A - B\nhttps://api.audius.co/v1/tracks/t1/stream?x=.mp3'.encode()}])
+        await page.click('#find-btn'); await page.click('#open-btn'); await page.set_input_files('#open input[type=file]', [{'name': 'mine.wav', 'mimeType': 'audio/wav', 'buffer': SONG}, {'name': 'list.m3u', 'mimeType': 'audio/x-mpegurl', 'buffer': '#EXTM3U\n#EXTINF:5,A - B\nhttps://api.audius.co/v1/tracks/t1/stream?x=.mp3'.encode()}])
         check('a local file plays', await until(page, "bobine.player.current()?.src === 'local' && bobine.player.engine.state === 'playing'")); check('the sheet closes', not await page.evaluate("document.querySelector('#open').open"))
         await page.click('#settings-btn'); await page.click('#settings .sheet-foot .btn'); check('settings close with their button', not await page.evaluate("document.querySelector('#settings').open"))
 
         print('coming back')
-        await page.click('#lang-btn'); check('English', await until(page, "document.querySelector('[data-tab=discover]').textContent === 'Discover'"))
+        await page.click('#lang-btn'); check('English', await until(page, "document.querySelector('[data-tab=records]').textContent === 'Records'"))
         await page.goto(base + '#/library'); await page.reload(); check('language, light and playlists survive a reload', await until(page, "document.documentElement.lang === 'en' && document.documentElement.dataset.lamp === 'night' && !!document.querySelector('.reel-item')"))
 
         print('phone')
@@ -265,7 +327,7 @@ async def run(base):
         print('offline')
         c4, p4 = await fresh(sw='allow'); await p4.goto(base)
         check('one visit is enough to keep the app', await until(p4, "caches.keys().then(async (k) => { const name = k.find((x) => x.startsWith('bobine')); if (!name) return false; const c = await caches.open(name); const n = (await c.keys()).map((r) => r.url); return !!navigator.serviceWorker.controller && n.length > 50 && ['app/core/session.js', 'app/ui/library.js', 'css/deck.css', 'data/known.json'].every((f) => n.some((u) => u.endsWith(f))); })", 12000))
-        await c4.set_offline(True); await p4.reload(); check('it opens without a connection', await until(p4, "!!bobine.router.current() && !!document.querySelector('.d-reel')")); await c4.close()
+        await c4.set_offline(True); await p4.reload(); check('it opens without a connection', await until(p4, "!!bobine.router.current() && !!document.querySelector('.d-reel')")); check('with the timeline', await until(p4, "document.querySelectorAll('.tape-name').length === 11 && !document.querySelector('.multitrack').classList.contains('waiting') && document.querySelector('.multitrack').tracks.n.length === 11")); await c4.close()
 
         check('no page errors, policy violations or missing words', not problems, problems[:4])
         await b.close()
