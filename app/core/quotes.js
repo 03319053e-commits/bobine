@@ -23,11 +23,13 @@ export const THINGS = {
 export const GROUPS = ['fx', 'index', 'bond', 'goods', 'share'];
 const byS = (s) => Object.entries(THINGS).filter(([, v]) => v[1] === s);
 const HL = 'https://api.hyperliquid.xyz/info'; const KR = 'https://api.kraken.com/0/public'; const live = { fresh: true, noStore: true, timeout: 15000 };
-let line = Promise.resolve(); let hold = 0;
-/** Hyperliquid counts requests, so they queue up: eight a second at most, and a pause for all of them when it says so. */
-async function post(body, signal) {
+const lanes = [[], []]; let going = false; let hold = 0;
+/** Hyperliquid counts requests, so they queue up: eight a second at most, what somebody is waiting for before the small
+    lines, and a pause for all of them when it says so. */
+async function pump() { if (going) return; going = true; for (;;) { while (hold > Date.now()) await wait(hold - Date.now()); const next = lanes[0].shift() || lanes[1].shift(); if (!next) break; if (next()) await wait(125); } going = false; }
+async function post(body, signal, soon = true) {
   for (let k = 0; ; k++) {
-    const turn = line; let next; line = new Promise((r) => { next = r; }); await turn; while (hold > Date.now() && !signal?.aborted) await wait(hold - Date.now(), signal); setTimeout(next, 125); if (signal?.aborted) throw signal.reason ?? new DOMException('Cancelled', 'AbortError');
+    await new Promise((go) => { lanes[soon ? 0 : 1].push(() => { go(); return !signal?.aborted; }); pump(); }); if (signal?.aborted) throw signal.reason ?? new DOMException('Cancelled', 'AbortError');
     try { return await getJSON(HL, { ...live, signal, init: { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } }); } catch (e) { if (e?.name === 'AbortError' || k > 3) throw e; hold = Math.max(hold, Date.now() + 3000 * (k + 1)); }
   }
 }
@@ -82,7 +84,7 @@ export async function candles({ id, span = 'd', small = false }, _e, signal) {
   const [group, src, sym] = THINGS[id]; const now = Date.now(); const [back, fine] = SPANS[span]; const step = small && span === 'd' ? 1800 : fine; const from = back ? now - back : 0; let rows = []; let unit = null;
   const daily = async () => { const inv = /USD$/.test(id); const [a, b] = inv ? [id.slice(0, 3), 'USD'] : [id.slice(0, 3), id.slice(3)]; const first = new Date(from ? from - (small ? 5 : 100) * 864e5 : Date.UTC(1999, 0, 4)).toISOString().slice(0, 10); const j = await getJSON(`https://api.frankfurter.dev/v1/${first}..?base=${a}&symbols=${b}`, { signal, timeout: 25000 }); return Object.entries(j.rates || {}).map(([d, r]) => [Date.parse(d) / 1000, r[b]]); };
   if (src === K && span !== 'all') { const j = await getJSON(`${KR}/OHLC?pair=${sym.replace('/', '')}&interval=${step / 60}`, { ...live, signal }); rows = (Object.values(j.result || {}).find(Array.isArray) || []).map((r) => [r[0], +r[1], +r[2], +r[3], +r[4], +r[6]]); unit = id.slice(0, 3); }
-  else if (src === H) { const list = await post({ type: 'candleSnapshot', req: { coin: sym, interval: NAMES[step], startTime: Math.max(0, (from || now - 3 * 365 * 864e5) - (small ? 0 : WARM * step * 1000)), endTime: now } }, signal); const money = group !== 'bond' || id === 'TLT'; rows = (list || []).map((r) => [Math.round(r.t / 1000), +r.o, +r.h, +r.l, +r.c, money ? r.v * r.c : +r.v]); unit = money ? 'USD' : ''; }
+  else if (src === H) { const list = await post({ type: 'candleSnapshot', req: { coin: sym, interval: NAMES[step], startTime: Math.max(0, (from || now - 3 * 365 * 864e5) - (small ? 0 : WARM * step * 1000)), endTime: now } }, signal, !small); const money = group !== 'bond' || id === 'TLT'; rows = (list || []).map((r) => [Math.round(r.t / 1000), +r.o, +r.h, +r.l, +r.c, money ? r.v * r.c : +r.v]); unit = money ? 'USD' : ''; }
   else rows = await daily();
   const whole = rows[0]?.length === 6; rows = rows.filter((r) => r[whole ? 4 : 1] > 0); const first = rows.length ? rows[0][0] * 1000 : now; const col = (k) => Float64Array.from(rows, (r) => r[k]);
   const value = { t: col(0), ...(whole ? { o: col(1), h: col(2), l: col(3), c: col(4), v: col(5) } : { c: col(1) }), step: whole ? step : 86400, from: Math.max(from, first) / 1000, unit, start: from && first > from + back * 0.12 ? first / 1000 : null /* it hasn't been around that long */, daily: !whole };

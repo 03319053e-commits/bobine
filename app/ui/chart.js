@@ -33,7 +33,7 @@ export class Chart {
     Object.assign(this, { xs, when, on, tall }); this.panes = []; this.view = null; this.raf = 0;
     this.canvas = h('canvas', { 'aria-hidden': 'true' }); this.g = this.canvas.getContext('2d'); this.hair = soft('ch-hair'); this.level = soft('ch-level'); this.xTag = soft('ch-tag ch-x num', 'b'); this.yTag = soft('ch-tag ch-y num', 'b');
     this.flag = h('b', { class: 'num' }); this.needle = h('i', { class: 'ch-needle', hidden: true, 'aria-hidden': 'true' }, this.flag); this.dots = Array.from({ length: 4 }, (_, i) => soft(`ch-dot ink${i}`)); this.lit = Array.from({ length: 6 }, () => soft('ch-lit')); this.pen = soft('ch-pen'); this.last = soft('ch-tag ch-y ch-last num', 'b'); this.heads = h('div', { class: 'ch-heads', 'aria-hidden': 'true' });
-    this.el = h('div', { class: `chart ${cls}`, role: 'slider', tabindex: '0', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 1, 'aria-valuenow': 0 }, this.canvas, this.heads, this.level, this.hair, ...this.lit, this.needle, ...this.dots, this.pen, this.last, this.xTag, this.yTag); this.el.chart = this;
+    this.el = h('div', { class: `chart blank ${cls}`, role: 'slider', tabindex: '0', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 1, 'aria-valuenow': 0 }, this.canvas, this.heads, this.level, this.hair, ...this.lit, this.needle, ...this.dots, this.pen, this.last, this.xTag, this.yTag); this.el.chart = this;
     this.ro = new ResizeObserver(() => this._size()); this.ro.observe(this.el); this.onInk = () => { this.ink = null; this.paint(); }; addEventListener('inkchange', this.onInk); this._hands();
   }
   dispose() { this.ro.disconnect(); removeEventListener('inkchange', this.onInk); cancelAnimationFrame(this.raf); this.gone = true; }
@@ -41,7 +41,7 @@ export class Chart {
   // ---- what to draw ------------------------------------------------------------------------------
 
   set(m) {
-    const old = this.m; const same = !!old && old.key === m.key && !!this.view && !calm(); this.m = m; m.shades ||= []; m.pins ||= []; m.full ||= [m.from, m.to]; const before = this.panes; this.panes = m.panes;
+    if (!this.m) this.el.classList.remove('blank'); const old = this.m; const same = !!old && old.key === m.key && !!this.view && !calm(); this.m = m; m.shades ||= []; m.pins ||= []; m.full ||= [m.from, m.to]; const before = this.panes; this.panes = m.panes;
     for (const p of m.panes) {
       const was = same ? before.find((q) => q.key === p.key) : null; p.span = was && !was.log === !p.log ? was.span : null; p.size ||= LOW;
       for (const k of p.marks) {

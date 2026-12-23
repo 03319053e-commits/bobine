@@ -76,7 +76,7 @@ export function marketsPage() {
     chart.set({ key: `${id}${span}`, from, to, full: [Math.min(from, S.t[0]), to], snap: (u) => S.x[nearest(S.x, u)], next: (u, d) => S.x[Math.max(0, Math.min(S.x.length - 1, nearest(S.x, u) + d))], panes: panes(), pins: side.marks() }); chart.moved = false;
   }
   async function line(quiet = false) {
-    const my = ++turn; clearTimeout(again); if (!quiet) chart.el.classList.add('loading'); const r = await call('candles', { id, span }).catch(() => null); if (my !== turn) return; chart.el.classList.remove('loading'); again = setTimeout(() => { if (visible && !document.hidden) line(true); }, 90000);
+    const my = ++turn; clearTimeout(again); if (!quiet) chart.el.classList.add('loading'); const slow = quiet ? 0 : setTimeout(() => { if (my === turn) E.src.textContent = t('slowLine'); }, 7000); const r = await call('candles', { id, span }).catch(() => null); clearTimeout(slow); if (my !== turn) return; chart.el.classList.remove('loading'); again = setTimeout(() => { if (visible && !document.hidden) line(true); }, 90000);
     if (!r || r.c.length < 2) { if (!quiet) { S = null; E.src.textContent = t('noLine'); chart.el.classList.add('empty'); } return; } chart.el.classList.remove('empty');
     S = { ...r, now: Date.now() / 1000 }; for (const k of ['t', 'o', 'h', 'l', 'c', 'v']) if (S[k]) S[k] = Array.from(S[k]); if (last[id]) tick(last[id][0], last[id].at / 1000);
     if (quiet) { const [a, b] = edges(); chart.swap(panes(), a, b); } else { drawSwitches(); draw(); }
