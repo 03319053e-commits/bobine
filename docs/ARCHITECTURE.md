@@ -113,7 +113,7 @@ Each stream carries three flags: `CORS` (the page may read the samples, so the n
 
 Two rules about sources: they have to allow reuse, and the numbers have to match what is known. The unit tests check a few against the books: the bubble of 1720, −85 % from September 1929 to June 1932 and back in September 1954.
 
-**Now** (`core/quotes.js`). `THINGS` lists 52 instruments and where each one comes from. Prices arrive over two WebSockets (Kraken, Hyperliquid) with polling as the fallback, and are posted to the page at most four times a second; reference rates (Coinbase) are asked for once a minute. Hyperliquid allows a limited number of questions a minute, so the 50 small lines on the page go through a queue. Everything there that looks like an index, a bond or a share is a contract that follows it, and the page says so beside the number. The official indices are shown in TradingView's own window.
+**Now** (`core/quotes.js`). `THINGS` lists 56 instruments and where each one comes from. Prices arrive over two WebSockets (Kraken, Hyperliquid) with polling as the fallback, and are posted to the page at most four times a second; reference rates (Coinbase) are asked for once a minute. Hyperliquid allows a limited number of questions a minute, so the small lines on the page go through a queue. Everything there that looks like an index, a bond or a share is a contract that follows it, and the page says so beside the number. The official indices are shown in TradingView's own window.
 
 To add an instrument: one line in `THINGS`, and its name as `q_…` in both languages in `i18n-archive.js`. A test complains if one is missing.
 

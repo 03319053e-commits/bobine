@@ -40,7 +40,7 @@ An open-reel deck and the three archives it plays: records, radio and markets. [
 ![市场的历史走势](docs/markets.webp)
 
 - **历史走势**：49 条股价指数、47 条长期国债收益率、33 种汇率、18 种商品，另有 40 条更早的年度数据接在前面。英国股价从 1709 年开始，英国国债 1753 年，英镑兑美元 1791 年，美国股价 1815 年。可以叠加四条线比较，看最深的一次下跌、多少年才涨回来，或者拖到某一年，看那年各国涨跌。
-- **正在交易**：52 个品种，包括汇率、各国股指、美国国债、贵金属、能源和股票，从 1 小时看到全部历史。开着页面，数字和线会一直动。
+- **正在交易**：56 个品种，包括汇率、各国股指、美国国债、贵金属、能源和股票，从 1 小时看到全部历史。开着页面，数字和线会一直动。
 
 ![正在交易](docs/live.webp)
 
@@ -229,7 +229,7 @@ Bobine is an open-reel deck in your browser and the three archives it plays. It 
 
 - **Records.** Eleven tracks of tape, one per medium, from cylinders and 78s through open reel, LP, 7-inch, 8-track, cassette, CD and CD-R to files, and one for recordings no label put out. The width is how many records came out that year, each track at its own level; the shade is how big their labels were. Both are counted from the 17 million dated releases in Discogs, which is what collectors have entered, not what was sold. Blue marks under a track show the years you can hear today: 438,000 open recordings. Turn the needle to a year, solo a medium, narrow it to a country or a style, or let it play on, one record a year. 2,833 labels have pages of their own.
 - **Radio.** Live radio from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on. Behind it, 14 channels of the past that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock; a year scale over 3,870 recordings from 1934 to 2024; and the archives of 21 stations, one of them nearly hour by hour since 2010.
-- **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series to lay over each other, with the worst fall, the years it took to recover, and who rose and fell in any year. And 52 currencies, indices, bonds, metals, fuels and shares moving now. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
+- **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series to lay over each other, with the worst fall, the years it took to recover, and who rose and fell in any year. And 56 currencies, indices, bonds, metals, fuels and shares moving now. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
 - **One year for all three.** Stop the markets at 1939 and press *Hear this year*.
 - **Search** is behind the magnifier: tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations from 17 sources in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
