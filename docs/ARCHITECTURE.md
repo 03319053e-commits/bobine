@@ -197,7 +197,7 @@ All text from outside is inserted as text. `ui/dom.js` drops link addresses that
 
 Audio is never copied. One request per site checks that a browser can play from it and whether it sends CORS headers.
 
-The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. None of this runs on a schedule. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
+The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. The workflow `crawl.yml` runs `radio.mjs` every Monday and the timeline's and the markets' scripts on the 6th of each month, when the new Discogs dump is out. What they write has to pass the unit tests before it is committed. A commit made by a workflow doesn't make GitHub Pages publish, so the last step asks for it. The workflow in `.github/workflows/crawl.yml` waits for somebody to press the button.
 
 ## Tests
 

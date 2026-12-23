@@ -1,6 +1,10 @@
-# Rebuilds the lists in data/. Runs only when somebody presses the button.
+# Rebuilds the lists in data/: the radio stations every Monday, the records and the markets on the
+# 6th of the month, when the new Discogs dump is out. Any list can also be rebuilt by hand.
 name: Refresh the index
 on:
+  schedule:
+    - cron: '17 4 * * 1'
+    - cron: '43 2 6 * *'
   workflow_dispatch:
     inputs:
       what:
@@ -13,33 +17,53 @@ on:
         required: false
 permissions:
   contents: write
+  pages: write
+concurrency:
+  group: refresh
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
+    env:
+      WHAT: ${{ github.event_name != 'schedule' && inputs.what || github.event.schedule == '17 4 * * 1' && 'radio' || 'records markets' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - if: inputs.what == 'sites'
+      - if: contains(env.WHAT, 'sites')
         run: node crawler/known.mjs
-      - if: inputs.what == 'sites'
+      - if: contains(env.WHAT, 'sites')
         env: { ONLY: '${{ inputs.only }}' }
         run: if [ -n "$ONLY" ]; then node crawler/crawl.mjs --only "$ONLY"; else node crawler/crawl.mjs; fi
-      - if: inputs.what == 'radio'
+      - if: contains(env.WHAT, 'radio')
         run: node crawler/radio.mjs
-      - if: inputs.what == 'airwaves'
+      - if: contains(env.WHAT, 'airwaves')
         run: node crawler/airwaves.mjs
       # Counts from the newest Discogs dump, names from the Internet Archive; each needs the other's list of labels.
-      - if: inputs.what == 'records'
+      # If one of their servers has a bad day the old lists stay, the markets are still renewed, and the run ends red.
+      - if: contains(env.WHAT, 'records')
+        id: records
         run: |
-          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records
-          node --max-old-space-size=6000 crawler/pressings.mjs --cache /tmp/discogs --also /tmp/records/heard.json
-          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records
-      - if: inputs.what == 'markets'
+          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records &&
+          node --max-old-space-size=6000 crawler/pressings.mjs --cache /tmp/discogs --also /tmp/records/heard.json &&
+          node --max-old-space-size=6000 crawler/records.mjs --cache /tmp/records ||
+          { git checkout -- data; echo "failed=yes" >> "$GITHUB_OUTPUT"; }
+      - if: contains(env.WHAT, 'markets')
         run: pip install --quiet pandas openpyxl xlrd && python3 crawler/markets.py
+      # Whatever came out has to add up before it is published.
       - run: node --test tests/*.test.mjs
-      - run: |
+      - id: save
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data && git diff --cached --quiet || (git commit -m "Refresh the index" && git push)
+          git add data
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Refresh the index: $WHAT"
+          git pull --rebase --quiet && git push
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      # A push from a workflow doesn't wake GitHub Pages, so it is asked.
+      - if: steps.save.outputs.changed == 'yes'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - if: steps.records.outputs.failed == 'yes'
+        run: echo "::error::The records could not be renewed; the old lists stay." && exit 1
