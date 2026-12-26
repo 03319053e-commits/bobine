@@ -24,6 +24,8 @@ import { recordsPage } from './ui/records.js';
 import { labelsPage, labelPage } from './ui/labels.js';
 import { marketsPage } from './ui/markets.js';
 import { marketsPastPage } from './ui/longrun.js';
+import { fundsPage } from './ui/funds.js';
+import { fundPage } from './ui/fund.js';
 import { newsPage, newsPastPage } from './ui/news.js';
 import { pictorialPage, leavesPage } from './ui/pictorial.js';
 
@@ -76,16 +78,16 @@ bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sam
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), news: (r) => (r.args[0] === 'past' ? newsPastPage : newsPage)(r), pictorial: (r) => (r.args[0] === 'index' ? leavesPage : pictorialPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
+for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : r.args[0] !== 'funds' ? marketsPage : r.args[1] ? fundPage : fundsPage)(r), news: (r) => (r.args[0] === 'past' ? newsPastPage : newsPage)(r), pictorial: (r) => (r.args[0] === 'index' ? leavesPage : pictorialPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
 
-let lastSearch = null;
+let lastSearch = null; const titled = (pg) => { if (!player.current()) document.title = pg.title ? `${pg.title} — Bobine` : 'Bobine'; }; router.bus.addEventListener('name', ({ detail }) => titled(detail));
 function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; const box = $('#tabs'); if (box.scrollWidth > box.clientWidth + 1 && !on.classList.contains('aside')) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; }
 router.bus.addEventListener('page', ({ detail: pg }) => {
   if (pg.route.name === 'search') lastSearch = location.hash;
   for (const a of $$('#tabs a')) if (a.dataset.tab === pg.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   const looking = ['search', 'discover'].includes(pg.route.name); $('.lib-top').classList.toggle('finding', looking); if (looking) $('#find-btn').setAttribute('aria-current', 'page'); else $('#find-btn').removeAttribute('aria-current');
   ink();
-  if (!player.current()) document.title = pg.title ? `${pg.title} — Bobine` : 'Bobine';
+  titled(pg);
   if (pg.route.name !== 'search') { const q = $('#q'); if (document.activeElement !== q) q.value = ''; }
   if (cover) { const from = cover; cover = null; flyCover(from, pg); }
 });

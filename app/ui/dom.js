@@ -22,6 +22,8 @@ export function h(tag, props, ...kids) {
 }
 /** Replace what is inside, skipping empty values. */
 export const put = (el, ...kids) => { el.replaceChildren(); return fill(el, kids); };
+/** The same for a row of buttons: whoever stands on one of them with the keyboard still does afterwards. */
+export function again(el, ...kids) { const at = [...el.querySelectorAll('button')].indexOf(document.activeElement); put(el, ...kids); if (at >= 0) { const l = el.querySelectorAll('button'); l[Math.min(at, l.length - 1)]?.focus({ preventScroll: true }); } return el; }
 export function fill(el, kids) { for (const k of kids.flat(3)) if (k != null && k !== false && k !== '') el.append(k); return el; }
 
 // ---- icons: one hand, 16 × 16, round caps -------------------------------------

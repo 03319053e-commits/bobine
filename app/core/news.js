@@ -78,6 +78,12 @@ export async function nwToday({ lang = 'en' }, emit, signal) {
   await Promise.all(want.map(async (f) => { try { const xml = await getText(f[2], { signal, timeout: 12000, fresh: true, noStore: true }); for (const x of feedItems(xml, f)) { const b = bare(x.title); if (x.at < now - 50 * 3600 || x.at > now + 3600 || got.has(x.id) || titles.has(b) || (x.n < 1 && !x.about.length)) continue; titles.add(b); got.set(x.id, x); } } catch { /* one paper less */ } left--; if (got.size && !signal?.aborted) emit?.({ list: sorted(), done: !left }); }));
   const list = sorted(); if (list.length) news = { lang, at: Date.now(), list }; return list;
 }
+/** Headlines of one day, from the papers that write about money. Their feeds reach back a week or so; what is
+    written about a trading day comes until the next morning. d: 20261223 */
+export async function nwOn({ d, lang = 'en' }, _e, signal) {
+  const from = Date.UTC(Math.floor(d / 10000), (Math.floor(d / 100) % 100) - 1, d % 100, 5) / 1000; const seen = new Set(); const all = await Promise.all(FEEDS.filter(([, l, u]) => (l === lang || l === 'en') && /Business|Economy|Markets|economy|\/mw_|-bus|-eco|cn\.nytimes/.test(u)).map((f) => getText(f[2], { signal, timeout: 12000 }).then((x) => feedItems(x, f)).catch(() => [])));
+  return all.flat().filter((x) => { const b = bare(x.title); if (!(x.at >= from && x.at < from + 27 * 3600) || seen.has(x.id) || seen.has(b) || (x.n < 1 && !x.about.length)) return false; seen.add(x.id).add(b); return true; }).sort((a, b) => b.n - a.n || b.at - a.at);
+}
 
 // ---- search ----------------------------------------------------------------------------------------------------
 

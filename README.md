@@ -49,6 +49,17 @@ An open-reel deck and the five archives it plays: records, radio, markets, the n
 
 实时的指数、国债、商品和股票是合约价，全天交易，贴近但不等于交易所的官方价格，成交量也只是这份合约的；页面下方另有 TradingView 的官方行情窗口。这里的数字和解释只供浏览，不是投资建议。
 
+#### Nordea 基金
+
+Nordea 在芬兰卖的 200 多种基金份额，合并成 130 多只基金。
+
+- **每日简报**：最近一个定价日，各类基金涨跌多少。四只表头用同一个刻度，指针是平均值，每条短线是一只基金。下面是各个市场从一天到一年的平均回报；旁边是涨跌最多的几只，和那一天的股指、利率、汇率、油价，配当天的报道。
+- **投资选项**：按种类、市场、风险等级和最低投入筛选，按年费或任一段时间的回报排序。每一行都画着 2009 年以来每一年的涨跌。
+- **一只基金**：从成立到现在，和基准共用一个刻度，最多再叠三只别的基金。图下可以看回撤、领先基准多少、滚动 12 个月和每季回报；图上的三角是那一百次大波动。再往下是历年回报、持仓、费用和官方文件。
+- **定投回看**：假如从某一年起每月投入同样的钱，用这只基金真实的历史净值算，到今天值多少。
+
+这些数字由你的浏览器直接向 Nordea Funds Now 读取，每个工作日更新；本站不保存，也不需要定时任务。金额以欧元计，分红已再投入，基金自身的费用已扣除。这里只列事实，不构成投资建议。这个栏目不是 Nordea 做的，也和它没有关系；它的网站条款不允许未经许可转载内容，如果你要把这一栏用在公开宣传或商业的地方，请先问过 Nordea。
+
 <a id="news"></a>
 ### 新闻
 
@@ -173,6 +184,7 @@ An open-reel deck and the five archives it plays: records, radio, markets, the n
 | [NBER](https://www.nber.org/research/data/nber-macrohistory-database)，经 [FRED](https://fred.stlouisfed.org) | 公开数据 | 纽约证交所 1875–1966 年的成交量、早期贴现率、美国衰退期 |
 | [Kraken](https://www.kraken.com)、[Hyperliquid](https://hyperliquid.xyz)、[Coinbase](https://www.coinbase.com) 的公开行情接口 | 公开接口 | 正在交易的价格 |
 | [TradingView](https://www.tradingview.com) 小组件 | 嵌入官方窗口 | 交易所的官方指数行情，部分有延迟 |
+| [Nordea Funds Now](https://www.nordea.fi/en/personal/our-services/savings-investments/funds/funds-now.html) | 不可转载，所以只由访客的浏览器直接读取，不保存 | 基金的净值、回报、费用和持仓 |
 
 新闻：
 
@@ -297,6 +309,7 @@ Bobine is an open-reel deck in your browser and the five archives it plays. It i
 - **Records.** Eleven tracks of tape, one per medium, from cylinders and 78s through open reel, LP, 7-inch, 8-track, cassette, CD and CD-R to files, and one for recordings no label put out. The width is how many records came out that year, each track at its own level; the shade is how big their labels were. Both are counted from the 17 million dated releases in Discogs, which is what collectors have entered, not what was sold. Blue marks under a track show the years you can hear today: 438,000 open recordings. Turn the needle to a year, solo a medium, narrow it to a country or a style, or let it play on, one record a year. 2,833 labels have pages of their own.
 - **Radio.** Live radio from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on. Behind it, 14 channels of the past that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock; a year scale over 3,870 recordings from 1934 to 2024; and the archives of 21 stations, one of them nearly hour by hour since 2010.
 - **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series. Lay up to four over each other: all are 100 in the same month and share one log scale, and moving the needle never moves the lines. Under them volume (New York by the month from 1875), MACD, drawdown, central bank rates, inflation and CAPE. And 56 currencies, indices, bonds, metals, fuels and shares moving now, as candles with averages, Bollinger bands, volume, MACD and RSI. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
+- **Nordea's funds.** The 130 or so funds Nordea sells in Finland. On top the day in short: four dials with one scale, the needle at the average and a short line for every fund; each market from one day to one year; what moved most, and the indices, rates, currencies and oil of that day with a report beside them. Below it the funds to choose from, by kind, market, risk and smallest purchase, sorted by cost or by any return, each with its calendar years since 2009. One fund opens into its line since launch against its benchmark, up to three others laid over it, drawdown, holdings, costs, papers, and what the same sum every month would have come to. Your browser reads all of it straight from Nordea Funds Now; the site keeps nothing, has no part in Nordea and gives no advice. Nordea's terms don't allow its content to be republished without permission, so ask before you use this part commercially.
 - **News.** Beside every chart stands what was in the papers. A hundred big moves since 1720, each with what happened, why prices moved, by how much, and where to check it. 14,664 clippings from American front pages, 1870 to 1963, which open to be read. A chronicle of 33,000 entries since 1700 in English and Chinese. All of it can be searched, by year or in one go. For today: headlines from The New York Times, The Wall Street Journal, MarketWatch and Deutsche Welle, and what the day's prices say together, by plain rules that are written down in the code.
 - **Pictorial.** The upper half is today's news told in photographs, made up on the spot by your own browser: reports from The New York Times and Deutsche Welle, the events Wikipedia's editors put on their front page, and the photographs the Times sends along with its reports, in colour and with the photographer's name. A story without a picture gets one from the files, printed in one ink and marked as such. The arrows lead to any earlier day since 2003. The lower half falls open at seven entries from seven fields, new every day, or at random when you ask for more: 377 of them, from Goodhart's law and ghost characters to kintsugi and the seed vault, each with a picture, what it is, and one line on what else it says.
 - **One year for the first four.** Stop the markets at 1939 and press *Hear this year*.

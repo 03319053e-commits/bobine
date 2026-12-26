@@ -61,7 +61,7 @@ export function occasion(e, { go, open = true } = {}) {
 /** What prices say together, each reading with the reports that belong to it. */
 export function readings(q, list) {
   const m = {}; for (const k in THINGS) { const x = q(k); if (x) m[k] = THINGS[k][0] === 'bond' && k !== 'TLT' ? x[2] : x[1]; } const used = new Set(); const f = (v) => ({ s: percent((v.s || 0) / 100, 1), n: percent((v.n || 0) / 100, 1), r: signed(v.r, 2), d: percent((v.d || 0) / 100, 1), g: percent((v.g || 0) / 100, 1), o: percent((v.o || 0) / 100, 1), j: percent((v.j || 0) / 100, 1), c: percent((v.c || 0) / 100, 1) });
-  return reading(m).map((r) => { const best = list.filter((x) => !used.has(x.id) && x.about.includes(r.about[0])).map((x) => [r.about.filter((k) => x.about.includes(k)).length * 2 + Math.min(x.n, 9) * 0.3 + Math.max(0, 1 - (Date.now() / 1000 - x.at) / 90000) * 2 + (x.top.includes(r.about[0]) ? (lang() === 'zh' && x.l === 'zh' ? 4.5 : 3) : 0), x]).sort((a, b) => b[0] - a[0])[0]?.[1]; if (best) used.add(best.id); return { key: r.key, text: t(r.key, f(r.v)), head: best }; });
+  return reading(m).map((r) => { const best = list.filter((x) => !used.has(x.id) && x.about.includes(r.about[0])).map((x) => [r.about.filter((k) => x.about.includes(k)).length * 2 + Math.min(x.n, 9) * 0.3 + Math.max(0, 1 - (Date.now() / 1000 - x.at) / 90000) * 2 + (x.top.includes(r.about[0]) ? (lang() === 'zh' && x.l === 'zh' ? 4.5 : 3) : 0) + (r.about[0] === 'shares' && x.about.includes('america') ? 1.5 : 0) /* the S&P is America's */, x]).sort((a, b) => b[0] - a[0])[0]?.[1]; if (best) used.add(best.id); return { key: r.key, text: t(r.key, f(r.v)), head: best }; });
 }
 let today = { list: [], at: 0 }; let asking = null;
 /** Today's headlines, shared by everyone who shows them. */

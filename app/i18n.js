@@ -3,6 +3,7 @@ import * as radio from './i18n-radio.js';
 import * as archive from './i18n-archive.js';
 import * as news from './i18n-news.js';
 import * as pictorial from './i18n-pictorial.js';
+import * as funds from './i18n-funds.js';
 
 const zh = {
   // navigation and search
@@ -114,7 +115,7 @@ const en = {
   aboutP1: 'Bobine is an open-reel deck and five archives: records, radio, markets, the news and a picture paper. It only plays what was published by its makers, freely licensed or in the public domain, plus public radio streams. Every track names its source and links to the original page and licence; records still in copyright are numbers only.', aboutP2: 'Searching, playing and playlists all happen in your browser. There is no Bobine server. A share link carries the whole playlist in the address.', aboutP3: 'Commercial platforms play only through their own official players. Their sound is never extracted.', sourceCode: 'Source code', credits: 'Sources and credits',
 };
 
-Object.assign(zh, radio.zh, archive.zh, news.zh, pictorial.zh); Object.assign(en, radio.en, archive.en, news.en, pictorial.en);
+Object.assign(zh, radio.zh, archive.zh, news.zh, pictorial.zh, funds.zh); Object.assign(en, radio.en, archive.en, news.en, pictorial.en, funds.en);
 const packs = { zh, en };
 let cur = 'zh';
 export const lang = () => cur;

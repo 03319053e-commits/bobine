@@ -19,7 +19,8 @@ The site is an archive first. Four pages, [records](#the-timeline-of-records), [
 │ ui/chart.js   candles, lines, panes      │   │ core/markets.js  history      │
 │ ui/brief.js   the news beside a chart    │◀──│ core/quotes.js   live prices  │──▶ 3 exchanges
 │ ui/pictorial.js  the picture paper       │   │ core/news.js     news, search │──▶ 4 papers, Wikipedia
-│ theme.js      colours                    │   │ core/pictorial.js  the paper  │──▶ 3 papers, Wikipedia, Commons
+│ ui/funds.js, fund.js  Nordea's funds     │   │ core/pictorial.js  the paper  │──▶ 3 papers, Wikipedia, Commons
+│ theme.js      colours                    │   │ core/funds.js    funds, a day │──▶ Nordea Funds Now
 └──────────────────────────────────────────┘   └──────────────────────────────┘
       client.js  call('album', {src, id}, {onPart, signal})   →  core/api.js
 ```
@@ -128,6 +129,20 @@ To add an instrument: one line in `THINGS`, and its name as `q_…` in both lang
 **One scale, and it stays put.** Series that have nothing in common, share prices of two countries, an exchange rate and gold, can only be laid over each other if they start from the same point. The first version made every line 100 *at the needle*, which is what many sites do: turn the needle and all the lines jump against each other, and a reader has to find his place again. Now the common month belongs to the stretch of time that is shown (its beginning, or the first month all lines have) and nothing the needle does can change it. Somebody who wants another month to be 100 presses the button for it, and the lines glide there: a factor is a shift on a log scale, so only one number per line has to move. The browser test drags the needle across the chart and compares every scale at every step.
 
 **What it costs.** Three centuries by the month are seven points to a pixel. A stroke through them took 4 ms a line. Laid down column by column, each column a rectangle from the lowest to the highest point in it, the picture is the same and takes 0.6. The needle, the numbers, the lit occasion and the newest price are elements on top, so dragging paints nothing. View, scale and base ease towards where they should be in one loop (`_advance`), which can change its mind at any time and stops when everything has arrived.
+
+### Nordea's funds
+
+**Where the numbers come from** (`core/funds.js`). Nordea's page "Funds Now" is made by a service that answers any web page (`fundsnow.os.fundconnect.com`, two questions: `NordeaFundList` for all funds, `NordeaWEB-FundFactSheet` for one). The reader's browser asks it directly. Nordea's terms don't allow its content to be stored or published again, so there is no crawler, no file in `data/` and no scheduled job for this, and a unit test fails if one appears. The list is 4.6 MB, because it comes with two hundred fields a class, twice over; `read()` keeps about 100 KB of it, in that browser's own cache for two hours (`bobine-funds`). While it arrives, `tell` in `core/http.js` counts the bytes for the bar on the page. The service allows 100 questions in 15 minutes.
+
+**One line for one fund.** The list has 217 share classes. `classOf()` splits a full name into fund and class, `fold()` puts classes of one fund together. In front stands the class that keeps its payouts, asks for the least money and costs the least. Classes hedged against currencies move differently and stay on their own.
+
+**What the figures mean.** Everything is asked for in euro. Returns include payouts, and running costs are already taken off. The cost shown is the one in the EU cost template (`emtv4_07100`), which is the one Nordea shows; `Global_OCF` differs from it for some funds. A fee that starts later is only in the small print, where `feeLater()` finds it.
+
+**The day in short** (`summary()`). The day is the one most funds were priced on; the others are counted and left out. Every fund counts once. The headline is a rule: three in four is *across the board*, less than a twentieth of a per cent is *hardly moved*. `fnDay()` adds what a dozen prices did between the banking day before and that day, the same readings as on the page of live prices, and headlines published on it. None of it recommends anything, and it should stay that way.
+
+**A line of thirty years with points for one.** The service gives about four hundred points for any stretch, so daily prices only for the last year. `splice()` brings a finer line to the height of the coarse one and joins them; choosing a shorter stretch asks for a finer line once. What is worked out from the coarse part, such as the deepest fall, is marked *about*.
+
+**Looking back at saving** (`saving()`) buys on the first of every month at the price between the two nearest points. The yearly rate is the one that turns all payments into the final value.
 
 ## The news
 
@@ -242,7 +257,7 @@ When `sw.js` installs, it walks from `index.html` along every import, stylesheet
 
 ## Storage and privacy
 
-Settings are in `localStorage`, so the first paint already knows them. Playlists, likes, history, the queue and offline tapes are in IndexedDB. Nothing is sent anywhere.
+Settings are in `localStorage`, so the first paint already knows them. Playlists, likes, history, the queue and offline tapes are in IndexedDB; the list of funds is in the cache `bobine-funds` for two hours. Nothing is sent anywhere.
 
 A share link is `#r=` + `z` + base64url(deflate-raw(JSON)). Tracks are stored as short stubs, `[code, id, title, artist, seconds, extra]`, and rebuilt by `core/share.js`. Codes are never reused, so old links keep working. Because anyone can craft a link, stubs can only produce `https:` addresses and official player ids.
 
@@ -262,4 +277,5 @@ The radio page has three more scripts, described under [Radio](#radio): `radio.m
 - `tests/archive.test.mjs`: listings of records, the packed counts, whether the published numbers add up, public-domain dates, market statistics, names in both languages.
 - `tests/news.test.mjs`: indicators, wiki text, headlines, search, the readings, every occasion against the numbers, the news files against their index, colours and contrast.
 - `tests/pictorial.test.mjs`: the daily draw, rows of pictures, feeds, how a page is made up, which file photograph goes with what, class names, and every entry with its links and licences.
-- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, the news, the picture paper, colours, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.
+- `tests/funds.test.mjs`: names and share classes, the day in short, banking days, joining lines, the monthly sum, reading and what happens when it fails. All figures in it are made up.
+- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, the funds, the news, the picture paper, colours, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.

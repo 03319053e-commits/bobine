@@ -15,7 +15,7 @@ import { twins } from './when.js';
 import { todayBrief } from './brief.js';
 import { zh, loc, num, short, signed, nameOf, subOf, clockOf, dayOf, monthText, timeTicks, switches, layers, choice, csv } from './figures.js';
 
-export const marketModes = (on) => twins(t('markets'), [['now', '#/markets', t('tab_now')], ['then', '#/markets/past', t('tab_past')]], on);
+export const marketModes = (on) => twins(t('markets'), [['now', '#/markets', t('tab_now')], ['then', '#/markets/past', t('tab_past')], ['funds', '#/markets/funds', [t('tab_funds').split(' ')[0], h('span', { class: 'fn-word' }, ` ${t('tab_funds').split(' ').slice(1).join(' ')}`)]]], on);
 const DAY = 86400; const VIEWS = ['h', 'd', 'w', 'm', 'y', 'all']; const USUAL = ['ma', 'vol', 'macd'];
 
 /** The small lines of the last ten minutes, so that a reload doesn't ask for fifty of them again. */

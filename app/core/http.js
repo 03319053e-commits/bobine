@@ -27,7 +27,14 @@ const cache = new Map();
 const CACHE_MAX = 160;
 const CACHE_TTL = 6 * 60e3;
 
-async function once(url, { signal, timeout = 12000, headers, as = 'json', init } = {}) {
+/** Reads a long answer piece by piece, so that whoever waits can be told how far it is: tell(bytes, of). */
+async function pieces(res, tell) {
+  const r = res.body.getReader(); const all = []; let n = 0; const of = Number(res.headers.get('content-length')) || 0;
+  for (;;) { const { done, value } = await r.read(); if (done) break; all.push(value); n += value.length; tell(n, of); }
+  return JSON.parse(await new Blob(all).text());
+}
+
+async function once(url, { signal, timeout = 12000, headers, as = 'json', init, tell } = {}) {
   const host = new URL(url).host;
   await pace(host, signal);
   const ctrl = new AbortController();
@@ -40,7 +47,7 @@ async function once(url, { signal, timeout = 12000, headers, as = 'json', init }
     const res = await fetch(url, { signal: ctrl.signal, headers, credentials: 'omit', referrerPolicy: 'no-referrer', ...init });
     if (!res.ok) throw new HttpError(res.status, url);
     if (as !== 'json') return as === 'bytes' ? new Uint8Array(await res.arrayBuffer()) : await res.text();
-    const j = await res.json();
+    const j = tell && res.body ? await pieces(res, tell) : await res.json();
     // MediaWiki reports trouble with a cheerful 200.
     const code = url.includes('/w/api.php') && j?.error?.code;
     if (code) throw new HttpError(/ratelimit/.test(code) ? 429 : /busy|maxlag|readonly/.test(code) ? 503 : 500, url);
