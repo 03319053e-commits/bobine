@@ -1,0 +1,593 @@
+@siccar earth Unconformity | 非整合
+t 不整合面 | Unconformity
+z 1788 年，赫顿乘小船来到苏格兰的西卡角：竖立的灰色岩层上面，平铺着红色砂岩。两者之间缺了六千多万年，没有留下一块石头。同行的人说，往时间的深渊里望一眼，头都晕了。
+z> 缺掉的那几页，也是档案的一部分。
+z= 西卡角
+e In 1788 James Hutton was taken by boat to Siccar Point in Scotland, where beds of red sandstone lie across grey rock that stands on end. Between the two more than sixty million years are missing. Looking into so much time made one of his companions giddy.
+e> The missing pages belong to the archive too.
+e= Siccar Point
+p Siccar Point from W.jpg
+s treerings,damnatio
+
+@erratic earth Glacial erratic | 漂砾
+t 冰川漂砾 | Glacial erratic
+z 平原上孤零零躺着一块巨石，和周围的岩石全不相同。从前的人说是巨人扔的，或是大洪水冲来的。其实是冰川从几百公里外把它背来，冰化了，石头留下。
+z> 看上去放错了地方的，往往带着最远的消息。
+z= 冰川漂砾
+e A boulder lies alone on a plain, of a rock found nowhere near. People said that giants had thrown it, or that the Flood had brought it. A glacier carried it, sometimes for hundreds of kilometres, then melted away and left it.
+e> What seems out of place often carries news from furthest off.
+e= A glacial erratic
+p Schokland, zwerfsteen bij ingang museum-restaurant foto6 2013-04-28 13.02.jpg
+s rebound,moai
+
+@icecore earth Ice core | 冰芯
+t 冰芯 | Ice core
+z 南极的雪一年年压成冰，把当时的空气封在气泡里。从三千米深处钻出的冰柱，存着八十万年的大气。其中没有哪一段的二氧化碳，像今天这样多。
+z> 我们呼出的每一口气，都有人替我们存着底。
+z= 南极冰里的气泡
+e Antarctic snow is pressed into ice year by year, with the air of its time shut in bubbles. A core drilled from three kilometres down holds the atmosphere of 800,000 years. Nowhere in it is there as much carbon dioxide as today.
+e> Somewhere a copy is kept of every breath we take.
+e= Air bubbles in Antarctic ice
+p CSIRO ScienceImage 521 Bubbles in Ice.jpg
+s treerings,leaded
+
+@treerings earth Dendrochronology | 树轮年代学
+t 树轮年代学 | Dendrochronology
+z 同一个地方的树，好年景长得宽，旱年长得窄。把活树、房梁和沉木上的宽窄一段段接起来，可以不间断地数回一万两千多年。一根梁木砍于哪一年，有时能准到季节。
+z> 最难熬的那些年，写得最密。
+z= 一截树干的年轮
+e Trees of one region grow wide rings in good years and thin ones in drought. Match the pattern from living trees to roof beams to sunken logs, and the count runs back more than 12,000 years without a gap. A beam can be dated to the year, sometimes to the season.
+e> The hard years are written closest together.
+e= The rings of a tree
+p Tree.ring.arp.jpg
+s bristlecone,icecore
+
+@sinkhole earth Sinkhole | 地陷
+t 塌陷坑 | Sinkhole
+z 雨水略带酸性，会慢慢溶掉石灰岩。地下空成了洞，地面上草照长，路照走，几百年没有动静。塌下去，只要几秒钟。
+z> 塌陷是一瞬间的事，掏空不是。
+z= 克罗地亚的红湖
+e Rain is faintly acid and dissolves limestone, until there are caves below, while above grass grows and people walk for centuries. The collapse takes seconds.
+e> Falling in is the work of a moment; hollowing out is not.
+e= The Red Lake, Croatia
+p 07 Imotski Crveno Jezero (1).jpg
+s techdebt,ghostforest
+
+@rebound earth Post-glacial rebound | 冰后回弹
+t 冰后回弹 | Post-glacial rebound
+z 一万多年前，压在北欧头上的冰厚达三公里。冰早就化了，地壳却还在慢慢弹起：芬兰西海岸每年升高将近一厘米，港口离水越来越远，全国每年多出七平方公里土地。
+z> 卸下重担之后，要很久才直得起腰。
+z= 加拿大北极海岸上一级级抬高的旧海滩
+e Some ten thousand years ago up to three kilometres of ice lay on northern Europe. It is long gone, and the ground is still coming up: the west coast of Finland rises almost a centimetre a year, harbours move away from the water, and the country gains seven square kilometres annually.
+e> It takes a long time to straighten up after the weight is gone.
+e= Old beaches, step above step, in Arctic Canada
+p Rebounding beach, among other things (9404384095).jpg
+s hysteresis,erratic
+
+@oxbow earth Oxbow lake | 河迹湖
+t 牛轭湖 | Oxbow lake
+z 河流在平原上越弯越厉害，弯颈终于被一次洪水冲穿。水抄了近路，旧河道被留在一旁，成了一弯静水。
+z> 主流改道以后，被留下的也能是一片湖。
+z= 亚马孙平原上的河曲
+e On flat land a river bends more and more until a flood breaks through the neck. The water takes the short cut, and the old bed is left beside it as a still, curved lake.
+e> When the mainstream moves on, what it leaves behind may be a lake.
+e= A river winding across the plain
+p Nowitna river.jpg
+s labyrinth,desirepath
+
+@fulgurite earth Fulgurite | 閃電熔岩
+t 闪电熔岩 | Fulgurite
+z 闪电击中沙地，高温在一瞬间把沙粒熔成中空的玻璃管，形状正是那道电流在地下走过的路。有的长达几米。
+z> 一瞬间，也可以留下化石。
+z= 闪电熔岩
+e Where lightning strikes sand, its heat fuses the grains at once into hollow glass, in the very shape of the path the current took underground. Some run for several metres.
+e> Even an instant can leave a fossil.
+e= Fulgurites
+p Fulgsdcr.jpg
+s trinitite,latent
+
+@roguewave earth Rogue wave | 瘋狗浪
+t 疯狗浪 | Rogue wave
+z 水手世代相传，说海上会突然竖起一堵水墙。按通行的统计，这样的浪一万年才该有一次，科学家以为他们夸大。1995 年元旦，北海德劳普纳平台的仪器记下了一道 25.6 米的巨浪。
+z> 模型说不可能的时候，先别急着怪目击者。
+z= 商船甲板前的大浪
+e For generations sailors told of walls of water out of nowhere. By the usual statistics such a wave should come once in ten thousand years, and scientists thought they exaggerated. On New Year's Day 1995 an instrument on the Draupner platform recorded one of 25.6 metres.
+e> When the model says impossible, don't blame the witness first.
+e= A great wave ahead of a merchant ship
+p Wea00800,1.jpg
+s coelacanth,quasicrystal
+
+@bloom earth Algal bloom | 水华
+t 藻华 | Algal bloom
+z 田里的化肥随雨水流进湖海，藻类疯长，从太空看像一幅旋转的画。它们死后腐烂，耗尽水里的氧，水底成了死区。波罗的海的死区是世界上最大的之一。
+z> 害死一片水的，是太多的养分。
+z= 卫星拍到的伊利湖藻华
+e Fertiliser washes from fields into lakes and seas, and algae grow wild; from space it looks like a painting. When they die and rot they use up the oxygen, and the bottom becomes a dead zone. The Baltic has one of the largest on Earth.
+e> What kills the water is too much nourishment.
+e= A bloom in Lake Erie, seen from orbit
+p Toxic Algae Bloom in Lake Erie.jpg
+s haber,nauru
+
+@deadwater earth Dead water | -
+t 死水 | Dead water
+z 1893 年，南森的“前进号”在平静的北冰洋上忽然几乎走不动了。淡水浮在咸水上，船的力气全花在推动两层之间的暗浪，而那浪谁也看不见。
+z> 走不动的时候，阻力可能在你看不见的那一层。
+z= “前进号”
+e In 1893 Nansen's ship Fram was suddenly held almost still on a calm Arctic sea. Fresh water lay on salt, and all her power went into raising waves that nobody could see, on the border between the two.
+e> When you can't get on, the resistance may be in a layer you don't see.
+e= Fram
+p Amundsen-Fram.jpg
+s overton,dazzle
+
+@whalefall earth Whale fall | 鯨落
+t 鲸落 | Whale fall
+z 一头鲸死后沉到海底，能养活一个群落几十年：先是睡鲨和盲鳗来吃肉，再是蠕虫钻进骨头，最后是靠硫化物为生的细菌。有些物种，只在鲸的遗骸上见到过。
+z> 一个庞大生命的结束，够许多小生命活上几代。
+z= 海底鲸骨上的群落
+e A dead whale sinks and feeds a whole community for decades: first sleeper sharks and hagfish take the flesh, then worms bore into the bones, and last come bacteria that live on sulphides. Some species have been found nowhere else.
+e> The end of one large life is enough for generations of small ones.
+e= Life on the bones of a whale
+p Whalefall hires.jpg
+s nurselog,whale52
+
+@butterfly earth Butterfly effect | 蝴蝶效应
+t 蝴蝶效应 | Butterfly effect
+z 1961 年，洛伦茨想重算一段天气，图省事把 0.506127 输成了 0.506。喝完一杯咖啡回来，算出的已经是另一个世界。两个数相差不到万分之三。
+z> 预报失准，有时不怪算得不好，只怪世界不让人抄近路。
+z= 洛伦茨方程画出的图形
+e In 1961 Edward Lorenz wanted to rerun a stretch of weather and typed 0.506 instead of 0.506127. When he came back from a cup of coffee the forecast had become another world. The two numbers differ by less than three parts in ten thousand.
+e> A forecast may fail not through bad sums but because the world allows no short cuts.
+e= The figure drawn by Lorenz's equations
+p Lorenz attractor.png
+s avalanche,nosummer
+
+@shiptracks earth Ship tracks | -
+t 船迹云 | Ship tracks
+z 货轮烟囱里的硫，在海上种出一道道白云，把阳光挡回太空。2020 年起船用燃料必须脱硫，空气干净了，云也少了；有研究说，海面因此晒进了更多热量。
+z> 原来有一种污染，一直在替我们遮着另一种。
+z= 海面上空的船迹
+e Sulphur from ships' funnels seeds long white clouds that throw sunlight back into space. Since 2020 marine fuel has had to be cleaner. The air is better, the clouds are fewer, and studies find the sea taking in more heat.
+e> One kind of pollution had been shading us from another.
+e= Ship tracks over the ocean
+p ShipTracks MODIS 2005may11.jpg
+s cobra,wolves
+
+@nosummer earth Year Without a Summer | 無夏之年
+t 无夏之年 | Year Without a Summer
+z 1815 年坦博拉火山喷发，次年北半球六月飞雪，庄稼绝收。被大雨困在日内瓦湖畔的玛丽·雪莱，动笔写了《弗兰肯斯坦》。马料太贵，据说也催生了最早的自行车。
+z> 半个地球以外的一座火山，改写了人们讲的故事。
+z= 透纳《奇切斯特运河》，约 1828 年
+e Tambora erupted in 1815, and the next year it snowed in June and harvests failed across the northern hemisphere. Shut in by rain at Lake Geneva, Mary Shelley began Frankenstein. Dear oats for horses are said to have helped along the first bicycle.
+e> A volcano on the other side of the globe can change the stories people tell.
+e= Turner, Chichester Canal, about 1828
+p Chichester Canal (1828).jpg
+s butterfly,crab
+
+@seedvault earth Svalbard Global Seed Vault | 斯瓦尔巴全球种子库
+t 斯瓦尔巴全球种子库 | Svalbard Global Seed Vault
+z 北极的山体里存着一百多万份种子，防备别处的都毁掉。第一次有人来取是 2015 年：战争让阿勒颇的种子库无法运转。第二年，融化的冻土水流进了入口的隧道。
+z> 为末日准备的东西，总比预想的更早派上用场。
+z= 种子库的入口
+e A mountain in the Arctic keeps more than a million samples of seed in case everything else is lost. The first withdrawal came in 2015, when war had cut off the seed bank at Aleppo. A year later water from melting permafrost ran into the entrance tunnel.
+e> What we store for doomsday tends to be needed sooner.
+e= The entrance to the vault
+p Svalbard Global Seed Vault February 2025.jpg | 62 50
+s crypt,banana
+
+@dustbowl earth Dust Bowl | 黑色风暴事件
+t 沙尘碗 | Dust Bowl
+z 1920 年代，美国大平原的草皮被翻掉种小麦，收成好，价钱也好。接着是大旱，没有草根抓住的土飞上了天，落到纽约，落到海上的船。约二百五十万人离开了那里。
+z> 丰年里犁掉的是什么，要到荒年才知道。
+z= 被沙尘掩埋的农庄
+e In the 1920s the sod of the Great Plains was ploughed up for wheat, and harvests and prices were good. Then came drought. Soil that no roots held rose into the air and fell on New York and on ships at sea. Some 2.5 million people left.
+e> Only in the bad years do you learn what you ploughed under in the good ones.
+e= A farm buried in dust
+p Farmer walking in dust storm Cimarron County Oklahoma2.jpg
+s aral,ghostforest
+
+@aral earth Aral Sea | 咸海
+t 咸海 | Aral Sea
+z 1960 年代，苏联把两条河引去浇灌棉田，世界第四大湖从此退去，只剩下一成左右。渔船躺在沙漠里，离岸边上百公里。规划者当时就知道湖会消失，认为值得。
+z> 这不是意外，是一笔算过的账。
+z= 搁浅在沙漠里的船
+e In the 1960s the Soviet Union led two rivers away to water cotton, and what had been the fourth largest lake in the world shrank to about a tenth. Boats lie in the desert, a hundred kilometres from the shore. The planners knew that the lake would go, and thought it worth it.
+e> It was not an accident; it was a calculation.
+e= A ship in the desert
+p Moynaq, Aral Sea (6226807306).jpg | 28 50
+s dustbowl,dujiangyan
+
+@fairycircle earth Fairy circle (arid grass formation) | 仙女圈
+t 荒漠仙女环 | Fairy circles
+z 纳米比亚的草原上布满秃圈，大小相近，间距也相近。一派说是白蚁啃的，一派说是缺水的草自己排开了队，争了几十年。图灵在 1952 年就算出过：一边扩散一边竞争，斑点会自己出现。
+z> 没有画家，也可以有图案。
+z= 草原上的秃圈
+e The grasslands of Namibia are dotted with bare circles of like size and even spacing. One camp says termites, another says grass sorting itself out for lack of water; they have argued for decades. In 1952 Alan Turing had shown that spreading and competing draw spots by themselves.
+e> A pattern doesn't need a painter.
+e= Bare circles in the grass
+p Feenkreis Marienflusstal Namibia.jpg
+s bz,termites
+
+@ghostforest earth Ghost forest | -
+t 幽灵森林 | Ghost forest
+z 海水从地下慢慢渗进来。沿岸的树先是不再结籽，然后整片整片站着死去，只剩银白的树干。上升的海平面，是先从脚底下到的。
+z> 有些变化先到根，后到眼睛。
+z= 站着死去的树
+e Salt water creeps in below ground. The trees along the coast stop setting seed, then die on their feet, and only silver trunks are left. The rising sea arrives from underneath first.
+e> Some changes reach the roots before they reach the eye.
+e= Trees that died standing
+p Ghost forest in Nags Head Woods, North Carolina - KG (51) (37946258775).jpg
+s sinkhole,aral
+
+@seastar life Keystone species | 关键种
+t 关键物种 | Keystone species
+z 1963 年起，佩因在华盛顿州的一段岩岸上不断把海星扔走。没有了海星，贻贝几年里占满礁石，别的物种少了一半。海星数量不多，却是它让大家有地方住。
+z> 有的角色，要拿走了才看得出分量。
+z= 赭色海星
+e From 1963 Robert Paine kept throwing the starfish off one stretch of rock in Washington. Without them mussels took over, and half of the other species went. Starfish are few, but it was they who left room for the rest.
+e> The weight of some members shows only when they are taken away.
+e= The ochre starfish
+p Ochre sea star.jpg
+s keystone,wolves
+
+@redqueen life Red Queen hypothesis | 紅皇后假說
+t 红皇后假说 | Red Queen hypothesis
+z 《爱丽丝镜中奇遇》里，红皇后告诉爱丽丝：要拼命跑，才能留在原地。1973 年，范瓦伦借她来说演化：猎豹快了，羚羊也快了，谁都没有更安全。
+z> 站着不动就是后退，因为别人都在跑。
+z= 坦尼尔插图，1871 年
+e In Through the Looking-Glass the Red Queen makes Alice run as fast as she can just to stay where she is. In 1973 Leigh Van Valen borrowed her for evolution: the cheetah gets faster, so does the antelope, and neither is any safer.
+e> To stand still is to fall back, because everybody else is running.
+e= John Tenniel's drawing of 1871
+p Alice queen2.jpg
+s escalator,peloton
+
+@handicap life Handicap principle | -
+t 累赘原理 | Handicap principle
+z 孔雀的尾巴又重又显眼，逃命时只会碍事。1975 年，扎哈维提出：正因为碍事，它才可信。拖着这样的累赘还能活下来，身体一定不差。
+z> 信号要有代价，才有人信。
+z= 拖着长尾飞行的孔雀
+e A peacock's tail is heavy, conspicuous and in the way. In 1975 Amotz Zahavi proposed that this is just why it convinces: a bird that survives with such a burden must be in good health.
+e> A signal has to cost something before anyone believes it.
+e= A peacock in flight, train and all
+p Peacock Flying.jpg | 22 50
+s potlatch,lemons
+
+@cuckoo life Brood parasitism | 巢寄生
+t 巢寄生 | Brood parasitism
+z 杜鹃把蛋下在苇莺的巢里，幼鸟孵出后把别的蛋都拱出去。养父母继续喂这只比自己大几倍的孩子，因为它的叫声听起来像一整窝雏鸟。
+z> 它骗的不是眼睛，是责任心。
+z= 苇莺喂养杜鹃幼鸟
+e A cuckoo lays in the nest of a reed warbler, and its chick pushes the other eggs out. The foster parents go on feeding a child several times their own size, because its cry sounds like a whole brood.
+e> It deceives not the eye but the sense of duty.
+e= A reed warbler feeding a young cuckoo
+p Reed warbler cuckoo.jpg
+s zombieant,trojan
+
+@myco life Mycorrhizal network | 菌根网络
+t 菌根网络 | Mycorrhizal network
+z 森林的地下，真菌的细丝连着不同的树，糖和养分在其中流动。“树联网”的故事人人爱听。2023 年，几位研究者回头核对，认为树木互相照顾的证据，远没有传说的那么多。
+z> 越是爱听的故事，越该查一查。
+z= 土里的菌丝
+e Under a forest threads of fungus link one tree to another, and sugar and nutrients move along them. The wood wide web charmed everyone. In 2023 three researchers went back to the studies and found far less proof that trees look after each other than the story says.
+e> The stories we like best are the ones to check.
+e= Threads of fungus in the soil
+p Mushroom's roots (mycélium).jpg
+s lichen,wolves
+
+@nurselog life Nurse log | -
+t 哺育木 | Nurse log
+z 潮湿的森林里，一棵倒下的巨树要几百年才烂完。树苗在它身上扎根，躲开地面的阴暗和真菌。树干烂尽以后，它们仍站成一条直线，脚下空着，像踩着高跷。
+z> 倒下的还在托着别人，只是后来看不见了。
+z= 长满新苗的倒木
+e In a wet forest a fallen giant takes centuries to rot. Seedlings root on it, above the gloom and the fungi of the floor. When the trunk is gone they still stand in a straight line, on roots like stilts round an empty space.
+e> The fallen one goes on holding others up, though in the end nobody sees it.
+e= A fallen trunk full of seedlings
+p Avatar Grove Nurse Log 3.jpg
+s whalefall,spolia
+
+@crownshyness life Crown shyness | 树冠羞避
+t 树冠羞避 | Crown shyness
+z 有些树长到枝梢快要相碰时就停下。从树下仰望，天空被分成一块一块，中间是发亮的河道。是风里的碰撞折断了嫩芽，还是叶子感到了邻居的影子，至今没有定论。
+z> 彼此留一道缝，光才照得到下面。
+z= 仰望树冠
+e Some trees stop growing just before their twigs touch. From below, the sky is cut into islands with bright channels between them. Whether wind breaks the tips or leaves sense the shade of a neighbour is still open.
+e> Leave a gap between you, and light reaches those below.
+e= Looking up into the crowns
+p Dryobalanops Aromatica canopy.jpg
+s hedgehog,joint
+
+@lichen life Lichen | 地衣
+t 地衣 | Lichen
+z 1867 年，施文德纳说，地衣根本不是一种植物，而是真菌和藻类合住的一个家。植物学家们气坏了。后来人们发现，同一个屋檐下还住着细菌，有时还有另一种真菌。
+z> 一个名字底下，可能住着一大家子。
+z= 狼地衣
+e In 1867 Simon Schwendener said that a lichen is no plant at all but a fungus and an alga sharing a house. Botanists were outraged. Since then bacteria have been found under the same roof, and sometimes a second fungus.
+e> One name may cover a whole household.
+e= Wolf lichen
+p Letharia vulpina JHollinger crop.jpg
+s quorum,myco
+
+@quorum life Quorum sensing | 群体感应
+t 群体感应 | Quorum sensing
+z 夏威夷短尾乌贼的肚子里养着会发光的细菌。单独一个并不亮；它们各自释放一种分子，浓度够了，就知道同伴够多，于是一起发光，抹掉乌贼在月光下的影子。
+z> 发光之前，先弄清楚有多少人。
+z= 刚孵出来的夏威夷短尾乌贼
+e The Hawaiian bobtail squid keeps glowing bacteria in its belly. One alone stays dark. Each gives off a molecule, and when there is enough of it they know that they are many, light up together and wipe out the squid's shadow under the moon.
+e> Before you shine, find out how many you are.
+e= A newly hatched Hawaiian bobtail squid
+p A squid in the starry night.jpg
+s byzantine,cicada
+
+@slime life Physarum polycephalum | 多头绒泡菌
+t 多头绒泡菌 | Physarum polycephalum
+z 它没有大脑。2010 年，日本研究者按东京周边城镇的位置摆上燕麦片，一天之后，它长出的网和工程师设计的铁路一样高效。
+z> 不需要总规划师：走得通的路变粗，走不通的缩回去。
+z= 树皮上的多头绒泡菌
+e It has no brain. In 2010 researchers in Japan laid out oat flakes like the towns around Tokyo, and in a day it had grown a network about as efficient as the railway that engineers had built.
+e> No master plan: the paths that work grow thick, the others shrink.
+e= Physarum on bark
+p Physarum polycephalum plasmodium.jpg
+s desirepath,murmuration
+
+@termites life Stigmergy | 共识主动性
+t 共识主动性 | Stigmergy
+z 没有哪只白蚁见过图纸。一只放下一粒带气味的土，下一只就更愿意放在旁边，柱子、拱和通风道便这样长出来。1959 年，格拉塞给“通过痕迹协作”起了名字。维基百科也是这样写成的。
+z> 留下痕迹，就是在和后来的人说话。
+z= 白蚁丘
+e No termite has seen a plan. One puts down a grain of scented earth, the next prefers to add to it, and so pillars, arches and air shafts arise. In 1959 Pierre-Paul Grassé gave a name to this working together through traces. Wikipedia is written the same way.
+e> To leave a trace is to speak to whoever comes after.
+e= A termite mound
+p Litchfield National Park-03.jpg
+s antmill,automaton
+
+@antmill life Ant mill | 螞蟻死亡漩渦
+t 蚂蚁漩涡 | Ant mill
+z 行军蚁几乎看不见，只跟着前一只的气味走。一旦队伍绕回自己走过的路，就成了一个圈：越转气味越浓，越浓越跟，直到累死。1921 年有人见过一个周长 370 米的圈。
+z> 没有哪一只走错了路，它们只是跟着前面那只。
+z= 转圈的蚂蚁
+e Army ants are nearly blind and follow the scent of the one ahead. If a column crosses its own track it becomes a wheel; each round strengthens the trail, and they march until they die. One seen in 1921 was 370 metres round.
+e> None of them took a wrong turn. Each was following the one in front.
+e= Ants going round
+p Ant mill.gif
+s termites,tulip
+
+@zombieant life Ophiocordyceps unilateralis | 偏侧蛇虫草
+t 偏侧蛇虫草菌 | Ophiocordyceps unilateralis
+z 被它感染的木蚁会离开队伍，爬到离地约 25 厘米的叶子背面，咬住叶脉不放，然后死去，因为那里的温度和湿度正适合真菌。真菌没有进入它的大脑，只是裹住了肌肉。
+z> 身体在往那里走，未必是自己想去。
+z= 咬住叶子的蚂蚁
+e An infected carpenter ant leaves its column, climbs some 25 centimetres up a plant, bites into the vein of a leaf and dies there, where warmth and damp suit the fungus. The fungus doesn't enter its brain; it wraps itself round the muscles.
+e> That the body walks there doesn't mean that it wants to go.
+e= An ant, its jaws locked on a leaf
+p Ophiocordyceps unilateralis.png | 50 100
+s cuckoo,muzak
+
+@pigeon life Passenger pigeon | 旅鴿
+t 旅鸽 | Passenger pigeon
+z 十九世纪，北美的旅鸽有几十亿只，过境时能遮住太阳几个小时。它们只在巨大的群里才肯繁殖，所以剩下几千只的时候，其实已经输了。1914 年 9 月 1 日，最后一只死在辛辛那提动物园，名叫玛莎。
+z> 有些东西靠“多”才活得下去；少了，就不只是少。
+z= 一只活着的旅鸽，1896 年前后
+e In the 19th century North America had billions of passenger pigeons; a flock could darken the sky for hours. They bred only in vast colonies, so when a few thousand were left the game was already lost. The last, called Martha, died in Cincinnati on 1 September 1914.
+e> Some things live only by being many. Fewer is not just less.
+e= A living passenger pigeon, about 1896
+p Passenger Pigeon Profile View with Shadow (cropped).jpg | 50 30
+s cod,quorum
+
+@cod life Shifting baseline | -
+t 偏移的基准 | Shifting baseline
+z 每一代渔业学家，都把自己入行时的海当作“正常”。于是一代比一代少，却没有谁觉得少了很多。1995 年，保利给它起了名字。五百年前，纽芬兰的鳕鱼可以用篮子捞。
+z> 我们怀念的“原来”，已经是打过折的。
+z= 大西洋鳕
+e Each generation of fishery scientists takes the sea of its own youth for normal. So there are fewer fish every time, and nobody finds it a great loss. Daniel Pauly gave this a name in 1995. Five hundred years ago cod off Newfoundland were scooped up in baskets.
+e> The good old days we miss were already marked down.
+e= Atlantic cod
+p Atlantic Cod, Atlantischer Kabeljau (Gadus morhua).jpg | 28 50
+s pigeon,lightpollution
+
+@wolves life Trophic cascade | -
+t 营养级联 | Trophic cascade
+z 1995 年，狼回到黄石。马鹿不再敢在河边久留，柳树重新长高，河狸也跟着回来。这个故事传遍世界；后来的研究却说，有些河谷并没有恢复。缺了七十年的，不是放回去就算补上。
+z> 拿走容易，放回去却不等于复原。
+z= 灰狼
+e In 1995 wolves came back to Yellowstone. Elk no longer lingered by the streams, willows grew tall again, beavers followed. The tale went round the world; later studies found valleys that did not recover. What has been gone for seventy years is not mended by putting it back.
+e> Taking away is easy, and putting back is not the reverse of it.
+e= A grey wolf
+p Eurasian wolf 2.jpg
+s seastar,hysteresis
+
+@rabbitfence life Rabbit-proof fence | 西澳防兔栅栏
+t 防兔篱笆 | Rabbit-proof fence
+z 1859 年，一位移民在澳大利亚放了 24 只兔子，好有东西可打。几十年后，兔子以亿计。政府修了三千多公里的栅栏，等修完时，兔子已经在另一边了。
+z> 墙修好的那天，它要挡的早已过去了。
+z= 西澳大利亚的防兔栅栏
+e In 1859 a settler let 24 rabbits loose in Australia to have something to shoot. A few decades later there were hundreds of millions. The government built more than 3,000 km of fence; by the time it was finished the rabbits were on the other side.
+e> On the day the wall was done, what it was to keep out had passed.
+e= The rabbit-proof fence, Western Australia
+p Rabbit proof fence in 2005.jpg
+s maginot,cobra
+
+@banana life Cavendish banana | 香芽蕉
+t 香芽蕉 | Cavendish banana
+z 全世界超市里的香蕉，几乎都是同一株的复制品。它的前任“大麦克”更甜，也更耐运输，1950 年代被一种土壤里的真菌几乎灭绝。如今，这种真菌的新株系正走上同一条路。
+z> 整齐就是脆弱，只是平常的日子看不出来。
+z= 香芽蕉
+e Nearly every banana in the world's shops is a copy of one plant. The variety before it, Gros Michel, was sweeter and travelled better; in the 1950s a fungus in the soil all but wiped it out. A new strain is now taking the same road.
+e> Uniform means fragile, only it doesn't show on ordinary days.
+e= Cavendish bananas
+p Cavendish Banana DS.jpg
+s phylloxera,monobloc
+
+@mast life Mast seeding | 大年结实
+t 大年 | Mast year
+z 橡树不是每年都结一样多的果。歉收几年之后，整片林子忽然一起丰收，多到松鼠怎么也吃不完，剩下的就能发芽。没有谁发号令，相隔几百公里的树却能同步。
+z> 一起慷慨，比各自小气更安全。
+z= 橡子
+e Oaks don't bear alike every year. After several lean ones a whole forest crops at once, more than the squirrels can eat, and what is left may sprout. Nobody gives the signal, yet trees hundreds of kilometres apart keep time.
+e> To be generous together is safer than to be careful alone.
+e= An acorn
+p Quercus robur acorn - Keila.jpg
+s cicada,potlatch
+
+@cicada life Periodical cicadas | 週期蟬屬
+t 周期蝉 | Periodical cicadas
+z 北美有几种蝉在地下等 13 年或 17 年，然后在几个晚上里一齐出土。13 和 17 都是质数；一种解释说，这样最不容易撞上天敌的周期。
+z> 躲开的办法之一，是选一个别人不会数的节拍。
+z= 周期蝉
+e Some North American cicadas wait underground for 13 or 17 years and then come up together within a few nights. Both are prime numbers; one explanation is that they so meet the cycles of their enemies least often.
+e> One way to escape is to keep a rhythm nobody else counts in.
+e= A periodical cicada
+p Magicicada septendecim TPopp.jpg
+s mast,changeringing
+
+@tardigrade life Tardigrade | 缓步动物门
+t 水熊虫 | Tardigrade
+z 环境一干，水熊虫就缩成一粒，体内的水只留百分之三，生命几乎停下。这样它经得起真空、辐射和接近绝对零度的寒冷；很多年以后滴一滴水，它又走开了。
+z> 熬过去的办法之一，是先把自己关掉。
+z= 电子显微镜下的水熊虫
+e When its world dries up, a tardigrade curls into a grain with three percent of its water left and all but stops living. So it withstands vacuum, radiation and cold near absolute zero. Years later a drop of water sends it on its way.
+e> One way to get through is to switch yourself off first.
+e= A tardigrade under the electron microscope
+p SEM image of Milnesium tardigradum in active state - journal.pone.0045682.g001-2 (white background).png
+s seedvault,serotiny
+
+@axolotl life Axolotl | 墨西哥钝口螈
+t 墨西哥钝口螈 | Axolotl
+z 它一辈子不长大：留着鳃，在水里生儿育女，断了腿还能再长。实验室里成千上万地养着它，而它唯一的老家，霍奇米尔科的运河里，已经几乎找不到了。
+z> 全世界都认识它，它却没有家了。
+z= 墨西哥钝口螈
+e The axolotl never grows up: it keeps its gills, breeds in the water and regrows lost legs. Laboratories hold it by the thousand, while in the canals of Xochimilco, its only home, hardly one is left.
+e> The whole world knows it, and it has nowhere to live.
+e= An axolotl
+p Axolotl ganz.jpg | 78 50
+s hela,pigeon
+
+@limulus life Horseshoe crab | 鱟科
+t 鲎 | Horseshoe crab
+z 它四亿多年没怎么变，血是蓝色的，遇到一点细菌毒素就凝固。疫苗和人工关节出厂之前，长期都要靠它的血来检验。每年有几十万只被捞上岸，抽掉三成血，再放回海里。
+z> 现代医学的安全，有一部分是向更古老的生命借的血。
+z= 沙滩上的鲎
+e It has hardly changed in over 400 million years. Its blood is blue and clots at a trace of bacterial poison, so vaccines and artificial joints have long been tested with it. Hundreds of thousands a year are caught, bled of a third and put back in the sea.
+e> Part of modern medicine's safety is blood borrowed from something far older.
+e= A horseshoe crab on the beach
+p Tachypleus gigas.JPG
+s hela,canary
+
+@coelacanth life Coelacanth | 腔棘魚
+t 腔棘鱼 | Coelacanth
+z 人们以为它六千六百万年前就和恐龙一起灭绝了。1938 年，南非一家小博物馆的考特尼-拉蒂默在渔获里看见一条蓝色的怪鱼。科摩罗的渔民早就认识它，觉得不好吃。
+z> “灭绝”有时只是说：还没有人去问过渔民。
+z= 腔棘鱼
+e It was thought to have died out with the dinosaurs, 66 million years ago. In 1938 Marjorie Courtenay-Latimer of a small museum in South Africa saw a strange blue fish in a trawler's catch. The fishermen of the Comoros had long known it and didn't think much of its taste.
+e> Extinct may only mean that nobody had asked the fishermen.
+e= A coelacanth
+p Coelacanth off Pumula on the KwaZulu-Natal South Coast, South Africa, on 22 November 2019.png
+s roguewave,jeremy
+
+@bristlecone life Prometheus (tree) | -
+t 被锯倒的普罗米修斯 | Prometheus, felled
+z 1964 年，一个研究生为了数年轮，经林务局同意锯倒了一棵狐尾松，数出 4862 圈：那是当时所知最老的树。这件事后来促成了对同类老树的保护。
+z> 有些知识的代价，正是你想了解的那个东西。
+z= 狐尾松
+e In 1964 a graduate student who wanted to count its rings had a bristlecone pine cut down, with leave from the Forest Service. He counted 4,862: it had been the oldest tree known. The shock helped to protect the others.
+e> The price of some knowledge is the very thing you wanted to know about.
+e= A bristlecone pine
+p Big bristlecone pine Pinus longaeva.jpg
+s treerings,lascaux
+
+@spandrel life Spandrel (biology) | -
+t 拱肩 | Spandrel
+z 威尼斯圣马可教堂的圆顶下，几块三角形的墙面画着四位福音书作者，像是专为他们留的。其实圆顶架在拱上，必然会空出这样的角。1979 年，古尔德和列万廷用它提醒同行：生物身上的许多特征，也只是顺带留下的。
+z> 不是每样东西都有目的，有的只是空出来的角落被用上了。
+z= 圣马可教堂内部
+e The triangles under the dome of San Marco in Venice carry the four evangelists as if made for them. In fact any dome on arches leaves such corners. In 1979 Gould and Lewontin used them as a warning: many features of living things are by-products of something else.
+e> Not everything has a purpose. Some of it is a corner that was left over and put to use.
+e= Inside San Marco, Venice
+p St Marks Basilica Ceiling 2 (7236759984).jpg
+s keystone,crabs
+
+@crabs life Carcinisation | 蟹化
+t 蟹化 | Carcinisation
+z 至少有五次，演化把别的甲壳动物变成了螃蟹的样子：身体压扁，尾巴收到肚子下面。帝王蟹就不是真正的蟹，它的祖先是寄居蟹。
+z> 走不同的路，也可能走成同一个样子。
+z= 各种各样的蟹
+e At least five times evolution has turned some other crustacean into a crab: body flattened, tail folded under. The king crab is no true crab; its ancestors were hermit crabs.
+e> Different roads can lead to the same shape.
+e= Crabs of all kinds
+p South eastern Pacific species of Petrolisthes, Allopetrolisthes, and Liopetrolisthes (Porcellanidae).jpg
+s spandrel,hermit
+
+@bowerbird life Satin bowerbird | 缎蓝园丁鸟
+t 缎蓝园丁鸟 | Satin bowerbird
+z 雄鸟用树枝搭一条走廊，门口铺满蓝色的东西：羽毛、花瓣，如今多半是瓶盖和吸管。它退后几步看看，再上前挪一挪。年轻的雄鸟要练习好几年。
+z> 审美不是人类发明的。
+z= 雄鸟和它的蓝色收藏
+e The male builds an avenue of twigs and lays blue things before it: feathers, flowers, nowadays mostly bottle caps and straws. He steps back, looks, and moves one. Young males practise for years.
+e> Taste is not a human invention.
+e= A male and his blue collection
+p Satin Bowerbird at Bower 6533.jpg
+s wunderkammer,handicap
+
+@murmuration life Flock (birds) | 鸟群
+t 椋鸟群飞 | Murmuration
+z 成千上万只椋鸟在黄昏里转向如同一体，却没有领队。罗马的研究者用几台相机同时测量，发现每只鸟只留意离自己最近的六七只。
+z> 顾好身边的七个，整片天空就会转弯。
+z= 丹麦黄昏的椋鸟群
+e Thousands of starlings turn at dusk like one body, and none of them leads. Researchers in Rome measured the flocks with several cameras and found that each bird minds only its six or seven nearest neighbours.
+e> Mind the seven beside you, and the whole sky turns.
+e= Starlings at dusk in Denmark
+p Sort sol ved Ørnsø 2007.jpg
+s slime,peloton
+
+@hermit life Vacancy chain | -
+t 空房链 | Vacancy chain
+z 寄居蟹长大了要换壳。一只空的大螺壳被冲上岸，几只蟹会按大小排队：最大的搬进去，后面的依次住进前一只刚空出来的壳。社会学家用同样的模型研究住房和职位。
+z> 添一间大房子，可能让一整队人都住得宽一点。
+z= 寄居蟹
+e A hermit crab outgrows its shell. When a large empty one washes up, several line up by size: the biggest moves in, and each of the others takes the shell just vacated. Sociologists use the same model for houses and jobs.
+e> One big new home can leave a whole line better housed.
+e= A hermit crab
+p Calliactis and Dardanus 001.JPG
+s monobloc,crabs
+
+@pando life Pando (tree) | 潘多樹
+t 潘多 | Pando (tree)
+z 犹他州有一片杨树林，四万七千根树干其实是同一棵树：它们共用一套根，重约六千吨，活了成千上万年。近几十年鹿吃光了嫩芽，新的树干越来越少。
+z> 看上去是一群，其实是一个；看上去还在，其实后继无人。
+z= 潘多所在的山谷
+e A grove of 47,000 aspen trunks in Utah is a single tree: all grow from one root, 6,000 tonnes of it, thousands upon thousands of years old. In recent decades deer have eaten the shoots, and fewer and fewer new trunks come up.
+e> It looks like many and is one; it looks alive and has no young.
+e= The valley of Pando
+p Pando Land Mass Outline.jpg
+s lichen,theseus
+
+@pepperedmoth life Peppered moth evolution | -
+t 桦尺蛾 | The peppered moth
+z 煤烟熏黑了曼彻斯特一带的树干，原本罕见的黑色型几十年里占到九成以上。1956 年《清洁空气法》之后，树皮重新变浅，黑蛾又少了下去。
+z> 自然选择可以快到一个人一辈子就能看完。
+z= 浅色型桦尺蛾
+e When soot had blackened the trees round Manchester, the rare dark form of this moth rose to over nine in ten within decades. After the Clean Air Act of 1956 the bark grew pale again, and the dark ones dwindled.
+e> Natural selection can be quick enough to watch in one lifetime.
+e= The pale form
+p Biston.betularia.7200.jpg
+s dazzle,cod
+
+@serotiny life Serotiny | -
+t 等火的松果 | Serotiny
+z 有些松树的球果被树脂封住，几十年不打开。只有山火的热能把树脂熔化，种子落在刚烧过的土上，那里没有遮挡，也没有对手。若把每一场火都扑灭，它们反而无法更新。
+z> 有一种种子，只在灾难之后发芽。
+z= 被火打开的球果
+e The cones of some pines are sealed with resin and stay shut for decades. Only the heat of a forest fire melts it, and the seeds fall on burnt ground without shade or rivals. Put out every fire and they can't renew themselves.
+e> There are seeds that sprout only after disaster.
+e= A cone opened by fire
+p Pitch pine cones exposed to fire.jpg
+s tardigrade,noblerot
+
+@jeremy life Jeremy (snail) | -
+t 左旋的杰里米 | Jeremy, the left-handed snail
+z 2016 年，有人在伦敦捡到一只壳向左旋的蜗牛，百万分之一的反常，和普通蜗牛连交配都对不上。一所大学替它向全世界征婚，找来两只同样左旋的；结果，那两只先好上了。
+z> 稀有的人终于相遇，也不必按剧本来。
+z= 右旋的普通蜗牛与左旋的它
+e In 2016 somebody in London found a snail coiled to the left, one in a million, unable to mate with ordinary snails. A university appealed to the world and found two more like it. Those two took to each other instead.
+e> When the rare ones meet at last, they needn't follow the script.
+e= A left-coiled garden snail
+p Jeremy the left-coiling snail on top of a right-coiling snail, Theresa.jpg
+s coelacanth,whale52

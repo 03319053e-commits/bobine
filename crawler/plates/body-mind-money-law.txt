@@ -1,0 +1,769 @@
+@semmelweis med Semmelweis reflex | -
+t 塞麦尔维斯反射 | Semmelweis reflex
+z 1847 年，维也纳的产科医生塞麦尔维斯让同事接生前用漂白粉水洗手，产褥热死亡率从一成多降到百分之一二。同事们不高兴：这等于说病人是死在他们手里的。他最后被排挤出维也纳。
+z> 最难接受的证据，是说错在自己的那一种。
+z= 洗手
+e In 1847 Ignaz Semmelweis had the doctors of a Vienna maternity ward wash their hands in chlorinated lime, and deaths from childbed fever fell from over a tenth to one or two in a hundred. His colleagues were offended: it meant that patients had died by their hands. He was edged out of Vienna.
+e> The hardest evidence to accept is the kind that says it was us.
+e= Washing hands
+p OCD handwash.jpg
+s quasicrystal,scurvy
+
+@triage med Triage | 分诊
+t 检伤分类 | Triage
+z 拿破仑的军医拉雷定下规矩：先救谁，只看伤势，不看军衔和国籍。后来的战场和急诊室给伤者挂上不同颜色的牌子，其中一种的意思是：暂时不救。
+z> 规则替人承受了那个没人愿意做的选择。
+z= 拉雷设计的“飞行救护车”
+e Napoleon's surgeon Larrey made it a rule that who is treated first depends on the wound, not on rank or nation. Battlefields and emergency rooms have since tagged the injured in colours, and one of them means: not now.
+e> A rule bears the choice that nobody wants to make.
+e= Larrey's “flying ambulance”
+p Larrey's Flying Ambulance.jpg | 25 50
+s trolley,veil
+
+@nocebo med Nocebo | 反安慰劑
+t 反安慰剂效应 | Nocebo
+z 在双盲试验里，吃糖片的人也会报告副作用，而且恰好是说明书上写着的那几种。被告知“可能会恶心”的人，更容易恶心。
+z> 说出口的担心，会长进身体里。
+z= 药片
+e In blind trials people on sugar pills report side effects as well, and just those listed on the leaflet. Whoever is told that nausea may occur is more likely to feel sick.
+e> A worry spoken aloud can grow into the body.
+e= Pills
+p Four colors of pills.jpg
+s placebobutton,pygmalion
+
+@blindspot med Blind spot (vision) | 盲點 (眼)
+t 盲点 | Blind spot (vision)
+z 视神经穿出眼球的地方没有感光细胞，每只眼睛的视野里都缺着一块。十七世纪的马里奥特把它指出来之前，几乎没有人察觉：大脑一直用周围的样子把缺口补上，也从不告诉你。
+z> 看不见的东西里，最难发现的是“我没看见”。
+z= 眼底照片，亮斑就是视神经穿出的地方
+e Where the optic nerve leaves the eye there is nothing that can see, so each eye has a hole in its view. Hardly anyone had noticed before Mariotte pointed it out in the 17th century: the brain fills the gap with whatever lies around it, and never says so.
+e> Of all we don't see, the hardest to notice is that we don't.
+e= The back of an eye; the bright disc is where the nerve leaves
+p Fundus photograph of normal left eye.jpg
+s gorilla,farside
+
+@smallpox med Smallpox vaccine | 天花疫苗
+t 天花疫苗 | Smallpox vaccine
+z 1796 年，詹纳从挤奶女工手上的牛痘取浆，给园丁八岁的儿子接种。“疫苗”一词的拉丁词根就是“牛”。1980 年，天花成为第一种被人类消灭的传染病，那是冷战两边一起做成的。
+z> 有些胜利没有战场，所以很少有人庆祝。
+z= 天花疫苗与分叉针
+e In 1796 Edward Jenner took matter from a cowpox sore on a milkmaid's hand and gave it to his gardener's son, aged eight. The word vaccine comes from the Latin for cow. In 1980 smallpox became the first human disease to be wiped out, by both sides of the Cold War together.
+e> Some victories have no battlefield, and so are hardly celebrated.
+e= Smallpox vaccine and its forked needle
+p Smallpox vaccine.jpg
+s y2k,lazaretto
+
+@scurvy med Scurvy | 壞血病
+t 坏血病 | Scurvy
+z 1747 年，林德用对照试验证明柑橘能治坏血病，海军拖了四十多年才采纳。后来柠檬换成更便宜的青柠，药效大减，医生便怀疑起整个道理。1912 年，斯科特的南极队里，又有人差点死于坏血病。
+z> 知识得到过一次，不等于一直拥有。
+z= 马奈《柠檬》，1880 年
+e In 1747 James Lind showed by trial that citrus cures scurvy; the navy took more than forty years to act on it. Then lemons were replaced by cheaper limes, which hardly worked, and doctors began to doubt the whole idea. In 1912 one of Scott's men in the Antarctic nearly died of scurvy again.
+e> To have known something once is not to keep it.
+e= Édouard Manet, The Lemon, 1880
+p Édouard Manet - Le citron.jpg | 64 50
+s nixtamal,antikythera
+
+@ironlung med Iron lung | 鐵肺
+t 铁肺 | Iron lung
+z 1952 年，哥本哈根暴发小儿麻痹，铁肺远远不够。医生切开病人的气管，请约一千五百名医学生轮班，用手捏气囊替他们呼吸，一捏就是几个星期。现代的重症监护室由此开始。
+z> 最先进的机器出现之前，先有人伸出了手。
+z= 铁肺
+e In 1952 polio struck Copenhagen, and there were far too few iron lungs. Doctors opened the patients' windpipes, and some 1,500 medical students took turns to breathe for them by squeezing a bag, for weeks. The modern intensive care unit began there.
+e> Before the best machine there was somebody's hand.
+e= An iron lung
+p Iron lung CDC.jpg
+s triage,peloton
+
+@shoefluoro med Shoe-fitting fluoroscope | -
+t 试鞋 X 光机 | Shoe-fitting fluoroscope
+z 从 1920 年代到 1950 年代，欧美鞋店里摆着 X 光机：孩子把脚伸进去，就能看见自己的骨头在新鞋里动。每次都在漏射线，站在旁边的店员一天要受几十回。
+z> 新奇的时候，没有人问它在付出什么。
+z= 试鞋用的 X 光机
+e From the 1920s to the 1950s shoe shops had X-ray machines: children put their feet in and watched their own bones wriggle in new shoes. It leaked every time, and the sales clerk stood beside it all day long.
+e> While a thing is new, nobody asks what it costs.
+e= The machine
+p NMHM ShoeFluorscope.jpg
+s radiumgirls,scheele
+
+@plaguedoctor med Plague doctor | 瘟疫醫生
+t 瘟疫医生 | Plague doctor
+z 十七世纪的瘟疫医生戴着鸟嘴面具，里面塞满香草，为的是挡住“毒气”。理论错了；可是那身打了蜡、从头罩到脚的长袍，也许恰好挡住了跳蚤。
+z> 错的理由，也可能做出对的事。
+z= 1656 年的版画
+e Plague doctors of the 17th century wore a beak stuffed with herbs against poisonous air. The theory was wrong. But the waxed gown that covered them from head to foot may just have kept the fleas off.
+e> The wrong reason can still do the right thing.
+e= An engraving of 1656
+p Paul Fürst, Der Doctor Schnabel von Rom (Holländer version).png | 50 6
+s phlogiston,lazaretto
+
+@lazaretto med Quarantine | 檢疫
+t 四十天 | Quarantine
+z 1377 年，拉古萨（今杜布罗夫尼克）要求来自疫区的船先在岛上停三十天。后来延长到四十天，威尼斯话叫 quaranta，“检疫”一词由此而来。贸易城市最先学会的，是让船先等一等。
+z> 最怕停下来的人，发明了停下来。
+z= 旧日的检疫站
+e In 1377 Ragusa, now Dubrovnik, made ships from places with plague wait thirty days on an island. It grew to forty, quaranta in Italian, and gave us the word. It was a city living by trade that first learned to let the ships wait.
+e> Those who had most to lose by stopping invented stopping.
+e= A former quarantine station
+p Lazareto EntradaPrincipal.jpg
+s plaguedoctor,plimsoll
+
+@hela med HeLa | 海拉细胞
+t 海拉细胞 | HeLa
+z 1951 年，医生取走了一位病人的癌细胞，没有告诉她。她叫海瑞塔·拉克斯，不久后去世；细胞却一直分裂到今天，帮人类做出了脊髓灰质炎疫苗。家人二十多年后才知道，2023 年才得到一笔和解。
+z> 她的一部分走遍了世界，她的名字很晚才跟上。
+z= 电子显微镜下的海拉细胞
+e In 1951 doctors took cancer cells from a patient without telling her. Henrietta Lacks died soon after; her cells have been dividing ever since and helped to make the polio vaccine. Her family learned of it more than twenty years later and got a settlement in 2023.
+e> Part of her went round the world. Her name was slow to follow.
+e= A HeLa cell under the electron microscope
+p HeLa-IV.jpg
+s amen,limulus
+
+@radiumgirls med Radium Girls | 鐳女郎
+t 镭女郎 | Radium Girls
+z 1920 年代，美国女工用含镭的漆给夜光表盘描数字，工头教她们用嘴唇把笔尖抿细，说这东西无害；而工厂里的化学家自己都隔着铅板工作。几位病重的女工告赢了公司，此后工人才有权为职业病索赔。
+z> 知道危险的人，和承担危险的人，常常不是同一批。
+z= 镭漆描的夜光表盘
+e In the 1920s American women painted watch dials with radium. They were taught to point the brush with their lips and told it was harmless, while the firm's chemists worked behind lead. Some of them, already very ill, took the company to court and won workers the right to sue.
+e> Those who know the danger and those who bear it are often not the same people.
+e= A clock face painted with radium
+p Radium Dial.jpg
+s shoefluoro,corerope
+
+@hawthorne mind Hawthorne effect | 霍桑效应
+t 霍桑效应 | Hawthorne effect
+z 1924 年起，研究者在芝加哥的霍桑工厂调亮灯光，产量上升；调暗，产量还是上升。结论广为流传：人被关注时就会变得不同。后来有人重查数据，发现原来的效果远没有那么清楚。
+z> 观察会改变被观察的人，也会改变观察者想看见的东西。
+z= 霍桑工厂，1920 年代
+e From 1924 researchers at the Hawthorne Works near Chicago turned up the lights, and output rose; they turned them down, and it rose again. The moral went everywhere: people change when they are watched. Those who later went over the figures found the effect far less clear.
+e> Watching changes the watched, and also what the watcher wishes to see.
+e= The Hawthorne Works in the 1920s
+p Hawthorne Works aerial view ca 1920 pg 2.jpg
+s panopticon,cleverhans
+
+@gorilla mind Inattentional blindness | 不注意視盲
+t 非注意盲视 | Inattentional blindness
+z 1999 年的一个实验：请人数清录像里传了几次球。大约一半的人没有看见，一个穿大猩猩服装的人从中间走过，还停下来捶了捶胸口。
+z> 看得越认真，漏掉的可能越大。
+z= 西部大猩猩
+e An experiment of 1999: count how often the players in a film pass the ball. About half of those who counted did not see someone in a gorilla suit walk through the middle, stop and beat their chest.
+e> The harder you look, the larger the thing you may miss.
+e= A western gorilla
+p Male gorilla in SF zoo.jpg | 50 25
+s blindspot,survivorship
+
+@foxgrapes mind Cognitive dissonance | 認知失調
+t 认知失调 | Cognitive dissonance
+z 够不到葡萄的狐狸说葡萄是酸的。1954 年，费斯廷格混进一个预言世界末日的小团体；到了那一天，什么也没有发生，信徒却没有散去，反而更卖力地劝人加入。
+z> 事实和信念打架时，先让步的往往是事实。
+z= 狐狸与葡萄
+e The fox who can't reach the grapes calls them sour. In 1954 Leon Festinger joined a small group that expected the end of the world. The day came and nothing happened; far from giving up, the believers set out to win others.
+e> When fact and belief collide, it is often the fact that gives way.
+e= The Fox and the Grapes
+p Chauveau - Fables de La Fontaine - 03-11.png
+s phlogiston,concorde
+
+@zeigarnik mind Zeigarnik effect | 蔡加尼克效应
+t 蔡加尼克效应 | Zeigarnik effect
+z 据说在柏林的一家咖啡馆，心理学家们发现侍者能记住所有没付钱的单子，一结账就忘得干干净净。1927 年，蔡加尼克用实验证明：被打断的任务，比做完的更让人放不下。
+z> 没有结束的事，会一直替自己占着位置。
+z= 维也纳的咖啡馆
+e In a Berlin café, the story goes, psychologists noticed that the waiter knew every order not yet paid for, and forgot it as soon as it was. In 1927 Bluma Zeigarnik showed by experiment that interrupted tasks stay in the mind longer than finished ones.
+e> What has no ending keeps its own seat.
+e= A Viennese coffee house
+p Cafe Braeunerhof Wien 2004.jpg | 62 50
+s printthrough,sagrada
+
+@hedgehog mind Hedgehog's dilemma | 刺猬困境
+t 刺猬困境 | Hedgehog's dilemma
+z 叔本华讲过一个寓言：冬天，一群豪猪挤在一起取暖，互相扎疼，便分开；冷了，又凑近。几番来回，它们找到了一个既不太冷也不太疼的距离。人类管它叫礼貌。
+z> 合适的距离，是一次次扎疼和一次次受冻量出来的。
+z= 两只刺猬
+e Schopenhauer tells of porcupines who huddle on a cold day, prick each other and draw apart, freeze and move closer, until they find the distance at which it is neither too cold nor too painful. Among people, he says, it is called politeness.
+e> The right distance is measured in pricks and shivers.
+e= Two hedgehogs
+p Igelfamilie (4).jpg
+s crownshyness,joint
+
+@uncanny mind Uncanny valley | 恐怖谷理论
+t 恐怖谷 | Uncanny valley
+z 1970 年，机器人学者森政弘猜想：机器越像人，我们越喜欢；可在快要一模一样的地方，好感会突然跌进谷底。他因此建议设计师别追求逼真，不妨向文乐木偶和佛像的手学习。
+z> 差一点点，比差很多更让人不安。
+z= 机关人偶
+e In 1970 the roboticist Masahiro Mori guessed that we like machines the better the more human they look, until just short of perfect likeness our liking drops into a valley. He advised designers not to aim at likeness but to learn from puppets and from the hands of Buddhist statues.
+e> Almost right disturbs us more than plainly wrong.
+e= A mechanical doll
+p KarakuriBritishMuseum.jpg | 50 8
+s bunraku,turk
+
+@crayons mind Overjustification effect | -
+t 过度理由效应 | Overjustification effect
+z 1973 年，研究者找来爱画画的幼儿园孩子，答应一部分人画完发奖状。两周后再看，拿过奖状的孩子自己画画的时间少了一半；没有奖状，或事后意外得到的，照画不误。
+z> 给喜欢的事标上价，它就成了工作。
+z= 蜡笔
+e In 1973 researchers took nursery children who loved to draw and promised some of them a certificate for it. Two weeks later those children drew only half as much of their own accord. The ones who had got nothing, or a surprise, drew as before.
+e> Put a price on what somebody loves, and it turns into work.
+e= Crayons
+p Crayones cera.jpg
+s goodhart,tomsawyer
+
+@facemars mind Pareidolia | 空想性错视
+t 空想性错视 | Pareidolia
+z 1976 年，海盗 1 号在火星上拍到一张“人脸”，书和电影拍了二十多年。2001 年的清晰照片里，那只是一座被侵蚀的山。大脑宁可看错一百次，也不肯漏掉一张脸。
+z> 我们在云里、墙上、星球上，到处找自己。
+z= 1976 年的“火星之脸”
+e In 1976 Viking 1 photographed a face on Mars, and books and films lived on it for a quarter of a century. A sharper picture in 2001 showed a worn hill. The brain would rather be wrong a hundred times than miss a single face.
+e> In clouds, on walls and on planets we go on looking for ourselves.
+e= The face on Mars, 1976
+p Martian face viking.jpg
+s eliza,rorschach
+
+@rorschach mind Rorschach test | 羅夏克墨漬測驗
+t 罗夏墨迹测验 | Rorschach test
+z 1921 年，罗夏出版了十张对折的墨迹图，请人说说看见了什么。一百年来，十张图始终没有换过。它到底能测出什么，争论也没有停过。
+z> 一样的墨迹，各人念出的是自己。
+z= 第一张墨迹图
+e In 1921 Hermann Rorschach published ten folded ink blots and asked people what they saw. In a hundred years the ten have not been changed, and the argument over what they measure has not stopped.
+e> The ink is the same for all; what each reads out is themselves.
+e= The first of the ten
+p Rorschach blot 01.jpg
+s facemars,voynich
+
+@cleverhans mind Clever Hans | 聰明的漢斯
+t 聪明的汉斯 | Clever Hans
+z 1904 年轰动柏林的马会算术：问它三加二，它就用蹄子敲五下。三年后，普丰斯特发现，提问的人自己不知道答案时，马也不会。它读懂的不是数字，是人在答案将近时松下来的脸。
+z> 它不会算术，但它比谁都会看人。
+z= 马的眼睛
+e The horse that amazed Berlin in 1904 could do sums: asked for three and two, it tapped five times. In 1907 Oskar Pfungst found that Hans failed whenever the questioner didn't know the answer either. What he read was not the number but the face that eased as he came near it.
+e> He couldn't count, but nobody was better at reading people.
+e= The eye of a horse
+p Pferdeauge.jpg
+s hawthorne,turk
+
+@pygmalion mind Pygmalion effect | 皮格马利翁效应
+t 皮格马利翁效应 | Pygmalion effect
+z 1960 年代，研究者告诉一所小学的老师，某几个孩子“即将突飞猛进”。名单其实是抽签抽的。一年后，低年级里被点名的孩子智商果然涨得更多。后来的重复实验，效果有大有小。
+z> 别人眼里的你，有时会先于你成真。
+z= 热罗姆《皮格马利翁与伽拉忒亚》
+e In the 1960s researchers told the teachers of a primary school that certain children were about to bloom. The names had been drawn by lot. A year later, in the lowest classes, those children had gained more. Later repeats have found the effect now larger, now smaller.
+e> What others see in you can come true before you do.
+e= Gérôme, Pygmalion and Galatea
+p Pygmalion and Galatea MET DT1969.jpg
+s nocebo,placebobutton
+
+@dunbar mind Dunbar's number | 邓巴数
+t 邓巴数 | Dunbar's number
+z 猴子靠互相梳毛维系交情，脑子越大的种类，群也越大。邓巴照这个比例推到人：约一百五十。新石器时代的村子、罗马的连队、许多公司换掉“大家都认识”那套管法的时候，人数都差不多。
+z> 通讯录可以无限长，惦记的人不能。
+z= 互相梳毛的猕猴
+e Monkeys keep up friendships by grooming, and species with larger brains live in larger groups. Robin Dunbar carried the curve on to people and got about 150: roughly a Neolithic village, a Roman company, or a firm just before it stops working by everybody knowing everybody.
+e> An address book can grow without end. The people you keep in mind can't.
+e= Macaques grooming
+p Indian Macaques grooming.jpg
+s quorum,byzantine
+
+@imprinting mind Imprinting (psychology) | 铭印
+t 印随行为 | Imprinting (psychology)
+z 小雁把出壳后头一个会动的东西当成母亲，洛伦茨就这样当过一群灰雁的妈。后来有人利用这一点，驾着轻型飞机，带领人工养大的雁和鹤飞完它们从没飞过的迁徙路线。
+z> 第一眼认定的方向，能跟一辈子。
+z= 跟着母鸭散步的小鸭
+e Goslings take the first thing that moves for their mother, and Konrad Lorenz was one to a whole brood. Others have since used this to lead hand-reared geese and cranes by light aircraft along migration routes the birds had never flown.
+e> What we first fix our eyes on, we may follow for life.
+e= Ducklings behind their mother
+p Duck & Ducklings Morning Walk.jpg | 38 50
+s cuckoo,antmill
+
+@escalator mind Escalator | 電動扶梯
+t 停住的扶梯 | The broken escalator
+z 踏上一部停着的自动扶梯，明知它不动，身体还是会往前一倾，脚下发飘。实验室里也一样：眼睛和理智都知道，身体照旧为“会动”做好了准备。
+z> 你已经知道了，你的习惯还不知道。
+z= 华沙地铁站里的自动扶梯
+e Step onto an escalator that has stopped and, though you can see it isn't moving, you lurch and feel unsteady. It happens in the laboratory too: the eyes and the mind know, and the body still braces for motion.
+e> You know already; your habit has not been told.
+e= Escalators in the Warsaw metro
+p Metro Centrum Nauki Kopernik Schody-AB.jpg
+s hysteresis,redqueen
+
+@commons money Tragedy of the commons | 公地悲劇
+t 公地悲剧 | Tragedy of the commons
+z 1968 年，哈丁说，人人都能放羊的草场必然会被吃光。奥斯特罗姆去看了真实的草场、渔场和水渠，发现许多村子几百年来把公地管得很好：自己定规矩，自己监督，由轻到重地罚。2009 年，她获诺贝尔奖。
+z> 公地未必是悲剧，没有规矩的公地才是。
+z= 绵羊
+e In 1968 Garrett Hardin wrote that a pasture open to all is bound to be ruined. Elinor Ostrom went and looked at real pastures, fisheries and canals, and found villages that had managed them well for centuries, with their own rules, their own watchmen and penalties that begin small. In 2009 she received a Nobel Prize.
+e> It is not sharing that ends in tragedy but sharing without rules.
+e= Sheep
+p Flock of sheep.jpg
+s cod,subak
+
+@cobra money Perverse incentive | -
+t 眼镜蛇效应 | The cobra effect
+z 传说英国人在德里悬赏打蛇，居民便养起蛇来领赏。有据可查的是 1902 年的河内：殖民当局按老鼠尾巴付钱，街上于是跑着许多没有尾巴的老鼠，留着它们好再生小鼠。
+z> 你为什么付钱，就会得到更多的什么。
+z= 印度眼镜蛇
+e The British in Delhi, so the tale goes, paid for dead cobras, and people began to breed them. In Hanoi in 1902 it is on record: the French paid for rats' tails, and soon there were rats without tails in the streets, let go so that they could have young.
+e> You get more of whatever you pay for.
+e= An Indian cobra
+p Indian Cobra, crop.jpg
+s goodhart,sparrows
+
+@gresham money Gresham's law | 劣幣驅逐良幣
+t 格雷欣法则 | Gresham's law
+z 足值的银币和被剪过边的银币面额一样，你会先花哪一枚？人人都把好的留下，把坏的用出去，市面上就只剩坏的。硬币边上的齿纹，就是为了防人剪边。
+z> 规则说两样东西一样好时，好的那样就会消失。
+z= 1695 年查获的剪币剪刀
+e A full silver coin and a clipped one are both worth a shilling by law. Which will you spend first? Everybody keeps the good and passes on the bad, until only the bad is left. The ridges on the edge of a coin are there to stop the clipping.
+e> When the rules call two things equal, the better one disappears.
+e= Shears for clipping coins, seized in 1695
+p 17th century coin clipping shears.JPG | 10 50
+s lemons,pyx
+
+@firemark money Fire insurance mark | -
+t 道德风险 | Moral hazard
+z 十八世纪的伦敦，投了保的房子墙上钉着保险公司的铅牌，消防队就是保险公司养的。保险业很早发现一件尴尬的事：有了保险，人就没那么怕着火了。
+z> 替人兜底的时候，也买走了他的一部分小心。
+z= 联盟保险公司的火险标志
+e In 18th-century London insured houses carried the company's lead badge on the wall, and it was the insurers who kept the fire brigades. The trade soon learned something awkward: people with insurance are less afraid of fire.
+e> Take on somebody's risk and you buy some of their caution too.
+e= The fire mark of the Alliance insurance company
+p AllianceInsuranceMark.JPG
+s davy,plimsoll
+
+@lemons money The Market for Lemons | 柠檬市场
+t 柠檬市场 | The Market for Lemons
+z 二手车的毛病只有卖家清楚。买家不敢出好车的价，好车便退出市场，剩下的越来越差。阿克洛夫把这写成论文，三家期刊退稿：两家嫌太浅显，一家说，它若是对的，经济学就不一样了。2001 年他获诺贝尔奖。
+z> 说真话的人若无法证明自己，就会和说谎的人一个价。
+z= 火奴鲁鲁的一家旧车场
+e Only the seller knows what is wrong with a used car. Buyers won't pay the price of a good one, so the good ones leave the market and what remains gets worse. George Akerlof's paper was turned down by three journals, twice as trivial, once because, if it were true, economics would be different. It won him a Nobel Prize in 2001.
+e> If honest people can't prove it, they fetch the same price as liars.
+e= A used car lot in Honolulu
+p Lono Avenue Value Center Used Car Lot.JPG
+s gresham,handicap
+
+@brokenwindow money Parable of the broken window | 破窗謬論
+t 破窗谬论 | Parable of the broken window
+z 孩子打碎了面包师的玻璃，围观者安慰说：这下玻璃匠有生意了。1850 年，巴师夏问：那六法郎本来可以买一双鞋，鞋匠失去的生意，谁看见了？
+z> 看得见的好处旁边，总站着一个看不见的人。
+z= 破碎的橱窗
+e A boy breaks the baker's window, and the crowd consoles him: at least the glazier has work. In 1850 Frédéric Bastiat asked: and the six francs that would have bought a pair of shoes? Who sees what the shoemaker has lost?
+e> Beside every gain you can see stands somebody you can't.
+e= A broken window
+p Broken-Window-20130513.jpg
+s survivorship,brokenwindows
+
+@tulip money Tulip mania | 鬱金香狂熱
+t 郁金香狂热 | Tulip mania
+z 1637 年 2 月，荷兰郁金香的合约价格在几天内崩塌。书上说，全国为此倾家荡产；历史学家戈德加翻遍档案，却几乎找不到因此破产的人。悲惨的故事，多半来自当时劝世的小册子。
+z> 泡沫会破，关于泡沫的故事却越吹越大。
+z= 小扬·勃鲁盖尔用猴子讽刺郁金香狂热，约 1640 年
+e In February 1637 contracts for tulip bulbs collapsed in Holland within days. The books say it ruined the country; Anne Goldgar went through the archives and found hardly anybody who went bankrupt. The sad stories come mostly from moral pamphlets of the time.
+e> The bubble burst; the story of the bubble went on growing.
+e= Jan Brueghel the Younger, a satire on tulip mania with monkeys, about 1640
+p Jan Brueghel the Younger, Satire on Tulip Mania, c. 1640.jpg
+s antmill,nauru
+
+@rai money Rai stones | 雅浦島石幣
+t 石币 | Rai stones
+z 雅浦岛的石币有的比人还高，成交时不必搬动，大家记得它现在归谁就行。有一块在运来的路上沉进了海里，仍然算数，因为所有人都同意它在那儿。
+z> 钱从来不是那块石头，是大家共同记得的一笔账。
+z= 雅浦岛的石币
+e Some of the stone coins of Yap are taller than a person. When one changes hands nobody moves it; people just remember whose it is now. One sank at sea on its way to the island and still counts, because everybody agrees that it is there.
+e> Money was never the stone but a debt that everyone remembers.
+e= A stone coin on Yap
+p Yap Stone Money.jpg
+s tally,jiaozi
+
+@tally money Tally stick | 符木
+t 符木 | Tally stick
+z 借了钱，就在木棍上刻痕，再从中间劈开，债主和欠债人各拿一半，谁也改不了。英国财政部用了几百年。1834 年清理旧符木，塞进上议院的炉子里烧，火势失控，烧掉了整座议会大厦。
+z> 销毁旧账的火，不一定只烧旧账。
+z= 中世纪的符木
+e For a loan you cut notches into a stick and split it down the middle: lender and borrower each keep half, and neither can cheat. The English Exchequer did so for centuries. In 1834 the old sticks were burned in the stoves of the House of Lords, and the fire took the whole of Parliament.
+e> A fire lit to get rid of old accounts may not stop at the accounts.
+e= Medieval tally sticks
+p Medieval tally sticks.jpg | 12 50
+s rai,quipu
+
+@baumol money Baumol effect | 鮑莫爾現象
+t 鲍莫尔成本病 | Baumol effect
+z 演奏一首舒伯特的四重奏，今天要的人手和时间，跟 1826 年一样多。织布的效率涨了几百倍，乐手的工资却得跟着涨，不然没人拉琴。所以东西越来越便宜，而上学、看病、听音乐会越来越贵。
+z> 变贵的，往往正是那些没法快进的事。
+z= 施穆策的蚀刻《约阿希姆四重奏》
+e To play a quartet by Schubert takes as many people and minutes today as in 1826. Weaving has become hundreds of times more productive, yet the players' pay must rise too, or nobody will play. So things get cheaper while schools, nursing and concerts get dearer.
+e> What grows dear is often what can't be played any faster.
+e= The Joachim Quartet, etched by Ferdinand Schmutzer
+p Ferdinand Schmutzer Das Joachim-Quartett.jpg
+s ise,loudness
+
+@nauru money Resource curse | 資源詛咒
+t 资源诅咒 | Resource curse
+z 太平洋小岛瑙鲁的地下全是鸟粪变成的磷矿。1970 年代，它的人均收入名列世界前茅；三十年后矿挖完了，投资赔光了，岛的中央只剩一片没法住人的石林。
+z> 脚下的财富挖走之后，脚下就空了。
+z= 瑙鲁被采空的石林
+e The Pacific island of Nauru was made of phosphate, the gift of ages of seabirds. In the 1970s its people were among the richest on Earth. Thirty years later the mines were empty, the investments lost, and the middle of the island was a forest of bare rock where nobody can live.
+e> When the riches under your feet are gone, so is the ground.
+e= Mined-out rock on Nauru
+p The site of secondary mining of Phosphate rock in Nauru, 2007. Photo- Lorrie Graham (10729889683).jpg
+s aral,bloom
+
+@parkinson money Parkinson's Law | 帕金森定律
+t 帕金森定律 | Parkinson's law
+z 1914 到 1928 年，英国海军的主力舰少了三分之二，管理舰队的海军部官员却多了近八成。帕金森由此断定：官员的数目和要做的事没有关系；工作总会膨胀，直到填满能用的时间。
+z> 忙，不能证明有事可做。
+z= 伦敦旧海军部
+e Between 1914 and 1928 the Royal Navy lost two thirds of its capital ships, while the officials at the Admiralty grew by nearly 80 percent. Parkinson concluded that the number of officials has nothing to do with the work, and that work expands to fill the time there is for it.
+e> Being busy is no proof that there is something to do.
+e= The Old Admiralty, London
+p Admiralty office Whitehall 1760 D Cunego.jpg
+s peter,ringelmann
+
+@peter money Peter principle | 彼得原理
+t 彼得原理 | Peter principle
+z 做得好就提拔，再做得好再提拔，直到有一天不称职，于是停在那里。1969 年，劳伦斯·彼得从这条看似合理的规则推出：时间够久，每个职位都会由不胜任的人占着。
+z> 梯子把每个人送到他够不着下一级的地方。
+z= 梯子
+e Do well and you are promoted, do well again and you are promoted again, until one day you do badly and stay. From this sensible rule Laurence Peter concluded in 1969 that in time every post is held by somebody who can't do it.
+e> The ladder takes each of us to where we can't reach the next rung.
+e= A ladder
+p Ladder.webp
+s parkinson,andon
+
+@bullwhip money Bullwhip effect | 长鞭效应
+t 牛鞭效应 | Bullwhip effect
+z 婴儿每天用的尿布差不多一样多，宝洁却发现工厂的订单忽高忽低。顾客多买一点，商店就多订一些，批发商再多订一些，到了工厂已是大起大落。手腕轻轻一抖，鞭梢划过半个房间。
+z> 离源头越远，听到的消息越夸张。
+z= 澳大利亚的牧牛鞭
+e Babies use much the same number of nappies every day, yet Procter & Gamble saw wild swings in the orders at its factories. A shop sells a few more and orders a few more than that, so does the wholesaler, and by the time it reaches the plant it is boom and bust. A flick of the wrist sends the tip across the room.
+e> The further from the source, the louder the news.
+e= An Australian stockwhip
+p Stockwhip.jpg
+s tacoma,sourdough
+
+@winnerscurse money Winner's curse | 贏家的詛咒
+t 赢家诅咒 | Winner's curse
+z 1971 年，几位石油工程师解释了为什么墨西哥湾的油田总是赔钱：地下有多少油，各家只能猜，平均起来猜得还算准，可中标的永远是猜得最高的那一家。
+z> 你赢了，说明所有人都觉得不值这么多。
+z= 萨哈林岛外海的钻井平台
+e In 1971 three oil engineers explained why leases in the Gulf of Mexico kept losing money. Each company can only guess how much oil there is, and on average they guess well. But the lease goes to the one that guessed highest.
+e> You won, so everyone else thought it was worth less.
+e= A platform off Sakhalin
+p LUN-A.jpg
+s concorde,arrow
+
+@concorde money Sunk cost | 沉没成本
+t 协和谬误 | The Concorde fallacy
+z 协和飞机还没造完，英法两国政府就知道它赚不回本钱。可是已经投进去那么多，谁也不愿先喊停。最后只有十四架投入航线。生物学家后来用它的名字，称呼“因为已经付出，所以继续付出”的错误。
+z> 花掉的已经花掉了，它没有投票权。
+z= 协和飞机
+e Long before Concorde was finished both governments knew it would never earn its cost. But so much had been spent that neither wanted to be the one to stop. Fourteen went into service. Biologists later named after it the mistake of going on because one has already paid.
+e> What is spent is spent. It has no vote.
+e= Concorde
+p British Airways Concorde G-BOAC 03.jpg | 28 50
+s whiteelephant,foxgrapes
+
+@scrip money Truck wages | -
+t 公司代金券 | Company scrip
+z 从前的矿镇里，工钱不发现金，发公司自己铸的代币，只能在公司的商店花，价钱也由公司定。住的是公司的房，欠的是公司的账，干得越久，欠得越多。
+z> 只能在一个地方花的钱，是一条很长的链子。
+z= 煤矿公司的代币
+e In the old mining towns wages came not in cash but in the company's own tokens, good only at the company's store and at the company's prices. The house was the company's too, and so was the debt, which grew the longer one worked.
+e> Money that can be spent in only one place is a long chain.
+e= Token of a coal company
+p Peerless Coal Scrip.jpg
+s rai,container
+
+@potlatch money Potlatch | 散财宴
+t 夸富宴 | Potlatch
+z 北美西北岸的酋长设宴，把毯子、独木舟、铜器成堆地送出去，甚至当众毁掉。送得越多，地位越高。加拿大政府看不懂，1885 年立法禁止，直到 1951 年才放开。
+z> 有的地方，富有指的是给得出多少。
+z= 西北海岸的“铜盾”，最贵重的礼物
+e On the north-west coast of America chiefs held feasts at which they gave away blankets, canoes and coppers by the heap, or destroyed them before everybody's eyes. The more given, the higher the name. Canada could make nothing of it and banned it from 1885 to 1951.
+e> In some places being rich means how much you can give.
+e= A “copper”, the most precious of gifts
+p Aboriginal copper.jpg
+s handicap,mandala
+
+@jiaozi money Jiaozi (currency) | 交子
+t 交子 | Jiaozi (currency)
+z 北宋的四川通行铁钱，买一匹绢要背上百斤。商人便把铁钱存进铺子，拿着收据交易。1023 年官府接手，印出世界上最早的官方纸币。后来朝廷缺钱，就多印了一些，再多印一些。
+z> 纸币是信任的发明，也是考验信任的发明。
+z= 北宋的铁钱“祥符元宝”，一枚当十文
+e In Song-dynasty Sichuan money was iron, and a bolt of silk cost a load of it. Merchants left the coins with a shop and traded the receipts. In 1023 the state took over and printed the first official paper money in the world. Later, when it was short, it printed a little more, and then more again.
+e> Paper money is an invention of trust, and a way of testing it.
+e= An iron coin of the Song dynasty, worth ten cash
+p Xiang Fu Yuan Bao - 10 Cash (Iron) - Scott Semans.jpg | 6 50
+s hyperinflation,rai
+
+@hyperinflation money Hyperinflation | 恶性通货膨胀
+t 恶性通货膨胀 | Hyperinflation
+z 1946 年 7 月的匈牙利，物价每十五小时翻一番。工资一天发几次，发到手就得跑去花掉。流通过的最大面额是一万亿亿帕戈，后面跟着二十个零。
+z> 钱最轻的时候，每一张都最烫手。
+z= 1946 年的帕戈纸币
+e In Hungary in July 1946 prices doubled every fifteen hours. Wages were paid several times a day, and people ran to spend them. The largest note in use was for a hundred quintillion pengő: a one with twenty zeros.
+e> When money weighs least, it burns the fingers most.
+e= A pengő note of 1946
+p HUP 100MB 1946 obverse.jpg | 85 50
+s jiaozi,peter
+
+@whiteelephant money White elephant | 白象
+t 白象 | White elephant
+z 传说暹罗国王若厌恶哪位大臣，就赏他一头白象：神圣的动物，不能役使，不能转送，还得好生供养，直到把他吃穷。今天，这个词用来称呼那些造得起、养不起的体育场和机场。
+z> 有的礼物，是一张寄了几十年的账单。
+z= 白象，十九世纪版画
+e The kings of Siam, it is said, gave a white elephant to courtiers they disliked: a sacred beast that could not be put to work or passed on and had to be kept in style until its owner was ruined. The name has since gone to stadiums and airports that somebody could build but nobody can keep.
+e> Some gifts are a bill that goes on arriving for decades.
+e= A white elephant in a 19th-century print
+p Lord White Elephant.jpg
+s concorde,thething
+
+@nilometer money Nilometer | -
+t 尼罗河水位计 | Nilometer
+z 埃及人在神庙边修一口有刻度的井，看尼罗河涨到多高。水位太低是饥荒，太高是洪灾，正好的那几格是丰收。祭司据此预告年成，官府据此定下今年的税。
+z> 会量水的人，也就会量别人能交多少。
+z= 开罗罗达岛的水位计
+e Beside their temples the Egyptians built wells with a scale to see how high the Nile had risen. Too low meant famine, too high meant flood, and the marks between meant plenty. From it priests foretold the harvest, and the state set the year's taxes.
+e> Whoever can measure the water can measure what you are able to pay.
+e= The Nilometer on Roda Island, Cairo
+p Cairo Nilometer 2.jpg
+s dujiangyan,linearb
+
+@subak money Subak (irrigation) | 苏巴克
+t 苏巴克 | Subak (irrigation)
+z 巴厘岛的梯田归各村，水却要从上游一级级流下来。何时放水、何时休耕，千年来由水神庙的祭司召集农民商定。1970 年代，专家要求各家尽量多种几季，结果虫害暴发，只好又请回了神庙。
+z> 看上去是在拜神，其实是在排班。
+z= 巴厘岛的水稻田
+e The rice terraces of Bali belong to villages, but their water comes down step by step from above. For a thousand years priests at the water temples have called the farmers together to settle who floods and who rests his fields. In the 1970s experts told everybody to plant as often as possible. Pests exploded, and the temples were asked back.
+e> It looked like worship; it was also a timetable.
+e= Rice fields in Bali
+p Batukaru1.JPG
+s commons,dujiangyan
+
+@liberumveto law Liberum veto | 自由否決權
+t 自由否决权 | Liberum veto
+z 波兰议会曾有一条规矩：任何一位议员喊一声“我不允许”，整届会议就作废。它本是为了保护少数人，后来邻国只需收买一个人，就能让这个国家什么也决定不了。1795 年，波兰从地图上消失了。
+z> 人人都有的否决权，很快就有了价钱。
+z= 十七世纪的波兰议会
+e In the parliament of Poland any one member could call out "I do not allow it", and the whole session was void. It was meant to protect the few. In time a neighbour needed to bribe only one man to keep the country from deciding anything. In 1795 Poland vanished from the map.
+e> A veto that everybody has soon has a price.
+e= The Polish parliament in the 17th century
+p Polish Sejm under the reign of Sigismund III Vasa (5793484).jpg
+s arrow,ostracism
+
+@gerrymander law Gerrymandering | 傑利蠑螈
+t 格里蝾螈 | Gerrymandering
+z 1812 年，马萨诸塞州长格里签署了新的选区图，其中一块弯弯曲曲，像条蝾螈。报纸给它画上翅膀和爪子，起名“格里蝾螈”。两百年后，画这种图的已经是计算机。
+z> 选民挑选议员之前，议员先挑选了选民。
+z= 1812 年的漫画
+e In 1812 Governor Elbridge Gerry of Massachusetts signed a map of districts, one of which wound about like a salamander. A newspaper gave it wings and claws and called it the Gerry-mander. Two hundred years later such maps are drawn by computer.
+e> Before the voters choose their members, the members have chosen their voters.
+e= The cartoon of 1812
+p The Gerry-Mander Edit.png
+s arrow,simpson
+
+@ostracism law Ostracism | 陶片放逐制
+t 陶片放逐制 | Ostracism
+z 雅典人每年可以投一次票，把一个人送出城十年，不需要罪名。选票是碎陶片，写上名字就行。据说有个不识字的人请阿里斯提德代写“阿里斯提德”，理由是：总听人叫他“公正者”，听烦了。
+z> 被太多人称赞，也是一种危险。
+z= 刻着名字的陶片
+e Once a year the Athenians could vote to send one man away for ten years. No crime was needed; the ballot was a broken pot with a name on it. An illiterate voter, it is told, asked Aristides himself to write "Aristides" for him: he was tired of hearing him called the Just.
+e> To be praised by too many is a danger of its own.
+e= Potsherds with names
+p Ostraka for Ostracism, 5th century BC, Museum of the Ancient Agora, Athens, Greece (13896440260).jpg
+s kleroterion,damnatio
+
+@kleroterion law Kleroterion | 古希臘抽選機
+t 抽签机 | The kleroterion
+z 雅典人认为，选举选出的是有名有钱的人，抽签才是民主。他们把公民的铜牌插进石板的槽里，让黑白小球滚下来，决定哪一排人今天当陪审员。机器让谁也没法作弊。
+z> 有一种公平，是承认谁都可以。
+z= 雅典的抽签机残片
+e To the Athenians elections favoured the rich and well known; democracy meant drawing lots. Citizens' bronze tickets went into slots in a stone, black and white balls ran down a tube, and they decided which rows would sit in court that day. Nobody could rig it.
+e> One kind of fairness is to admit that anybody would do.
+e= Part of a kleroterion, Athens
+p AGMA Kleroterion.jpg
+s arrow,ostracism
+
+@animaltrial law Animal trial | 動物審判
+t 动物审判 | Animal trial
+z 1510 年前后，法国奥坦的老鼠被控吃掉了大麦。辩护律师沙瑟内要求延期，理由充分：路上有猫，被告出庭没有安全保障。中世纪的法庭审过猪、公牛和象鼻虫，都给它们指派了律师。
+z> 荒唐的程序里，藏着一个认真的念头：谁都该有人替他说话。
+z= 审判母猪的情景，十九世纪插图
+e Around 1510 the rats of Autun in France were charged with eating the barley. Their counsel, Bartholomew Chassenée, asked for a delay, and with reason: there were cats on the road, and his clients could not travel in safety. Courts of that age tried pigs, bulls and weevils, and gave them lawyers.
+e> Inside the absurd procedure is a serious thought: everyone needs somebody to speak for them.
+e= The trial of a sow, as drawn in the 19th century
+p Trial of a sow and pigs at Lavegny.png
+s triage,liberumveto
+
+@pyx law Trial of the Pyx | -
+t 皮克斯检验 | Trial of the Pyx
+z 自十三世纪起，英国每年都要把自己铸的硬币送上“法庭”：由金匠组成的陪审团称重、化验，再宣布造币厂有没有偷工减料。牛顿当厂长时，也受过这样的审。
+z> 连造钱的人也要受审，钱才有人信。
+z= 皮克斯检验
+e Since the 13th century England has put its own coins on trial each year. A jury of goldsmiths weighs and assays them and declares whether the Mint has cheated. Isaac Newton, as Master of the Mint, was tried like the others.
+e> Money is trusted because those who make it can be put on trial.
+e= The trial in session
+p The Livery Hall at Goldsmiths' Hall-3269860504.jpg
+s gresham,kleroterion
+
+@sanctuary law Sanctuary | 聖所
+t 庇护所 | Sanctuary
+z 中世纪的英格兰，被追捕的人只要抓住达勒姆大教堂的门环，就能得到三十七天的庇护，足够他求得宽恕，或是安排离开这个国家。门边的小屋里，日夜有修士守着，听有没有人敲门。
+z> 法律最早的仁慈，是给人一点时间。
+z= 伯切特《庇护》，1867 年
+e In medieval England a hunted man who took hold of the knocker at Durham Cathedral was safe for 37 days, enough to be reconciled with his enemies or to leave the country. Monks watched in a room over the door by day and night, listening for a knock.
+e> The first mercy of the law was a little time.
+e= Richard Burchett, Sanctuary, 1867
+p Richard Burchett - Sanctuary (1867) contrasted.jpg
+s nansen,xenia
+
+@brokenwindows law Broken windows theory | 破窗效应
+t 破窗理论 | Broken windows theory
+z 1982 年的一篇文章说：一扇破窗没人修，很快就会有第二扇。纽约据此严查逃票和涂鸦，犯罪率大降；可是没有这么做的城市，犯罪率也在降。争论到今天还没有完。
+z> 它看上去像原因，也可能只是和原因一起来的。
+z= 满是破窗的厂房
+e An article of 1982 said that where one broken window is left unmended, others will follow. New York went after fare dodgers and graffiti, and crime fell steeply. It also fell in cities that had done nothing of the kind. The argument is not over.
+e> It looks like the cause. It may only have come along with it.
+e= A factory full of broken windows
+p Stelhi Silk Mill Lanco broken windows.JPG
+s brokenwindow,wolves
+
+@pierre law Streisand effect | 史翠珊效应
+t 史翠珊效应 | Streisand effect
+z 2013 年，法国情报部门找来一位维基百科志愿者，要他当场删掉一篇介绍某座军用电台的条目。条目很快被重写，几天之内译成十几种语言，成了当周法文版最热门的一篇。
+z> 捂住的动作，往往比被捂住的东西响。
+z= 皮埃尔山顶的军用电台
+e In 2013 French intelligence summoned a volunteer of Wikipedia and had him delete an article about a military radio station. It was soon rewritten, translated into more than a dozen languages within days, and became the most read page of the French edition.
+e> The hand over the mouth is often louder than the word.
+e= The station at Pierre-sur-Haute
+p Base militaire de Pierre-sur-Haute.jpg
+s index,samizdat
+
+@samizdat law Samizdat | 自費出版 (蘇聯)
+t 自己出版 | Samizdat
+z 在苏联，禁书是用打字机抄出来的：一次垫上几层复写纸，读过的人再抄几份往下传。字迹越到后面越淡，可是愿意熬夜抄一本书的人，比印刷厂更可靠。
+z> 一本书有多少人愿意手抄，比印数更说明问题。
+z= 地下出版物
+e In the Soviet Union forbidden books were copied on the typewriter, several carbons at a time, and each reader typed a few more. The letters grew fainter with every copy, but people who will sit up all night to type a book are better than a printing works.
+e> How many would copy it by hand says more than the size of the print run.
+e= Samizdat
+p Russian samizdat and photo negatives of unofficial literature in the USSR.jpg
+s bones,index
+
+@nansen law Nansen passport | 南森护照
+t 南森护照 | Nansen passport
+z 1922 年，极地探险家南森为没有国籍的难民设计了一种证件，五十多个国家承认它。约四十五万人靠它活动，其中有斯特拉文斯基、夏加尔和纳博科夫。
+z> 没有国家的人，需要的第一样东西是一张纸。
+z= 南森护照样本
+e In 1922 the polar explorer Fridtjof Nansen devised a paper for refugees whom no country claimed, and more than fifty states came to recognise it. Some 450,000 people travelled on it, Stravinsky, Chagall and Nabokov among them.
+e> The first thing that people without a country need is a piece of paper.
+e= Specimen of a Nansen passport
+p No-nb bldsa 6e001.jpg | 50 14
+s sanctuary,deadwater
+
+@dmz law Korean Demilitarized Zone | 朝韩非军事区
+t 朝韩非军事区 | Korean Demilitarized Zone
+z 1953 年停火后，朝鲜半岛中间留下一条宽四公里的地带，布满地雷，几乎没有人进去。七十年来，那里成了丹顶鹤过冬的地方，还住着黑熊和麝。
+z> 人类最不和平的地方，对鹤来说最太平。
+z= 丹顶鹤
+e The ceasefire of 1953 left a strip four kilometres wide across Korea, sown with mines, where hardly anybody goes. In seventy years it has become a winter home of red-crowned cranes, and black bears and musk deer live there.
+e> The least peaceful place for people is the safest for cranes.
+e= Red-crowned cranes
+p Grus japonensis -Hokkaido, Japan -several-8 (1).jpg
+s zonerouge,birtawil
+
+@baarle law Baarle-Nassau | 巴勒拿骚
+t 巴勒-拿骚 | Baarle-Nassau
+z 荷兰的这座小镇里散布着二十二块比利时飞地，国界穿过街道、商店和客厅。房子归哪国，看大门开在哪一边。从前荷兰餐馆打烊得早，客人便起身挪到比利时那一头的桌子。
+z> 国界是认真的，只是有时候画在餐桌中间。
+z= 穿过巴勒街道的国界
+e Twenty-two pieces of Belgium lie scattered through this Dutch town, and the border runs through streets, shops and living rooms. A house belongs to the country its front door opens on. When Dutch restaurants had to close earlier, guests simply moved to the tables on the Belgian side.
+e> Borders are a serious matter. Some of them run down the middle of the table.
+e= The border in a street in Baarle
+p Baarle-Nassau frontière café.jpg
+s birtawil,dateline
+
+@birtawil law Bir Tawil | 比尔泰维勒
+t 比尔泰维勒 | Bir Tawil
+z 埃及和苏丹之间有一块两千平方公里的沙漠，双方都说是对方的。谁认领它，就等于承认另一条国界，从而放弃旁边那块更大、还靠海的土地。
+z> 没有人要的地方，也是争出来的。
+z= 太空中看见的努比亚沙漠
+e Between Egypt and Sudan lie 2,000 square kilometres of desert that each country says belong to the other. To claim them would mean accepting a different border, and so giving up a larger piece next door that has a coast.
+e> Even land that nobody wants is the result of a quarrel.
+e= The Nubian Desert from space
+p Nubian Desert NASA.jpg
+s dmz,coastline
+
+@sparrows law Four Pests campaign | 除四害
+t 除四害 | Four Pests campaign
+z 1958 年，麻雀因为吃粮被列为“四害”之一，城里乡下一齐敲锣，不让它们落地。后来人们发现，它们吃得更多的是虫子。1960 年，名单上的麻雀换成了臭虫，而蝗虫已经来了。
+z> 删掉一个角色之前，先看完整出戏。
+z= 麻雀
+e In 1958 China put sparrows on a list of four pests, because they eat grain, and town and country beat gongs so that they could not land. They turned out to eat still more insects. In 1960 the sparrow was replaced on the list by the bedbug, but the locusts had come.
+e> See the whole play before you strike out a part.
+e= A tree sparrow
+p Tree-Sparrow-2009-16-02.jpg
+s cobra,seastar
+
+@sumptuary law Sumptuary law | -
+t 禁奢令 | Sumptuary law
+z 历史上许多政府规定过谁能穿丝绸、镶几道花边。江户的富商不许外露，就把最贵的料子缝在素袍的里子上，只有掀起衣角才看得见。不张扬的讲究，由此成了一种更高的趣味。
+z> 禁令挡不住炫耀，只会教它变得更聪明。
+z= 禁花边令之后的法国贵族，1633 年
+e Many governments have laid down who may wear silk and how much lace. The rich merchants of Edo, forbidden to show it, had the dearest cloth sewn inside a plain robe, to be glimpsed when a hem was lifted. Quiet luxury became the finer taste.
+e> A ban doesn't stop people showing off; it teaches them to do it better.
+e= A French courtier after the edict against lace, 1633
+p Bosse Edict 1633.jpg | 50 5
+s tyrian,bones
+
+@exam law Imperial examination | 科举
+t 科举 | Imperial examination
+z 科举办了约一千三百年。为了不让考官认人，宋代起，考生的名字要糊上，答卷还由专人用红笔重抄一遍，再送去评阅。许多人考到白发，考的是同一套书。
+z> 为了公平，连笔迹都抹掉；代价是，人也只剩下了答案。
+z= 殿试
+e China chose its officials by examination for some 1,300 years. So that no examiner could favour anyone, from the Song dynasty on names were pasted over and clerks copied every answer out in red before it was marked. Many sat it until their hair was white, always on the same books.
+e> For fairness even the handwriting was wiped out. What was left of the person was the answer.
+e= An examination at the palace
+p Ming-Beamtenprüfungen1.jpg
+s kleroterion,goodhart
+
+@overton law Overton window | 奥弗顿之窗
+t 奥弗顿之窗 | Overton window
+z 奥弗顿说，政治人物能提的主张，只限于公众眼下觉得“说得过去”的那一段。想让某个主张被接受，不必去说服政治人物，而要去挪动这扇窗，有时是靠先提一个更出格的。
+z> 听上去变得合理的，不一定是道理，可能是窗子挪了。
+z= 丹麦的一扇窗
+e Joseph Overton held that politicians can only propose what the public, just now, finds sayable. To get an idea accepted you need not persuade them; you have to move the window, sometimes by first putting forward something wilder.
+e> What has come to sound reasonable may not be better argued. The window may have moved.
+e= A window in Denmark
+p Danish window.jpg
+s cod,brokenwindows
+
+@shibboleth law Shibboleth | 示播列
+t 示播列 | Shibboleth
+z 《士师记》里，得胜的一方守住渡口，让过河的人说“示播列”（谷穗）。发不出“示”音的就是敌人，当场被杀。今天，它指一切用口音、用词和规矩来分辨自己人的办法。
+z> 每个圈子的门口，都有一个别人念不准的词。
+z= 谷穗
+e In the Book of Judges the victors hold the fords and make everyone who crosses say shibboleth, an ear of grain. Those who can't say "sh" are the enemy and die on the spot. The word now stands for every accent, phrase or custom by which people tell their own kind.
+e> At the door of every circle is a word that others can't pronounce.
+e= Ears of grain
+p BarleyEars.JPG
+s endian,taboo
+
+@index law Index Librorum Prohibitorum | 禁書目錄
+t 禁书目录 | Index Librorum Prohibitorum
+z 从 1559 年到 1966 年，教廷不断更新一份禁书目录，哥白尼、伽利略、康德、雨果都在上面。对印刷商来说，它也是一份现成的广告，新教国家的书商照着它进货。
+z> 想知道什么值得读，看看禁单。
+z= 1564 年的《禁书目录》
+e From 1559 to 1966 the Church kept a list of forbidden books, with Copernicus, Galileo, Kant and Victor Hugo on it. For printers it was a ready-made advertisement, and booksellers in Protestant countries stocked their shelves by it.
+e> To find out what is worth reading, look at the list of what is banned.
+e= The Index of 1564
+p Index Librorum Prohibitorum 1.jpg
+s pierre,samizdat
+
+@panopticon law Panopticon | 圆形监狱
+t 圆形监狱 | Panopticon
+z 1791 年，边沁设计了一座环形监狱：中间一座塔楼，看得见每间牢房，囚犯却看不见塔里有没有人。于是有没有人都一样。二十世纪，古巴真的照着样子造了几座。
+z> 最省力的看守，是让人自己看守自己。
+z= 古巴的模范监狱
+e In 1791 Jeremy Bentham designed a ring of cells round a tower from which each could be seen, while the prisoners could never tell whether anyone was in it. So it made no difference. Cuba built some of the kind in the 20th century.
+e> The cheapest guard is the one people keep over themselves.
+e= The Presidio Modelo in Cuba
+p Presidio Modelo.JPG
+s hawthorne,deadman

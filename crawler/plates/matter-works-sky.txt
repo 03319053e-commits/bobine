@@ -1,0 +1,527 @@
+@bz chem Belousov–Zhabotinsky reaction | B-Z反应
+t 别洛乌索夫—扎博京斯基反应 | Belousov–Zhabotinsky reaction
+z 1951 年，别洛乌索夫配出一种溶液，颜色来回变换，像在呼吸。期刊退稿说这不可能：化学反应只会走向平静。他从此不再投稿。1980 年列宁奖颁给这项发现时，他已去世十年。
+z> 最早看见的人，往往只多得到一封退稿信。
+z= 反应中扩散的波纹
+e In 1951 Boris Belousov mixed a solution whose colour swung back and forth as if it breathed. Journals turned him down: reactions run down to rest, they do not oscillate. He gave up publishing. The Lenin Prize came in 1980, ten years after his death.
+e> Whoever sees it first may get nothing for it but a letter of rejection.
+e= Waves spreading in the reaction
+p Belousov Zhabotinsky reaction (3572095252).jpg
+s fairycircle,quasicrystal
+
+@anode chem Galvanic anode | -
+t 牺牲阳极 | Sacrificial anode
+z 钢船的水下部分装着几块锌。锌比铁更容易被腐蚀，于是海水先吃锌，船壳就保住了。赶在锌块烂光之前换上新的，船可以开几十年。
+z> 有些东西完好，是因为旁边有别的东西在替它坏掉。
+z= 船壳上被蚀去大半的锌块
+e Lumps of zinc are fixed to a steel hull below the waterline. Zinc corrodes more readily than iron, so the sea eats the zinc first. Replace it before it is gone and the ship sails on for decades.
+e> Some things stay whole because something beside them is going to pieces for them.
+e= A zinc anode on a hull, half eaten away
+p Sacrificial anode.jpg
+s canary,scapegoat
+
+@damascus chem Damascus steel | 大馬士革鋼
+t 大马士革钢 | Damascus steel
+z 刀身上有流水般的花纹，锋利而坚韧。它为什么失传？一种解释是：印度来的钢料里碰巧含有微量的钒，那处矿用完之后，手艺仍在的工匠也打不出同样的刀了。
+z> 一门手艺，可能靠着连匠人自己也不知道的东西。
+z= 印度弯刀，乌兹钢的刀身，十七至十八世纪
+e The blades carried a pattern like running water and kept their edge. One explanation for their loss: the Indian steel happened to contain a trace of vanadium, and when that ore ran out, smiths with all the old skill could no longer make them.
+e> A craft may rest on something that even its masters don't know about.
+e= An Indian sabre with a blade of wootz steel, 17th or 18th century
+p South Indian Wootz Steel Sword.jpg | 92 50
+s strad,antikythera
+
+@concrete chem Roman concrete | 羅馬混凝土
+t 罗马混凝土 | Roman concrete
+z 万神殿的穹顶里没有一根钢筋，却立了一千九百年。2023 年有研究重新看待材料里那些白色石灰颗粒，它们一直被当作没拌匀的证据：水渗进裂缝时，颗粒溶解、结晶，把裂缝补上了。
+z> 耐久的秘密，藏在看上去像瑕疵的地方。
+z= 罗马万神殿
+e The dome of the Pantheon has stood for 1,900 years without a bar of steel. A study in 2023 looked again at the white lumps of lime in such concrete, long put down to poor mixing: when water enters a crack they dissolve and seal it.
+e> The secret of lasting was in what looked like a flaw.
+e= The Pantheon, Rome
+p Rome-Pantheon-Interieur1.jpg
+s kintsugi,dougong
+
+@haber chem Haber–Bosch process | 哈柏法
+t 哈伯法 | Haber process
+z 1909 年，哈伯让空气中的氮变成了氨。做成化肥，它养活着今天将近一半的人；做成炸药，它让德国把第一次世界大战打了下去。哈伯自己还主持过毒气战。
+z> 同一条管道，一头接着麦田，一头接着战壕。
+z= 高压合成氨的反应塔
+e In 1909 Fritz Haber turned nitrogen from the air into ammonia. As fertiliser it feeds nearly half of all people alive; as explosive it kept Germany fighting through the First World War. Haber himself directed the use of poison gas.
+e> One pipe, with wheat fields at one end and trenches at the other.
+e= A reactor for ammonia under high pressure
+p Ammoniak Reaktor BASF.jpg
+s bloom,caltrop
+
+@mauve chem Mauveine | 苯胺紫
+t 苯胺紫 | Mauveine
+z 1856 年，18 岁的珀金想合成治疟疾的奎宁，烧瓶里却只剩一团黑泥。他用酒精去洗，洗出了紫色。几年之内，从前只有富人穿得起的颜色满街都是，化学工业也由此开始。
+z> 失败有时只是答了另一道题。
+z= 1877 年《笨拙》杂志的漫画，讽刺苯胺染料热
+e In 1856 William Perkin, aged 18, tried to make quinine against malaria and got black sludge. Cleaning the flask with alcohol, he found purple. Within a few years a colour for the rich was all over the streets, and the chemical industry had begun.
+e> A failure is sometimes the answer to another question.
+e= Punch on the craze for aniline dyes, 1877
+p The craze for aniline dyes.jpg
+s prussian,tyrian
+
+@scheele chem Scheele's green | 謝勒綠
+t 舍勒绿 | Scheele's green
+z 十九世纪最时髦的绿色里有砷。壁纸、舞裙、假花、糖果都用它，最先病倒的是做假花的女工。英国始终没有立法禁止，最后是顾客不买了。
+z> 漂亮的东西害人，总是先害做它的人。
+z= 克斯廷《绣花女》：一间贴着绿墙纸的屋子
+e The most fashionable green of the 19th century contained arsenic. It coloured wallpaper, ball gowns, paper flowers and sweets, and the girls who made the flowers fell ill first. Britain never banned it; in the end customers stopped buying.
+e> When something beautiful does harm, it begins with those who make it.
+e= Georg Friedrich Kersting, The Embroiderer: a room papered in green
+p Kersting - Die Stickerin - 3. Fassung.jpg
+s radiumgirls,leaded
+
+@prussian chem Prussian blue | 普鲁士蓝
+t 普鲁士蓝 | Prussian blue
+z 1706 年前后，柏林一位颜料匠想做红色，用了沾过动物血的碱，却得到一种深蓝。它画出了北斋的浪，印出了工程师的蓝图。如今它还是一种药，能把放射性的铯带出人体。
+z> 一次做坏了的红，后来救了人。
+z= 普鲁士蓝颜料
+e Around 1706 a colour maker in Berlin wanted red, used potash tainted with blood, and got a deep blue. It painted Hokusai's wave and printed the engineers' blueprints. Today it is also a medicine that carries radioactive caesium out of the body.
+e> A red that went wrong has since saved lives.
+e= Prussian blue
+p Pigment Berliner Blau.JPG
+s cyanotype,greatwave
+
+@tyrian chem Tyrian purple | 骨螺紫
+t 泰尔紫 | Tyrian purple
+z 一万两千只骨螺，才能提炼出不到一克半的染料。罗马皇帝用法律规定谁能穿它。1453 年君士坦丁堡陷落后，配方失传，只剩下古作坊旁边的贝壳山。
+z> 贵的从来不是颜色，而是别人不许用。
+z= 染料骨螺
+e Twelve thousand sea snails give less than a gram and a half of dye. Roman emperors made it law who could wear it. After Constantinople fell in 1453 the recipe was lost; the hills of shells beside the old workshops remain.
+e> It was never the colour that was dear, but that others were forbidden it.
+e= The purple dye murex
+p Brandhorn Bolinus brandaris.jpg
+s sumptuary,mauve
+
+@leaded chem Tetraethyllead | 四乙基鉛
+t 含铅汽油 | Leaded petrol
+z 1920 年代，通用汽车往汽油里加铅，防止发动机爆震。工人中毒身亡，广告里只写“乙基”，不提铅。帕特森在测定地球年龄时发现，铅污染无处不在，从此和这个行业斗了几十年。
+z> 名字里省掉的那个字，往往最要紧。
+z= 加油机上的“乙基”标牌
+e In the 1920s General Motors added lead to petrol to stop engines knocking. Workers died of it; the advertisements said "Ethyl" and left out the lead. Clair Patterson, while measuring the age of the Earth, found lead everywhere, and fought the industry for decades.
+e> The word left out of a name is often the one that matters.
+e= "Ethyl" on a petrol pump
+p EthylCorporationSign.jpg
+s scheele,icecore
+
+@phlogiston chem Phlogiston theory | 燃素说
+t 燃素说 | Phlogiston theory
+z 十八世纪的化学家相信，东西能烧，是因为含有“燃素”，燃烧就是把它放走。这个理论解释了不少现象，还带来了新发现：普里斯特利找到氧气时，管它叫“脱燃素空气”。
+z> 错的理论，也能把人领到对的地方。
+z= 赖特《气泵里的鸟实验》，1768 年
+e Chemists of the 18th century held that things burn because they contain phlogiston and give it off. The theory explained a good deal and led to discoveries: when Priestley found oxygen he called it dephlogisticated air.
+e> A wrong theory can lead you to the right place.
+e= Joseph Wright, An Experiment on a Bird in the Air Pump, 1768
+p An Experiment on a Bird in an Air Pump by Joseph Wright of Derby, 1768.jpg
+s michelson,cargocult
+
+@aerogel chem Aerogel | 气凝胶
+t 气凝胶 | Aerogel
+z 1931 年，基斯特勒和同事打赌，看谁能抽走果冻里的液体而不让它塌掉。他得到一种几乎全是空气的固体，人称“冻住的烟”。后来，星尘号探测器用它接住了彗星的尘埃。
+z> 几乎什么都没有的东西，接得住最快的东西。
+z= 气凝胶
+e In 1931 Samuel Kistler bet a colleague that he could take the liquid out of a jelly without it collapsing. The result was a solid made almost entirely of air, nicknamed frozen smoke. The Stardust probe caught the dust of a comet in it.
+e> Almost nothing can stop something very fast.
+e= Aerogel
+p Aerogel hand.jpg
+s zero,anechoic
+
+@aluminium chem Washington Monument | 華盛頓紀念碑
+t 纪念碑的铝尖 | The aluminium tip
+z 1884 年华盛顿纪念碑封顶，塔尖选用了一种和白银一样贵的金属，还先在蒂芙尼店里展出过：铝。两年后电解法问世，铝价一路跌到可以做汽水罐。
+z> 珍贵，多半是一时的难得。
+z= 1884 年 12 月，塔顶安放铝尖
+e When the Washington Monument was finished in 1884 its tip was cast in a metal as dear as silver, after a show at Tiffany's: aluminium. Two years later came electrolysis, and the price fell until cans were made of it.
+e> Precious mostly means hard to get just now.
+e= Setting the tip, December 1884
+p Washington Monument - Setting the capstone - Harper's Weekly.png
+s tyrian,truffle
+
+@swisscheese eng Swiss cheese model | 瑞士奶酪理论
+t 瑞士奶酪模型 | Swiss cheese model
+z 里森把一道道防线比作奶酪片：每一片都有孔，孔的位置还会移动，平时彼此挡住。事故，就是所有的孔恰好连成一线的那一刻。
+z> 找到最后犯错的那个人，只是找到最后一个孔。
+z= 埃曼塔尔奶酪
+e James Reason pictured safety as slices of cheese: each layer has holes, the holes move about, and one slice covers for another. An accident is the moment when all the holes line up.
+e> Finding the last person who erred is finding only the last hole.
+e= Emmental
+p Emmentaler Premier Cru.jpg
+s normalaccident,gimli
+
+@normalaccident eng Normal Accidents | -
+t 正常事故 | Normal accidents
+z 1979 年，一个卡住的阀门和一盏误导人的指示灯，让三里岛的反应堆部分熔毁。社会学家佩罗认为，这怪不到谁特别粗心：系统既复杂又环环相扣，小毛病迟早会凑到一起。
+z> 在有些系统里，意外就是正常产物。
+z= 三里岛核电站
+e In 1979 a stuck valve and a misleading lamp led to a partial meltdown at Three Mile Island. The sociologist Charles Perrow saw no exceptional carelessness in it: where a system is both complex and tightly linked, small faults will sooner or later combine.
+e> In some systems the accident is a regular product.
+e= Three Mile Island
+p Three Mile Island Nuclear Generating Station (51142893665).jpg
+s swisscheese,avalanche
+
+@deadman eng Dead man's switch | 失能开关
+t 失能开关 | Dead man's switch
+z 火车司机必须一直按着手柄，一松手，列车就自己刹住。它做了最坏的打算：人会睡着，会倒下。后来有人把它搬到网上：如果我不再按时登录，就把这份文件公开。
+z> 它等的不是你做什么，而是你停下来。
+z= 叉车上的失能开关
+e A train driver has to keep a handle pressed; let go, and the train brakes by itself. The device assumes the worst: people fall asleep, people collapse. Others have taken it online: if I stop logging in, publish this file.
+e> It waits not for what you do but for you to stop.
+e= A dead man's switch on a lift truck
+p Dodemansknop Linde.jpg
+s canary,petrov
+
+@keystone eng Keystone (architecture) | 拱顶石
+t 拱顶石 | Keystone (architecture)
+z 拱在合龙之前站不住，要靠木架撑着。最后一块石头嵌进去，两边互相顶住，木架才能拆。其实它受的力并不比别的石头大，只是来得最晚。
+z> 被叫作“关键”的那一块，靠的是其余每一块。
+z= 石拱
+e Until it is closed an arch cannot stand and leans on a wooden frame. When the last stone goes in, the two sides hold each other up and the frame can go. That stone bears no more than the others; it only comes last.
+e> The one we call the key depends on all the rest.
+e= A stone arch
+p St Louis Gateway Arch.jpg
+s seastar,dougong
+
+@joint eng Expansion joint | 伸缩缝
+t 伸缩缝 | Expansion joint
+z 桥面隔一段就要留一道缝。夏天，钢和混凝土都会变长，没有这点空隙，它们会互相顶碎。一公里长的钢梁，冬夏能差出半米以上。
+z> 想长久地连在一起，就得给彼此留出伸展的余地。
+z= 桥面上的伸缩缝
+e A bridge needs gaps. In summer steel and concrete grow, and without room they would crush each other. Over a kilometre of steel the difference between winter and summer is more than half a metre.
+e> To stay joined for long, leave each side room to move.
+e= An expansion joint in a bridge
+p BridgeExpansionJoint.jpg
+s hedgehog,crownshyness
+
+@damper eng Tuned mass damper | -
+t 调谐质量阻尼器 | Tuned mass damper
+z 台北 101 的高层之间，吊着一颗 660 吨的钢球。风把楼推向一边，球就慢半拍荡向另一边，最多能抵掉四成摇晃。
+z> 高处的稳，靠的是一颗唱反调的心。
+z= 台北 101 里的钢球
+e High up inside Taipei 101 hangs a steel ball of 660 tonnes. When the wind pushes the tower one way the ball lags behind and swings the other, taking away up to 40 percent of the sway.
+e> What keeps the heights steady is a heart that leans the other way.
+e= The steel ball inside Taipei 101
+p Tuned mass damper - Taipei 101 - Wikimania 2007 0224.jpg
+s tacoma,wolves
+
+@canary eng Sentinel species | -
+t 煤矿里的金丝雀 | The canary in the coal mine
+z 金丝雀对一氧化碳比人敏感得多，英国矿工带它下井，直到 1986 年。有的笼子上装着小氧气瓶：鸟一倒下就关上门、打开阀，把它救回来。
+z> 先倒下的那个，是在替大家报信。别忘了救它。
+z= 1928 年，美国矿井里试毒气用的金丝雀
+e Canaries feel carbon monoxide long before people do, and British miners took them underground until 1986. Some cages carried a small oxygen cylinder: when the bird dropped, you shut the door, opened the valve and brought it round.
+e> The first to fall is warning the rest. Remember to revive it.
+e= A canary for testing the air of an American mine, 1928
+p Canary coal mine.jpg
+s davy,anode
+
+@davy eng Davy lamp | 戴维灯
+t 戴维灯 | Davy lamp
+z 1815 年，戴维用细网罩住火焰，矿灯便不再引爆瓦斯。矿主随即把人派进从前不敢开采的矿层，网又会破损、烧红，事故反而多了。
+z> 更安全的工具，很容易被拿去换更大的冒险。
+z= 戴维灯
+e In 1815 Humphry Davy put fine gauze round a flame, and lamps no longer set off firedamp. Owners sent men into seams that had been too dangerous to enter, the gauze broke or glowed red, and accidents increased.
+e> A safer tool is easily traded for a bigger risk.
+e= Davy lamps
+p Davy's first safety lantern, 1815, and early wire gauge safety lamp, Science Museum, South Kensington, Acme Newspictures, c. December 1929, from the Digital Commonwealth - 1 22 10 001309 0004 A.jpg
+s jevons,canary
+
+@jevons eng Jevons paradox | 杰文斯悖论
+t 杰文斯悖论 | Jevons paradox
+z 1865 年，杰文斯注意到：瓦特的蒸汽机更省煤之后，英国烧的煤反而更多了，因为便宜的动力人人都想用。
+z> 省下来的，总会找到新的花法。
+z= 瓦特式蒸汽机
+e In 1865 William Stanley Jevons noticed that after Watt's engine had learned to use less coal, Britain burned more of it: cheap power found new uses everywhere.
+e> What is saved finds new ways to be spent.
+e= An engine of Watt's design
+p Maquina vapor Watt ETSIIM.jpg
+s braess,davy
+
+@centennial eng Centennial Light | 百年燈泡
+t 百年灯泡 | Centennial Light
+z 加州利弗莫尔的消防站里，一只灯泡从 1901 年亮到现在。1924 年，几家大厂组成太阳神卡特尔，约定灯泡寿命一律为一千小时，造得更耐用的会员要交罚款。
+z> 东西坏得快，有时是开会定下来的。
+z= 1901 年亮到现在的灯泡
+e A bulb in the fire station of Livermore, California, has been burning since 1901. In 1924 the big makers formed the Phoebus cartel and agreed on a life of a thousand hours; members whose bulbs lasted longer paid a fine.
+e> That things break so soon was sometimes decided at a meeting.
+e= Burning since 1901
+p Livermore Centennial Light Bulb.jpg | 50 62
+s lemons,monobloc
+
+@qwerty eng QWERTY | QWERTY鍵盤
+t QWERTY 键盘 | QWERTY
+z 键盘上的字母次序，是 1870 年代的打字机留下的。为什么这样排，说法不一：怕字杆相撞，或是照顾电报员。那套机械早已不在，可是学会的人太多，就再也改不动了。
+z> 一个习惯一旦人人都有，就成了法律。
+z= 肖尔斯与格利登打字机
+e The order of letters on your keyboard comes from typewriters of the 1870s. Why it looks like that is disputed: to keep the type bars from clashing, or to suit telegraph operators. The mechanism is gone, but too many people had learned it.
+e> A habit shared by everybody becomes a law.
+e= The Sholes and Glidden typewriter
+p Sholesglidden2.png | 50 4
+s gauge,hangul
+
+@gauge eng Break of gauge | -
+t 轨距之争 | The gauge war
+z 铁轨宽度不同，车就过不去，人和货都得换乘。1846 年英国立法统一轨距，选中的不是试验里跑得更好的宽轨，而是已经铺得更多的窄轨。
+z> 胜出的标准，常常是人多的那个，不是好的那个。
+z= 三条铁轨，让两种车都能走
+e Where two widths of track meet, trains stop, and everything must be carried across. In 1846 Parliament settled on one gauge for Britain. It chose not the broad one, which had done better in the trials, but the one of which more had been laid.
+e> The standard that wins is often the common one, not the good one.
+e= Three rails, so that two kinds of train can pass
+p Dual-gauge tracks (1600 mm and 1000 mm) at Belo Horizonte, Brazil(cropped).jpg
+s qwerty,railwaytime
+
+@container eng Intermodal container | 集装箱
+t 集装箱 | Intermodal container
+z 1956 年，卡车商人麦克莱恩把 58 个铁箱吊上一艘旧油轮。装一吨货的成本从 5.86 美元降到 16 美分。码头工人的行当几乎消失，工厂从此可以开在地球的任何一边。
+z> 改变世界的，是一个没什么特别的箱子。
+z= 集装箱
+e In 1956 the trucker Malcom McLean had 58 steel boxes lifted onto an old tanker. Loading a ton had cost 5.86 dollars; now it cost 16 cents. The docker's trade all but vanished, and a factory could stand anywhere on Earth.
+e> What changed the world was a box with nothing special about it.
+e= A shipping container
+p Container 01 KMJ.jpg
+s luddite,monobloc
+
+@gimli eng Gimli Glider | 加拿大航空143號班機事故
+t 基米尼滑翔机 | Gimli Glider
+z 1983 年，加拿大正改用公制，地勤把磅当成了公斤，一架波音 767 只加了不到一半的油，在一万两千米高空熄火。机长恰好会开滑翔机，把它滑进一座废弃的空军基地，无人丧生。
+z> 一个没人写明的单位，和一个碰巧会滑翔的人。
+z= 停在基米尼的波音 767
+e Canada was changing to metric units in 1983 when a Boeing 767 was fuelled in pounds instead of kilograms and ran dry at 12,000 metres. The captain happened to fly gliders and brought it down on a disused air base. Nobody died.
+e> A unit nobody had written down, and a man who happened to know how to glide.
+e= The Boeing 767 at Gimli
+p Air Canada Flight 143 after emergency landing 2.jpg
+s swisscheese,vasa
+
+@andon eng Andon (manufacturing) | 安灯系统
+t 安灯绳 | The andon cord
+z 丰田的生产线上方有一根绳。任何工人发现不对都可以拉，问题当场解决不了，整条线就停下来。停一分钟很贵，公司更怕的是没有人拉。
+z> 看一个组织，就看最底层的人敢不敢让它停下。
+z= 生产线上的安灯看板
+e Above Toyota's assembly line runs a cord. Any worker who sees something wrong may pull it, and if the fault can't be put right at once the whole line stops. A minute's stop is dear; what the company fears more is that nobody pulls.
+e> You can judge an organisation by whether its lowest ranks dare to stop it.
+e= An andon board
+p Andon Otomasyon Panosu2.jpg
+s vasa,peter
+
+@placebobutton eng Placebo button | -
+t 安慰剂按钮 | Placebo button
+z 纽约的过街按钮大多早已不起作用：红绿灯改由计算机控制之后，拆掉它们太贵，就留在原处。很多电梯的关门键也是如此。人们照样按，按完便觉得没等那么久。
+z> 比等待更难受的，是什么也做不了。
+z= 过街按钮
+e Most of New York's pedestrian buttons stopped working long ago: computers took over the lights, and removing them cost too much. Many door-close buttons in lifts do nothing either. People press them all the same and find the wait shorter.
+e> Worse than waiting is having nothing to do about it.
+e= A button at a crossing
+p LozwalkbuttonDSC00653.jpg
+s nocebo,muzak
+
+@fresnel eng Fresnel lens | 菲涅耳透鏡
+t 菲涅耳透镜 | Fresnel lens
+z 灯塔要把光送到几十公里外，用实心透镜得重达数吨。1820 年代，菲涅耳挖掉不起作用的玻璃，只留下折光的棱面，一圈一圈排好。
+z> 去掉什么也没做的部分，光反而走得更远。
+z= 从里面看一座灯塔的透镜，俄勒冈州
+e To send light thirty kilometres out to sea a lighthouse would have needed a lens weighing tonnes. In the 1820s Augustin Fresnel cut away the glass that did no work and kept only the edges, ring upon ring.
+e> Take out what does nothing and the light goes further.
+e= Inside the lens of a lighthouse in Oregon
+p Interior view of the Fresnel lens at Umpqua River Lighthouse Lighthouse (44394416280).jpg
+s lighthouse,ryoanji
+
+@telegraph eng Optical telegraph | 光電報
+t 光学电报 | Optical telegraph
+z 十八世纪末，法国的山头上立起一座座带木臂的信号塔，消息几分钟就能传出几百里。1834 年，波尔多两个商人买通报务员，在官方电文里夹带股市行情，做了两年；当时还没有法律能管。
+z> 每一种新的网络，都会很快迎来第一个搭便车的人。
+z= 一座修复的信号塔
+e From the 1790s towers with wooden arms passed messages across France from hill to hill in minutes. In 1834 two Bordeaux traders bribed an operator to slip stock market news into government signals. It worked for two years, and there was no law against it.
+e> Every new network soon meets the first person to ride it for free.
+e= A restored signal tower
+p OptischerTelegraf.jpg | 50 12
+s telegraphcode,numbers
+
+@vasa eng Vasa (ship) | 瓦萨号
+t 瓦萨号 | Vasa (ship)
+z 1628 年，瑞典国王催着下水的战舰只航行了一千三百米就翻了。此前有过一次试验：三十名水手在甲板上来回跑，跑到第三趟便叫停，船晃得太厉害。没有人告诉国王。
+z> 沉船之前，往往有一份没人敢递上去的报告。
+z= 斯德哥尔摩的瓦萨号
+e In 1628 a warship that the king of Sweden was impatient to see at sea sailed 1,300 metres and sank. Before that thirty men had run from side to side on deck as a test, and were stopped after three runs, she rolled so badly. Nobody told the king.
+e> Before the wreck there is often a report nobody dared to deliver.
+e= Vasa in Stockholm
+p The Vasa from the Bow.jpg
+s andon,plimsoll
+
+@plimsoll eng Waterline | 船舶载重线
+t 载重线 | The Plimsoll line
+z 十九世纪，有些船主给破船买足保险，再超载出海，沉了也不亏，水手叫它们“棺材船”。议员普利姆索尔为此大闹议会。1876 年起，船身上必须画一条线：水淹到这里，就不许再装。
+z> 有时候，一条油漆线就是一部法律。
+z= 船身上的载重线
+e Owners in the 19th century insured rotten ships and overloaded them; sailors called them coffin ships. Samuel Plimsoll raged in Parliament until, from 1876, every hull had to carry a line: when the water reaches this, load no more.
+e> Sometimes a law is a line of paint.
+e= A load line
+p 733 how-deep.jpg
+s vasa,firemark
+
+@earthrise astro Earthrise | 地出
+t 地出 | Earthrise
+z 1968 年平安夜，阿波罗 8 号从月球背面转出来，安德斯抬头看见地球正在升起，抢拍了一张；这不在任何计划里。他后来说，他们是去探索月球的，发现的却是地球。
+z> 走得够远，才看得见出发的地方。
+z= 1968 年 12 月 24 日
+e On Christmas Eve 1968 Apollo 8 came round the Moon and William Anders saw the Earth rise. The picture was in nobody's plan. They had gone to explore the Moon, he said later, and what they discovered was the Earth.
+e> You have to go far enough to see where you started.
+e= 24 December 1968
+p NASA-Apollo8-Dec24-Earthrise.jpg
+s paledot,goldenrecord
+
+@paledot astro Pale Blue Dot | 暗淡藍點
+t 暗淡蓝点 | Pale Blue Dot
+z 1990 年 2 月 14 日，旅行者 1 号在六十亿公里外回头，拍下了不足一个像素的地球。卡尔·萨根为这张照片争取了好几年，反对的人说它没多少科学价值。
+z> 没什么科学价值的那张，成了人们记得最久的一张。
+z= 右侧光带里的小点就是地球
+e On 14 February 1990 Voyager 1 looked back from six billion kilometres and caught the Earth, smaller than a pixel. Carl Sagan had asked for it for years; the picture, others said, would have little scientific value.
+e> The picture of little scientific value is the one people remember.
+e= The speck in the band of light is the Earth
+p Pale Blue Dot.png
+s earthrise,lightpollution
+
+@fermi astro Fermi paradox | 费米悖论
+t 费米悖论 | Fermi paradox
+z 1950 年的一次午饭上，费米忽然问：他们都在哪儿呢？银河系有上千亿颗恒星，时间也够长，早该有谁来打过招呼。答案有几十种，其中一种说，文明都学会了不出声；另一种说，它们都没活那么久。
+z> 沉默可能就是答案，也可能只是我们听得还不够久。
+z= 新墨西哥的甚大阵
+e Over lunch in 1950 Enrico Fermi asked: where is everybody? The galaxy has a hundred billion stars and has had time enough for someone to call. There are dozens of answers, among them that civilisations learn to keep quiet, or that they don't last.
+e> Silence may be the answer, or we may not have listened long enough.
+e= The Very Large Array, New Mexico
+p USA.NM.VeryLargeArray.02.jpg
+s wow,numbers
+
+@kessler astro Kessler syndrome | 凯斯勒现象
+t 凯斯勒现象 | Kessler syndrome
+z 1978 年，NASA 的凯斯勒推算：轨道上的碎片多到一定程度，一次碰撞的残骸会引发下一次，直到整层轨道几代人都用不了。2009 年，两颗完整的卫星第一次撞在一起。
+z> 把共有的天空当垃圾场，最后谁也出不去。
+z= 环绕地球的已知物体
+e In 1978 Donald Kessler of NASA worked out that once enough debris circles the Earth, each collision will cause the next, until an orbit can't be used for generations. In 2009 two whole satellites hit each other for the first time.
+e> Use the common sky as a dump, and in the end nobody gets out.
+e= Known objects circling the Earth
+p Debris-GEO1280.jpg
+s commons,cod
+
+@crab astro Crab Nebula | 蟹狀星雲
+t 蟹状星云 | Crab Nebula
+z 1054 年 7 月，宋朝的天文官记下一颗“客星”，亮得白天也看得见，二十三天后才暗下去。九百年后，天文学家靠这些记录认出：蟹状星云就是那次爆炸的残骸。
+z> 老老实实记下不懂的事，也许九百年后有人用得上。
+z= 哈勃拍摄的蟹状星云
+e In July 1054 the astronomers of the Song court noted a guest star, bright enough to be seen by day for 23 days. Nine hundred years later their records told what the Crab Nebula is: the remains of that explosion.
+e> Write down faithfully what you don't understand; someone may need it in nine hundred years.
+e= The Crab Nebula, seen by Hubble
+p Crab Nebula.jpg
+s icecore,claytablet
+
+@precession astro Axial precession | 歲差
+t 岁差 | Axial precession
+z 北极星不会永远是北极星。地轴像陀螺一样慢慢画圈，约两万六千年一周；造金字塔的时候，指北的是天龙座的右枢，一万多年后会轮到织女星。
+z> 连“不动的那颗星”，也是有任期的。
+z= 绕着天极旋转的星轨
+e The Pole Star won't always be one. The Earth's axis draws a slow circle like a top, once in some 26,000 years. When the pyramids were built north was marked by Thuban; in twelve thousand years it will be Vega.
+e> Even the star that never moves holds office for a term.
+e= Stars turning round the pole of the sky
+p All In A Spin Star trail.jpg
+s foucault,declination
+
+@roche astro Roche limit | 洛希極限
+t 洛希极限 | Roche limit
+z 卫星离行星太近，两侧受到的引力之差就会大过它自身的凝聚力，把它撕开。1992 年，一颗彗星在这个界限以内掠过木星，碎成二十多块，两年后排着队撞了上去。
+z> 再近一点，就不是亲密了。
+z= 土星环
+e A moon that comes too close is torn apart, because the planet pulls harder on its near side than its own gravity can hold. In 1992 a comet passed Jupiter inside this limit and broke into some twenty pieces, which fell in a row two years later.
+e> Any closer is no longer closeness.
+e= The rings of Saturn
+p PIA17172 Saturn eclipse mosaic bright crop.jpg
+s hedgehog,crownshyness
+
+@farside astro Far side of the Moon | 月球背面
+t 月球背面 | Far side of the Moon
+z 月球自转和公转一样快，所以总用同一面对着我们。直到 1959 年苏联探测器传回照片，人类才第一次看见另一面：几乎没有暗色的“月海”，满是环形山。
+z> 天天看见的，也可能只是一面。
+z= 月球背面
+e The Moon turns once for each trip round us and always shows the same face. Not until 1959, in pictures from a Soviet probe, did anybody see the other: hardly any of the dark seas, craters everywhere.
+e> What you see every night may still be only one side.
+e= The far side
+p Far side of the Moon.png
+s blindspot,noh
+
+@einsteinring astro Einstein ring | 愛因斯坦環
+t 爱因斯坦环 | Einstein ring
+z 质量会让光线拐弯；一个星系正好挡在另一个前面时，后面那个会被弯成一圈光。爱因斯坦算出了这一点，却认为没有希望看到。1998 年，哈勃拍到了完整的一圈。
+z> 挡在前面的东西，有时反而让你看得更远。
+z= 一个近乎完整的爱因斯坦环
+e Mass bends light, and a galaxy exactly behind another is bent into a ring. Einstein did the sum and saw no hope of ever observing it. In 1998 Hubble photographed a complete one.
+e> What stands in the way can let you see further.
+e= A nearly complete Einstein ring
+p Close-up of the Einstein ring around galaxy NGC 6505 ESA506346.jpg
+s cloudchamber,anamorphosis
+
+@goldenrecord astro Voyager Golden Record | 旅行者金唱片
+t 旅行者金唱片 | Voyager Golden Record
+z 1977 年，两张镀金唱片随旅行者号出发，里面有 55 种语言的问候、雷声、婴儿的哭声、古琴曲《流水》和巴赫，封套上画着播放方法。要过四万年，它才会靠近另一颗恒星。
+z> 写给陌生人的信，写的多半是我们希望自己是什么样。
+z= 旅行者金唱片
+e In 1977 two gold-plated records left with the Voyagers: greetings in 55 languages, thunder, a crying baby, the Chinese qin piece Flowing Streams, Bach. The cover shows how to play them. It will be 40,000 years before one comes near another star.
+e> A letter to strangers says mostly who we would like to be.
+e= The Voyager record
+p The Sounds of Earth - GPN-2000-001976.jpg
+s paledot,crypt
+
+@analemma astro Analemma | 日行跡
+t 日行迹 | Analemma
+z 每隔几天，在同一地点、同一钟点拍一次太阳，拍满一年，叠起来是一个“8”字。太阳并不准时：和钟相比，它最多快十六分钟，慢十四分钟。
+z> 钟点是大家约好的平均数，太阳从没签过字。
+z= 一年里同一时刻的太阳
+e Photograph the sun from one spot at the same hour through a year, and it draws a figure of eight. The sun is not punctual: against the clock it runs up to sixteen minutes fast and fourteen slow.
+e> Clock time is an average we agreed on; the sun never signed.
+e= The sun at the same hour through a year
+p Analemma fishburn.tif
+s railwaytime,decimaltime
+
+@hornantenna astro Holmdel Horn Antenna | -
+t 宇宙的底噪 | The hiss of the universe
+z 1964 年，彭齐亚斯和威尔逊的天线里总有一点消不掉的杂音。他们赶走鸽子，擦净鸽粪，杂音还在。那是宇宙大爆炸留下的余温，后来让他们得了诺贝尔奖。
+z> 怎么也去不掉的那点噪声，也许才是信号。
+z= 霍姆德尔的号角天线
+e In 1964 Arno Penzias and Robert Wilson had a hiss in their antenna that would not go away. They evicted the pigeons and scrubbed off the droppings; it stayed. It was the afterglow of the Big Bang, and it brought them the Nobel Prize.
+e> The noise you can't get rid of may be the signal.
+e= The horn antenna at Holmdel
+p Horn Antenna-in Holmdel, New Jersey - restoration1.jpg
+s wow,michelson
+
+@wow astro Wow! signal | Wow!訊號
+t “Wow!”信号 | The Wow! signal
+z 1977 年 8 月 15 日，俄亥俄的射电望远镜收到一段 72 秒的强信号，频率正是人们猜想外星人会用的。几天后，埃曼在打印纸上用红笔圈出“6EQUJ5”，写下“Wow!”。此后再也没有听到过。
+z> 只发生过一次的事，信不得，也忘不掉。
+z= 1977 年的打印纸
+e On 15 August 1977 a telescope in Ohio caught a strong signal, 72 seconds long, at just the frequency where people expected aliens to call. Going through the printout, Jerry Ehman circled 6EQUJ5 in red and wrote: Wow! It has never been heard again.
+e> What happens only once can be neither believed nor forgotten.
+e= The printout of 1977
+p Wow signal.jpg | 4 50
+s fermi,whale52
+
+@lightpollution astro Light pollution | 光害
+t 光污染 | Light pollution
+z 世界上三分之一的人看不到银河，在北美，这个比例是五分之四。据说 1994 年洛杉矶地震后全城停电，有人打电话询问，天上那片奇怪的银色云带是什么。
+z> 我们点亮了夜晚，也就关掉了它。
+z= 2016 年的地球夜景
+e A third of humanity can't see the Milky Way; in North America it is four in five. When the earthquake of 1994 had blacked out Los Angeles, people are said to have rung up about a strange silvery cloud in the sky.
+e> We lit up the night, and so switched it off.
+e= The Earth at night, 2016
+p BlackMarble20161km.jpg
+s paledot,cod
+
+@plates astro Harvard Computers | 哈佛計算員
+t 哈佛计算员 | Harvard Computers
+z 十九世纪末起，哈佛天文台以工厂女工的薪水雇女性看玻璃底片，给恒星分类。其中的勒维特找到了丈量宇宙的尺子：造父变星越亮，变化越慢。她没有获准使用望远镜。
+z> 宇宙有多大，是一个坐在桌前、拿着低薪的人先量出来的。
+z= 船尾座 RS：哈勃拍下的一颗造父变星
+e From the 1880s Harvard Observatory paid women a factory wage to study glass plates and sort the stars. One of them, Henrietta Leavitt, found the yardstick by which we measure the universe. She was not allowed to use the telescope.
+e> The size of the universe was first measured at a desk, on low pay.
+e= RS Puppis, a star of the kind she studied, seen by Hubble
+p Heic1323a -1243686232.jpg
+s corerope,radiumgirls

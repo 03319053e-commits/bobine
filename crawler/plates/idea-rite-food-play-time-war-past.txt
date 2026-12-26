@@ -1,0 +1,912 @@
+@chesterton idea G. K. Chesterton | 吉爾伯特·基思·卻斯特頓
+t 切斯特顿的栅栏 | Chesterton's fence
+z 路上横着一道栅栏。改革者说：我看不出它有什么用，拆了吧。切斯特顿让另一个人回答：看不出用处，就更不能让你拆；先回去想想，想明白它为什么在这里，再来告诉我可以拆。
+z> 不知道一样东西为什么存在，不是拆掉它的理由。
+z= 乡间的木门
+e A fence stands across a road. The reformer says: I don't see the use of this; let us clear it away. Chesterton has another man reply that in that case he certainly may not. Let him go home and think, and when he can say what it is for, he may be allowed to pull it down.
+e> Not knowing why a thing is there is no reason to remove it.
+e= A gate in the country
+p Garden Gate.JPG
+s sparrows,techdebt
+
+@sorites idea Sorites paradox | 連鎖悖論
+t 谷堆悖论 | Sorites paradox
+z 一粒沙不成堆，加一粒也不会让“不是堆”变成“是堆”。照这样推下去，多少粒都不是堆。古希腊人想出这道题，至今没有公认的解法，而法律每天都要回答它：差一天满十八岁，算不算成年？
+z> 世界是连续的，规矩非得在某一粒上画线。
+z= 一堆沙
+e One grain of sand is no heap, and adding a grain never turns what is no heap into one. So however many you have, there is none. The Greeks thought of this, nobody has a solution that all accept, and the law must answer it every day: is somebody one day short of eighteen a child?
+e> The world has no steps; rules have to draw the line at some grain.
+e= A heap of sand
+p Tannin heap.jpeg
+s avalanche,coastline
+
+@cave idea Allegory of the cave | 地穴寓言
+t 洞穴寓言 | Allegory of the cave
+z 人从小被锁在洞里，只看得见墙上的影子，便以为影子就是世界。有一个人走出去，见过太阳，又回来告诉大家。柏拉图说，大家会嘲笑他被晒坏了眼睛，要是有人想解开他们的锁链，他们会动手杀人。
+z> 最难的不是走出去，是走回来说给人听。
+z= 1604 年的版画
+e People chained in a cave since childhood see only shadows on the wall and take them for the world. One gets out, sees the sun and comes back to tell. They will laugh, says Plato, that he has ruined his eyes, and if anyone tries to loosen their chains they will kill him.
+e> The hard part is not getting out but coming back to tell.
+e= An engraving of 1604
+p Platon Cave Sanraedam 1604.jpg
+s obscura,shadow
+
+@buridan idea Buridan's ass | 布里丹之驴
+t 布里丹之驴 | Buridan's ass
+z 一头驴站在两堆一样大、一样远的干草中间，找不到理由先选哪一堆，活活饿死了。布里丹的书里其实没有这头驴，是嘲笑他的人编的。今天的电路工程师仍为它头疼：两个信号同时到，芯片也会愣住。
+z> 理由用完的时候，也得走一步。
+z= 1900 年的漫画
+e An ass stands between two bales of hay, equally large and equally near, finds no reason to begin with either, and starves. It isn't in Buridan's books; his critics made it up. Engineers still suffer from it: when two signals arrive together, a chip can hesitate too.
+e> When the reasons run out, you still have to take a step.
+e= A cartoon of 1900
+p Deliberations of Congress.jpg
+s zugzwang,occam
+
+@occam idea Occam's razor | 奥卡姆剃刀
+t 奥卡姆剃刀 | Occam's razor
+z “如无必要，勿增实体。”这句话在奥卡姆的著作里找不到，是后人替他总结的。它也常被用错：剃刀不说简单的就是真的，只说在解释得一样好的几个里，先试最简单的那个。
+z> 剃刀剃的是多余，不是复杂。
+z= 剃刀
+e "Entities must not be multiplied without necessity": the words are nowhere in Ockham's works; others summed him up so. It is often misused as well. The razor doesn't say that the simple is true, only that among explanations equally good you should try the simplest first.
+e> The razor cuts what is superfluous, not what is complicated.
+e= A razor
+p Straight Razor cropped.jpg
+s buridan,phlogiston
+
+@veil idea Original position | 原初状态
+t 无知之幕 | The veil of ignorance
+z 罗尔斯在 1971 年提议：设计一个社会之前，先假定你不知道自己会生成谁，是富是穷，聪明还是笨，健康还是有病。正义女神蒙上眼睛也是这个意思；不过在 1494 年最早的版画里，蒙眼是在讽刺法官瞎。
+z> 切蛋糕的人不知道自己拿哪一块，刀才会稳。
+z= 正义女神像
+e In 1971 John Rawls proposed that before designing a society you should suppose that you don't know who in it you will be: rich or poor, clever or slow, healthy or ill. The blindfold of Justice says the same. In the first woodcut of it, though, in 1494, it was a joke about judges who can't see.
+e> The knife is steady when whoever cuts doesn't know which slice is his.
+e= Justice
+p HK Central Statue Square Legislative Council Building n Themis s.jpg | 50 8
+s triage,pyx
+
+@trolley idea Trolley problem | 有轨电车难题
+t 电车难题 | Trolley problem
+z 失控的电车冲向五个人，扳动道岔，它会改撞另一条轨道上的一个人。扳不扳？1967 年，菲莉帕·富特用它讨论别的事，它却自己跑了出来。如今给自动驾驶写程序的人，必须提前写下答案。
+z> 从前这是思想实验，现在它是产品需求。
+z= 香港电车
+e A runaway tram is heading for five people. Pull the lever and it will hit one on another track instead. Do you? Philippa Foot used it in 1967 to discuss something else, and it ran away on its own. Whoever programs a self-driving car now has to write the answer down beforehand.
+e> It used to be a thought experiment. Now it is a product requirement.
+e= A tram in Hong Kong
+p Hong Kong Tram (32999512881).jpg
+s triage,veil
+
+@teapot idea Russell's teapot | 羅素的茶壺
+t 罗素的茶壶 | Russell's teapot
+z 罗素说：假如我宣称，火星和地球之间有一把茶壶在绕太阳转，小到望远镜都看不见，你当然没法证明我错；但这不等于你该相信我。提出主张的人要拿出证据，不是听的人。
+z> “你没法证明它没有”，不是它有的证据。
+z= 茶壶
+e Suppose I claimed, said Bertrand Russell, that a teapot is circling the sun between Earth and Mars, too small for any telescope. You couldn't prove me wrong, but that is no reason to believe me. It is for the one who makes the claim to show it, not for the one who listens.
+e> "You can't prove there isn't" is not proof that there is.
+e= A teapot
+p Black tea pot cropped.jpg
+s wow,occam
+
+@theseus idea Ship of Theseus | 忒修斯之船
+t 忒修斯之船 | Ship of Theseus
+z 雅典人保存着忒修斯的船，坏一块木板就换一块，直到没有一块是原来的。它还是那条船吗？霍布斯又加了一问：要是有人把换下来的旧木板收齐，重新拼成一条，哪条才是真的？
+z> 你身上的原子也换过许多遍了，名字倒没有换。
+z= 美国海军“宪法号”，多数木料已经换过
+e The Athenians kept the ship of Theseus and replaced each plank as it rotted, until none was the first. Was it still the same ship? Thomas Hobbes added: and if someone had collected the old planks and put them together again, which would be the real one?
+e> Your atoms have been replaced many times over. Your name hasn't.
+e= USS Constitution, most of whose timber has been replaced
+p USS Constitution ready for launch.jpg
+s ise,hela
+
+@zhuangzi idea Zhuangzi (book) | 莊子 (書)
+t 庄周梦蝶 | The butterfly dream
+z 庄周梦见自己是一只蝴蝶，飞得很自在，不知道有庄周。忽然醒来，明明白白是庄周。他于是不确定：是庄周刚才梦见了蝴蝶，还是蝴蝶正在梦见庄周？
+z> 醒着的证据，全都是醒着的时候收集的。
+z= 《庄周梦蝶图》
+e Zhuang Zhou dreamed that he was a butterfly, flitting about at ease and knowing nothing of Zhuang Zhou. Suddenly he woke, and there he was. Now he was not sure: had Zhuang Zhou dreamed that he was a butterfly, or was a butterfly dreaming that it was Zhuang Zhou?
+e> All the evidence that we are awake was gathered while awake.
+e= Zhuang Zhou dreaming, a Chinese painting
+p Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg
+s obscura,cave
+
+@ouroboros idea Ouroboros | 銜尾蛇
+t 衔尾蛇 | Ouroboros
+z 一条蛇咬住自己的尾巴，埃及人画过，炼金术士也画过，意思是万物一体、终而复始。化学家凯库勒说，他打瞌睡时梦见一条这样的蛇，由此想到苯的碳原子连成一个环。
+z> 找不到尽头的时候，也许因为它本来是个圈。
+z= 炼金术手稿中的衔尾蛇，1478 年
+e A snake biting its own tail was drawn by Egyptians and by alchemists: all is one, and the end is the beginning. The chemist August Kekulé said that he had dozed, dreamed of such a snake, and so hit on the ring of carbon atoms in benzene.
+e> If you can't find the end, it may be a circle.
+e= From an alchemical manuscript of 1478
+p Serpiente alquimica.jpg
+s droste,labyrinth
+
+@turkey idea Problem of induction | 归纳问题
+t 归纳主义者火鸡 | The inductivist turkey
+z 一只火鸡发现每天上午九点有人来喂食。它很谨慎，晴天雨天、冷天热天都观察过，终于得出结论：九点总有吃的。那天是平安夜。罗素最早讲这个故事时，主角是一只鸡。
+z> 最安稳的那条曲线，最后一格没有画出来。
+z= 野火鸡
+e A turkey found that it was fed at nine every morning. Being careful, it checked on wet days and dry, warm days and cold, and at last concluded that food comes at nine. It was Christmas Eve. When Bertrand Russell first told the story it was about a chicken.
+e> The steadiest of curves leaves out its last square.
+e= A wild turkey
+p Wild Turkey (25473218982).jpg | 70 50
+s gambler,avalanche
+
+@mandala rite Sand mandala | 沙坛城
+t 沙坛城 | Sand mandala
+z 藏传佛教的僧人用细铜管一粒一粒地敲出彩沙，几个人画上好几天甚至几周，拼成一座极精细的宫殿。完成之后举行仪式，把它从外向内扫成一堆灰色的沙，倒进河里。
+z> 做得认真，和留得下来，是两件事。
+z= 沙坛城
+e Tibetan monks tap coloured sand grain by grain out of a metal funnel, several of them for days or weeks, until a palace of great fineness lies on the floor. When it is done there is a ceremony, and it is swept together into a heap of grey and poured into a river.
+e> To do a thing with care and to have it last are two different matters.
+e= A sand mandala
+p Chenrezig Sand Mandala.jpg
+s vanitas,ise
+
+@cargocult rite Cargo cult | 貨物崇拜
+t 货物崇拜 | Cargo cult
+z 二战时，美军飞机给南太平洋的小岛空投了罐头和药品，战后飞机走了。有的村民用竹子搭起塔台和跑道，戴上木头耳机，等飞机回来。费曼用它比喻只有形式的科学。人类学家则提醒：这个名字，多半是外人起的。
+z> 样样都做对了，只是没有飞机。
+z= 塔纳岛上的红十字架
+e In the war American aircraft dropped tins and medicine on islands of the South Pacific, and afterwards they were gone. Some villagers built towers and runways of bamboo, put on wooden headphones and waited. Richard Feynman made it a figure for science that has only the form. Anthropologists point out that the name was given by outsiders.
+e> They did everything right, only no planes came.
+e= A red cross on the island of Tanna
+p JohnFrumCrossTanna1967.jpg
+s goodhart,phlogiston
+
+@eruv rite Eruv | -
+t 看不见的围墙 | Eruv
+z 犹太教规定，安息日不可以在户外搬东西，连抱孩子、推轮椅也不行。于是人们用电线杆和细绳围起整片街区，在律法上把它算作一户人家。曼哈顿的那条绳子每周四有人检查，断了就赶在日落前接好。
+z> 一根细绳，加上所有人都同意，就是一堵墙。
+z= 耶路撒冷的埃鲁夫
+e On the Sabbath Jewish law forbids carrying things out of doors, even a child or a wheelchair. So people run a cord from pole to pole round a whole quarter, and the law counts it as one household. The one in Manhattan is inspected every week and mended before sunset on Friday.
+e> A thin cord that everybody agrees on is a wall.
+e= An eruv in Jerusalem
+p Old Jerusalem Eruv at Tower of David.jpg
+s rai,haha
+
+@scapegoat rite The Scapegoat (painting) | -
+t 替罪羊 | The scapegoat
+z 《利未记》里，赎罪日要选两只羊：一只献祭，另一只由大祭司按手，把全族的罪放在它头上，再赶进旷野。画家亨特为了画它，带着一只羊去了死海边。羊是无辜的，这一点从来没有人怀疑。
+z> 大家都轻松了，只有那只羊还在走。
+z= 亨特《替罪羊》，1854—1856 年
+e In Leviticus two goats are chosen on the Day of Atonement. One is sacrificed. On the head of the other the high priest lays the sins of the whole people, and it is driven into the wilderness. To paint it, William Holman Hunt took a goat to the shore of the Dead Sea. That it was innocent nobody ever doubted.
+e> Everyone felt lighter; only the goat was still walking.
+e= William Holman Hunt, The Scapegoat, 1854–56
+p William Holman Hunt - The Scapegoat.jpg
+s anode,swisscheese
+
+@fools rite Feast of Fools | -
+t 愚人宴 | Feast of Fools
+z 中世纪法国的教堂里，每年元旦前后有一天，最低级的教士当上“愚人主教”，倒着念经，拿旧鞋当香来烧。上级一再下令禁止。神学家替它辩护说：酒桶要是不时常放放气，会炸的。
+z> 每年颠倒一天，好让其余的日子照旧。
+z= 愚人宴，十九世纪插图
+e In the churches of medieval France there was a day about New Year when the lowest clergy chose a bishop of fools, read the service backwards and burned old shoes for incense. It was forbidden again and again. One defence was that wine casks burst if nobody lets the air out from time to time.
+e> One day a year is turned upside down so that the others can stay as they are.
+e= The feast, as imagined in the 19th century
+p Boy bishop.jpg
+s omikuji,truce
+
+@golem rite Golem | 魔像
+t 魔像 | Golem
+z 传说布拉格的拉比用河泥捏出一个巨人，额头写上“真理”（emet），它便活过来保护犹太人；擦掉第一个字母，就剩下“死”（met）。它听话，力气大，只有一个毛病：照字面执行每一道命令，不会停。
+z> 最可怕的仆人，是完全听话的那种。
+z= 拉比与魔像，1899 年
+e In the legend a rabbi of Prague shaped a giant from river clay and wrote on its brow emet, truth, and it rose to protect the Jews. Rub out the first letter and what is left is met, dead. It was strong and obedient and had only one fault: it carried out every order to the letter and didn't know how to stop.
+e> The most terrible servant is the one who does exactly as he is told.
+e= The rabbi and his golem, 1899
+p Golem – Mikoláš Aleš (Staré pověsti české).jpg | 50 8
+s turk,goodhart
+
+@labyrinth rite Labyrinth | 迷宮
+t 迷宫 | Labyrinth
+z 真正的 labyrinth 只有一条路，没有岔口，不可能走错。它绕来绕去，有时离中心只隔一道墙，转眼又被带到最外圈，但只要一直走，一定能到。中世纪的教堂把它铺在地上，让人跪着走完，算是去了一趟圣地。
+z> 觉得自己越走越远的时候，也许只差一个弯。
+z= 克诺索斯的银币
+e A true labyrinth has a single path without forks; you can't go wrong. It winds about, brings you within a wall's width of the centre and leads you off to the rim again, but whoever keeps going arrives. Medieval churches laid one in the floor, to be followed on one's knees in place of a pilgrimage.
+e> When you seem to be getting further away, it may be only one bend more.
+e= A silver coin of Knossos
+p Knossos silver coin 400bc.jpg
+s oxbow,impossible
+
+@stylite rite Stylite | -
+t 柱头修士 | Stylite
+z 五世纪的叙利亚，西门厌倦了来求教的人群，爬上一根柱子独自修行。人反而来得更多，他便把柱子越加越高，最后在十几米高的地方住了三十多年，连皇帝都派人来请教。
+z> 离人群越远，看你的人越多。
+z= 柱头上的两位圣人
+e In fifth-century Syria Simeon grew tired of the crowds that came for advice and climbed a pillar to be alone. More came than ever. He had the pillar made higher and higher, and spent more than thirty years on top, some fifteen metres up, where even emperors sent to consult him.
+e> The further you withdraw from people, the more of them look at you.
+e= Two saints on their pillars
+p Simeon Stylites the Elder and Simeon Stylites the Younger, 1699.jpg | 50 3
+s pierre,ryoanji
+
+@omikuji rite O-mikuji | 御神籤
+t 神签 | Omikuji
+z 日本神社里抽到凶签，不必带回家：把它系在松枝或铁丝架上，坏运气就留在那儿了。东京浅草寺保留着老比例，三成是凶。没有人投诉。
+z> 真有坏签，好签才让人高兴。
+z= 签纸
+e If you draw a bad fortune at a Japanese shrine you needn't take it home: tie it to a pine branch or a wire, and the bad luck stays there. The Sensō-ji in Tokyo keeps to the old proportion, thirty in a hundred of them bad. Nobody complains.
+e> A good fortune is worth having only where there are bad ones.
+e= A fortune slip
+p Omikuji.jpg
+s gambler,oraclebone
+
+@prayerwheel rite Prayer wheel | 轉經筒
+t 转经筒 | Prayer wheel
+z 把经文卷进筒里，转一圈就等于念了一遍。为了让它一直转，人们先用手，后用水流，用风，用蜡烛上升的热气。有人算过，把经文存进电脑硬盘，每分钟能转五千多圈。
+z> 虔诚的人，也是最早想到自动化的人。
+z= 转经筒
+e Roll a prayer up inside a drum, and each turn counts as saying it. To keep it turning, people have used their hands, then streams, the wind, and the warm air over a candle. Someone has worked out that a prayer saved on a hard disk goes round more than 5,000 times a minute.
+e> The devout were among the first to think of automation.
+e= Prayer wheels
+p Prayer wheels in Samye.jpg
+s jacquard,mandala
+
+@xenia rite Xenia (Greek) | 賓主之道 (希臘哲學)
+t 宾客之谊 | Xenia
+z 古希腊语里，“陌生人”“客人”和“主人”是同一个词。有人敲门，先请他吃饱洗好，然后才可以问他是谁。因为宙斯常常扮成乞丐四处走动，谁也说不准门外的是不是他。
+z> 对每个人都好，是因为不知道谁是神。
+z= 鲁本斯画坊：宙斯与赫尔墨斯在农夫家做客
+e In ancient Greek stranger, guest and host are one word. When somebody knocks, first let him wash and eat, and only then may you ask who he is. For Zeus likes to go about as a beggar, and nobody can be sure that it isn't he at the door.
+e> They were kind to everyone because they couldn't tell which was the god.
+e= Zeus and Hermes as guests of a poor couple, from Rubens's workshop
+p Workshop of Peter Paul Rubens - Jupiter and Mercury at Philemon and Baucis.jpg
+s sanctuary,shibboleth
+
+@nixtamal food Nixtamalization | -
+t 用石灰水煮玉米 | Nixtamalization
+z 中美洲人煮玉米时要放石灰。欧洲人带走了玉米，没有带走这一步，觉得是多余的土办法。结果以玉米为主食的穷人成片得了糙皮病：石灰水能放出玉米里的烟酸。美国南方为此死了约十万人。
+z> 带走种子的时候，也请把“为什么”带走。
+z= 做玉米饼，十九世纪版画
+e In Central America maize is boiled with lime. Europeans took the maize and left out the lime, which seemed a needless native habit. Among the poor who lived on it pellagra spread, for the lime is what frees the vitamin in the grain. In the American South some 100,000 died of it.
+e> When you take the seed, take the reason along.
+e= Making tortillas, a 19th-century print
+p Tortilleras Nebel.jpg
+s chesterton,scurvy
+
+@noblerot food Noble rot | 貴腐
+t 贵腐 | Noble rot
+z 葡萄熟透后长了灰霉，本该整串扔掉。可是在雾天清晨、晴天午后的地方，霉菌只是吸走水分，把甜味留在皱巴巴的果子里。据说 1775 年，约翰内斯堡酒庄等采收令的信使迟到了，才酿出了第一批。
+z> 同一种霉，差别只在那几天的天气。
+z= 长了贵腐霉的葡萄
+e Grey mould on ripe grapes should mean throwing them out. But where mornings are misty and afternoons are dry, it only draws off the water and leaves the sweetness in the shrivelled fruit. At Schloss Johannisberg in 1775, so it is told, the messenger with leave to begin the harvest came too late.
+e> The mould is the same; the difference is a few days' weather.
+e= Grapes with noble rot
+p Botrytis riesling.jpg
+s serotiny,phylloxera
+
+@phylloxera food Great French Wine Blight | -
+t 根瘤蚜 | The great wine blight
+z 1860 年代，一种来自美洲的小虫啃坏了法国大半的葡萄根。试过毒药、放水淹、埋活蟾蜍，都没用。最后的办法是把法国的葡萄嫁接到美洲的根上，正是那些把虫子带来的藤。今天的名酒，几乎都长在这样的根上。
+z> 解药和祸根，来自同一片土地。
+z= 1890 年的漫画：“根瘤蚜，真正的美食家”
+e In the 1860s a tiny insect from America set about the roots of the vines of France. Poison, flooding and buried toads were tried in vain. The cure was to graft French vines onto American roots, the very plants that had brought the pest. Nearly all great wines now stand on such roots.
+e> The remedy and the ruin came from the same soil.
+e= "The phylloxera, a true gourmet", a cartoon of 1890
+p Phylloxera cartoon.png
+s banana,noblerot
+
+@threesisters food Three Sisters (agriculture) | -
+t 三姐妹 | Three Sisters
+z 北美原住民把玉米、豆子和南瓜种在一个土堆上：玉米给豆藤当架子，豆子把氮留在土里，南瓜的大叶遮住杂草。单看哪一样都不是最高产，合起来，同一块地养活的人更多。
+z> 最好的邻居，是和你需要不同东西的那一个。
+z= 种在一起的玉米、豆子和南瓜
+e Native peoples of North America planted maize, beans and squash on one mound. The maize is a pole for the beans, the beans leave nitrogen in the soil, and the broad leaves of the squash keep out weeds. None yields most by itself; together they feed more people from the same field.
+e> The best neighbour is one who needs different things from you.
+e= Maize, beans and squash together
+p Three Sisters companion planting technique.jpg
+s lichen,monobloc
+
+@umami food Umami | 鮮味
+t 鲜味 | Umami
+z 1908 年，池田菊苗从昆布汤里找出了“第五味”，做成味精。1968 年，一封读者来信称吃中餐后不舒服，从此有了“中餐馆综合征”，双盲试验却始终证实不了。含同样成分的帕玛森奶酪，从来没有惹过这种麻烦。
+z> 舌头尝不出偏见，菜单上却写着。
+z= 超市里的干昆布
+e In 1908 Kikunae Ikeda found a fifth taste in kelp broth and turned it into a seasoning, MSG. A reader's letter of 1968 about feeling unwell after a Chinese meal launched a syndrome that blind trials never could confirm. Parmesan is full of the same thing and was never accused.
+e> The tongue can't taste a prejudice, but it can be on the menu.
+e= Dried kelp in a supermarket
+p Dried kombu in a supermarket.jpg
+s nocebo,mauve
+
+@nutmeg food Nutmeg | 肉豆蔻
+t 肉豆蔻 | Nutmeg
+z 十七世纪，全世界的肉豆蔻只长在班达群岛。荷兰人为了垄断它，几乎杀光了岛民。最后一座小岛伦岛在英国人手里，1667 年，双方谈成一桩交换：荷兰得到伦岛，英国得到一块不太重要的地方，叫曼哈顿。
+z> 当时没有人觉得荷兰人亏了。
+z= 肉豆蔻
+e In the 17th century nutmeg grew only on the Banda Islands, and to have it all the Dutch killed most of the islanders. One small island, Run, was held by the English. In 1667 the two settled: the Dutch got Run, and the English got a less important place called Manhattan.
+e> At the time nobody thought that the Dutch had lost by it.
+e= Nutmeg
+p Biji Pala Bubuk.jpg
+s pepper,tulip
+
+@sourdough food Sourdough | 酸面包
+t 酸种 | Sourdough
+z 一罐面糊里住着野生酵母和乳酸菌，每天喂一勺面粉，就能一直活下去，有的传了一百多年。2020 年，全世界被关在家里的人不约而同养起了它：每天有一样东西，需要你记得。
+z> 能把日子撑下去的，有时只是要按时喂它。
+z= 酸面种
+e Wild yeast and bacteria live in a jar of batter. Give them a spoon of flour a day and they go on for ever; some jars are over a hundred years old. In 2020 people shut in all over the world began to keep one: something that needed them to remember it every day.
+e> What carries you through may only be that something wants feeding.
+e= A sourdough starter
+p Sourdough starter.jpg
+s ise,quorum
+
+@bonsai food Bonsai | 盆栽
+t 广岛的五针松 | A bonsai from Hiroshima
+z 一株五针松从 1625 年起养在盆里，由山木家一代代传下来。1945 年 8 月 6 日，它在离爆心约三公里的院墙后活了下来。1976 年，主人把它送给美国，只说是一份礼物；二十五年后，他的孙子来访，大家才知道它从哪里来。
+z> 送礼的人没有说出口的那句话，比礼物重。
+z= 盆栽
+e A white pine had been kept in its pot since 1625, handed down in the Yamaki family. On 6 August 1945 it survived behind a garden wall three kilometres from the centre of Hiroshima. In 1976 its owner gave it to the United States, simply as a gift. Not until his grandsons came to see it in 2001 did anyone learn where it had been.
+e> What the giver left unsaid weighed more than the gift.
+e= A bonsai
+p Bonsai, Kenshin Toge.jpg
+s bristlecone,trinitite
+
+@truffle food Truffle | 松露
+t 松露 | Truffle
+z 松露长在橡树根上，人找不到，要靠猪或狗闻。猪找到了会自己吃掉，所以现在多用狗。它拒绝被种植：能做的只是种下橡树，等上十年，看它愿不愿意来。
+z> 有些东西，只能把地方收拾好，然后等。
+z= 黑松露
+e Truffles grow on the roots of oaks. People can't find them and rely on the noses of pigs or dogs; pigs eat what they find, so today it is mostly dogs. They won't be farmed. All you can do is plant the oaks, wait ten years, and see whether they care to come.
+e> For some things you can only make the place ready, and wait.
+e= A black truffle
+p Truffe noire du Périgord.jpg
+s myco,aluminium
+
+@pepper food Black pepper | 胡椒
+t 黑胡椒 | Black pepper
+z 408 年，西哥特人围住罗马，开出的赎金里有三千磅胡椒。中世纪可以用它付租金、当嫁妆；为了绕开中间商去买它，人们绕过了非洲。如今它在每张餐桌上，免费，没有人多看一眼。
+z> 改变过世界的东西，最后都变得很平常。
+z= 胡椒
+e When the Visigoths besieged Rome in 408, the ransom included three thousand pounds of pepper. In the Middle Ages it paid rents and dowries, and to buy it without middlemen people sailed round Africa. Now it stands free on every table, and nobody gives it a glance.
+e> What once changed the world ends up as something ordinary.
+e= Pepper
+p Piper nigrum - Köhler–s Medizinal-Pflanzen-107.jpg
+s nutmeg,aluminium
+
+@marshmallow food Marshmallow | 棉花軟糖
+t 棉花糖实验 | The marshmallow test
+z 一颗糖放在四岁孩子面前：忍十五分钟，就再给一颗。早年的研究说，忍住的孩子后来更有出息。2018 年用更多孩子重做，差别大半来自家境：在家里说话不一定算数的孩子，先吃掉才是聪明的。
+z> 耐心，是承诺常常兑现的地方长出来的。
+z= 棉花糖
+e A sweet lies before a child of four: wait fifteen minutes and you get another. Those who waited, said the early studies, did better in life. Repeated in 2018 with many more children, most of the difference came down to the home. Where promises are not always kept, eating it at once is the clever thing.
+e> Patience grows where promises are usually kept.
+e= Marshmallows
+p White Marshmallows.jpg
+s crayons,pygmalion
+
+@zugzwang play Zugzwang | 迫移
+t 被迫走棋 | Zugzwang
+z 棋盘上最难受的处境：你的阵势原本没有问题，坏就坏在轮到你走。不管动哪一个子，局面都会变差，规则又不许你停一手。
+z> 有时候输掉的原因，只是不能不动。
+z= 国际象棋
+e The most painful place on a chessboard: your position would be all right if only it weren't your move. Whatever you touch makes it worse, and the rules don't let you pass.
+e> Sometimes we lose only because we may not stand still.
+e= Chess
+p ChessSet.jpg
+s ko,buridan
+
+@ko play Ko fight | 劫 (围棋)
+t 打劫 | Ko fight
+z 围棋里，两个人可以在同一个点上你提我、我提你，永远不停。规则便规定：被提的一方不能马上提回来，得先在别处下一手，逼对方去应。于是，胜负往往取决于棋盘另一头有没有让人不得不应的事。
+z> 解不开的僵局，要到别处去找筹码。
+z= 围棋
+e In go two players could take and retake a single point for ever. So there is a rule: you may not take back at once but must first play somewhere else, where your opponent has to answer. Who wins often depends on what there is at the other end of the board that can't be ignored.
+e> For a deadlock you must look for bargaining chips elsewhere.
+e= Go
+p FloorGoban.JPG
+s zugzwang,prisoner
+
+@peloton play Peloton | 大部队
+t 主车群 | Peloton
+z 一百多个对手挤在一起骑，躲在中间的人受到的风阻可以不到独自骑行的一成。领头最累，所以大家轮流。逃出去的几个人也得先互相帮忙，直到终点前几公里，才翻脸冲刺。
+z> 竞争者之间的合作，只需要说好到哪里为止。
+z= 自行车赛中的主车群
+e More than a hundred rivals ride packed together, and in the middle the wind can fall to less than a tenth of what a lone rider meets. The front is hardest, so they take turns. Those who break away must also help each other, until a few kilometres from the line, when they become enemies again.
+e> For rivals to work together they need only agree on where it ends.
+e= The peloton
+p Giro d'Italia 2018 - Tel Aviv (2).jpg
+s murmuration,ringelmann
+
+@prisoner play Prisoner's dilemma | 囚徒困境
+t 囚徒困境 | Prisoner's dilemma
+z 两人分开受审，互相揭发对各自都更有利，结果都比一起沉默更糟。1980 年，阿克塞尔罗德请人写程序反复玩这个游戏。赢的是最短的那个：先合作，然后对方怎么做，就跟着怎么做。
+z> 只见一次面的人容易背叛，还要再见面的人学会守信。
+z= 费城东方州立监狱
+e Two prisoners are questioned apart. For each it pays to betray, and both end up worse than if they had kept silent. In 1980 Robert Axelrod had programs play it over and over. The shortest won: begin by cooperating, then do whatever the other did last.
+e> Those who meet once betray easily. Those who will meet again learn to keep faith.
+e= Eastern State Penitentiary, Philadelphia
+p ESP-cell.jpg
+s commons,byzantine
+
+@ringelmann play Tug of war | 拔河
+t 林格曼效应 | Ringelmann effect
+z 法国农学家林格曼让人拉绳子：一个人使十分力，八个人一起拉，每人只剩下一半。没有谁存心偷懒，绳子上看不出是谁少使了劲，自己也不知道。
+z> 人越多，每个人越容易以为自己已经尽力。
+z= 《鸟兽人物戏画》里的拔河，十三世纪
+e The French engineer Max Ringelmann had men pull on a rope. One man alone gave his all; of eight together each gave only half. Nobody meant to be lazy. The rope didn't show who was holding back, and they didn't know it themselves.
+e> The more we are, the more easily each believes he has done his best.
+e= A tug of war in the Chōjū-giga scrolls, 13th century
+p Chouju tugwar.jpg
+s parkinson,peloton
+
+@tomsawyer play The Adventures of Tom Sawyer | 汤姆·索亚历险记
+t 汤姆刷栅栏 | Tom Sawyer's fence
+z 汤姆被罚刷栅栏，便装得十分陶醉，说这活儿不是谁都干得了。伙伴们于是拿苹果和风筝来换，求他让自己刷一会儿。马克·吐温总结说：工作是人不得不做的事，玩是不必做的事。
+z> 同一件事是苦是乐，差在有没有人逼你。
+z= 1876 年初版插图
+e Tom has to whitewash a fence as a punishment. He pretends to be lost in it, not a job for just anybody, and soon the other boys are offering apples and a kite for a turn with the brush. Work, says Mark Twain, is what we are obliged to do, and play is what we are not.
+e> Whether a thing is toil or fun can depend on who makes you do it.
+e= From the first edition, 1876
+p Tom Sawyer 1876 frontispiece.jpg | 50 4
+s crayons,pygmalion
+
+@longitude time Marine chronometer | 航海計時器
+t 航海计时器 | Marine chronometer
+z 知道准确的时间，才能算出船在东经几度。1714 年英国悬赏两万英镑。学者们都看着星星，木匠哈里森造了四十多年的钟，最后一只像怀表那么大，横渡大西洋只差五秒。委员会一再加码，他八十岁才拿到钱。
+z> 答案对了，还得等评委换一批人。
+z= 航海计时器
+e To know how far east or west you are, you must know the exact time. In 1714 Britain offered £20,000. The learned looked to the stars; John Harrison, a carpenter, built clocks for over forty years, the last no larger than a pocket watch and five seconds out after crossing the Atlantic. The judges kept raising the bar, and he was eighty before he was paid.
+e> The right answer may still have to wait for other judges.
+e= A marine chronometer
+p Frodsham chronometer mechanism.jpg
+s reckoning,semmelweis
+
+@reckoning time Dead reckoning | 航位推測法
+t 航位推测法 | Dead reckoning
+z 没有星星、看不见岸的时候，水手把系着绳结的木板抛进海里，数沙漏流完时放出去几个结，这就是“节”；再乘上时间和方向，在图上点出自己大概在哪儿。每次的小误差，都会带进下一次。
+z> 不知道自己在哪里的时候，就从最后一次确知的地方算起。
+z= 测速用的木板、绳轮和沙漏
+e Without stars and out of sight of land, sailors threw a board on a knotted line into the sea and counted the knots that ran out before the sandglass was empty: hence the knot. With time and heading they marked on the chart where they ought to be. Every small error went on into the next.
+e> When you don't know where you are, begin from the last place you were sure of.
+e= Board, reel and line for measuring speed
+p Loch à plateau.jpg
+s longitude,stickchart
+
+@stickchart time Marshall Islands stick chart | -
+t 马绍尔群岛航海图 | Marshall Islands stick chart
+z 马绍尔群岛的航海图用木条和贝壳扎成：贝壳是岛，弯曲的木条是海浪绕过岛屿时的走向。出海时并不带它，领航人把它记在心里，然后躺在船底，用身体去感觉浪。
+z> 地图画的不是陆地，是陆地对海的影响。
+z= 木条海图
+e The sea charts of the Marshall Islands are made of sticks and shells. A shell is an island; the curved sticks show how the swell bends round it. They were not taken along. The navigator knew the chart by heart, lay down in the hull and felt the waves with his body.
+e> The map doesn't show the land but what the land does to the sea.
+e= A stick chart
+p Micronesian navigational chart.jpg
+s reckoning,mercator
+
+@mercator time Mercator projection | 麥卡托投影
+t 墨卡托投影 | Mercator projection
+z 1569 年的这张图是给航海用的：照着直线开，罗盘方向不变。代价是越靠近两极越被放大，格陵兰看上去和非洲差不多，其实后者大十四倍。它挂进教室以后，没有人再提它原来是干什么的。
+z> 每张地图都在撒谎，好的地图会告诉你它撒的是哪一种。
+z= 墨卡托投影的世界
+e This map of 1569 was made for sailors: follow a straight line and your compass bearing never changes. The price is that everything grows towards the poles. Greenland looks as large as Africa, which is fourteen times larger. Once it hung in classrooms nobody mentioned what it was for.
+e> Every map lies. A good one tells you which lie it is.
+e= The world in Mercator's projection
+p Mercator projection Square.JPG
+s coastline,stickchart
+
+@nullisland time Null Island | 空虛島
+t 空岛 | Null Island
+z 北纬零度、东经零度，在几内亚湾的海里，那里只有一个气象浮标。可是在数据库里，它人口众多：凡是没填好地址的照片、餐馆和罪案，都会被放在 0,0。做地图的人干脆给它起了名字，还画了国旗。
+z> 出错的东西也需要一个地方，于是有了这座岛。
+z= 0°N 0°E 处的浮标
+e At latitude zero, longitude zero, in the Gulf of Guinea, there is only a weather buoy. In databases it is crowded: every photograph, restaurant and crime whose address went missing is placed at 0,0. Mapmakers have given it a name, and even a flag.
+e> Mistakes need somewhere to live, and so there is this island.
+e= The buoy at 0° N, 0° E
+p Null Island 2017.jpg
+s phantomisland,zero
+
+@railwaytime time Railway time | -
+t 铁路时间 | Railway time
+z 铁路之前，每座城市都按自己的太阳对表，布里斯托尔比伦敦晚十分钟。火车来了，时刻表没法排。布里斯托尔不肯改，就在交易所的大钟上装了两根分针：黑的是伦敦时间，红的是自己的。
+z> 统一时间的不是太阳，是时刻表。
+z= 布里斯托尔有两根分针的钟
+e Before the railways every town set its clocks by its own sun, and Bristol was ten minutes behind London. With trains no timetable was possible. Bristol would not give in, and put two minute hands on the clock of its exchange, one for London and one for itself.
+e> It was not the sun that gave us one time but the timetable.
+e= The clock in Bristol with two minute hands
+p Exchangeclock.JPG
+s analemma,gauge
+
+@decimaltime time Decimal time | 十進時
+t 十进制时间 | Decimal time
+z 法国大革命要让一切都合乎理性：一天十小时，一小时一百分，一星期十天。钟表匠造出了新表，农民却发现，歇一天从七天变成了十天。这种时间强制推行了大约一年半，而同时发明的公制活到了今天。
+z> 理性可以改尺子，很难改星期天。
+z= 法国大革命时期的十进制钟
+e The French Revolution wanted everything to be reasonable: ten hours to the day, a hundred minutes to the hour, ten days to the week. Watchmakers made the watches, and working people noticed that rest came every tenth day instead of every seventh. The hours lasted some seventeen months. The metre, invented at the same time, is with us still.
+e> Reason can change the yardstick. Sunday is harder.
+e= A decimal clock of the Revolution
+p Decimal Clock face by Pierre Daniel Destigny 1798-1805.jpg
+s railwaytime,qwerty
+
+@feb30 time List of non-standard dates | -
+t 2月30日 | February 30
+z 1712 年，瑞典有过二月三十日。他们原想用四十年时间，靠不过闰日慢慢换成新历，中途打仗忘了两次，结果既不合新历，也不合旧历。国王只好宣布作废，多加一天，退回原处。
+z> 慢慢来的改革，最怕中途没有人记得。
+z= 1712 年 2 月的瑞典历书
+e In 1712 Sweden had a 30th of February. It had meant to slide into the new calendar over forty years by leaving out the leap days, went to war, forgot twice, and ended up in step with nobody. The king gave up and added a day to get back to where they had been.
+e> A reform that goes slowly needs somebody to remember it.
+e= A Swedish almanac for February 1712
+p Feb1712.jpg
+s decimaltime,railwaytime
+
+@leapsecond time Leap second | 闰秒
+t 闰秒 | Leap second
+z 地球转得忽快忽慢，原子钟却很准，于是 1972 年以来，全世界的钟一共多等了它 27 次，每次一秒。计算机不喜欢 23:59:60，网站为此瘫痪过。各国已经决定，2035 年以前不再等了。
+z> 我们先照着地球做了钟，后来嫌地球走得不准。
+z= 2016 年最后一分钟的第 61 秒
+e The Earth turns unevenly and atomic clocks don't, so since 1972 the world's clocks have waited for it 27 times, a second each. Computers dislike 23:59:60, and websites have gone down over it. It has been agreed to stop waiting by 2035.
+e> We made clocks after the Earth, and then complained that the Earth keeps poor time.
+e= The 61st second of the last minute of 2016
+p Leapsecond2016.png
+s analemma,y2k
+
+@susong time Su Song | 苏颂
+t 苏颂的水运仪象台 | Su Song's clock tower
+z 1092 年前后，开封立起一座十二米高的水力钟楼，会自己报时，还带着天象仪转动。1127 年金人攻破城池，把它拆运到北京，却怎么也装不回原样。苏颂的儿子奉命重造，也没有做成。
+z> 图纸还在，零件也在，缺的是知道怎么回事的那个人。
+z= 《新仪象法要》中的插图
+e About 1092 a water-driven clock tower twelve metres high went up in Kaifeng. It told the hours and turned a model of the sky. In 1127 the Jurchen took the city, carried the tower to Beijing in pieces and could not put it together again. Su Song's son was ordered to rebuild it and failed too.
+e> There were drawings and there were parts. What was missing was the person who knew.
+e= From Su Song's own book about it
+p Clock Tower from Su Song's Book desmear.JPG
+s antikythera,scurvy
+
+@phantomisland time Phantom island | 幽靈島
+t 幽灵岛 | Phantom island
+z 澳大利亚和新喀里多尼亚之间的“桑迪岛”，长二十多公里，从十九世纪起印在海图上，后来也出现在电子地图里。2012 年，一艘考察船特意开过去，那里只有一千四百米深的海水。
+z> 一个错误被抄得够多，就有了海岸线。
+z= 1558 年的北大西洋海图，上面有几座岛从来不存在
+e Sandy Island, over twenty kilometres long, lay between Australia and New Caledonia on charts from the 19th century on, and later on digital maps. In 2012 a research ship went to look. There was nothing but sea, 1,400 metres deep.
+e> Copy a mistake often enough, and it gets a coastline.
+e= A chart of 1558; several of its islands never existed
+p Map by nicolo zeno 1558.jpg
+s nullisland,dord
+
+@lighthouse time Lighthouse | 灯塔
+t 灯塔 | Lighthouse
+z 灯塔的光照给每一条船，没付钱的也照。经济学家因此常拿它举例，说这种东西只能由政府来办。1974 年，科斯去查账本，发现英国许多灯塔是私人盖的，在港口向靠岸的船收费。
+z> 举例子的人，很少去看过那座灯塔。
+z= 北海上的灯塔
+e A lighthouse shines for every ship, also for those that don't pay. Economists liked it as the example of what only a government can provide. In 1974 Ronald Coase went through the records and found that many in England had been built by private owners, who collected dues in port.
+e> Those who use the example have seldom been to see the lighthouse.
+e= A lighthouse in the North Sea
+p Aerial photograph 60D 2012 05 13 8760 DxO retusche.jpg
+s fresnel,commons
+
+@declination time Compass | 指南针
+t 磁偏角 | Magnetic declination
+z 十一世纪，沈括写道：磁针“常微偏东，不全南也”。磁北和真北不是同一个地方，差多少，在每个城市都不一样，而且每年都在变。所以机场跑道的编号，隔些年就得重新刷一遍。
+z> 指南针没有错，它指的只是另一个北。
+z= 汉代司南的模型
+e In the 11th century Shen Kuo wrote that the needle always points slightly east and not due south. Magnetic north and true north are not the same place; the difference varies from town to town and from year to year. That is why the numbers on airport runways have to be repainted now and then.
+e> The compass isn't wrong. It points to another north.
+e= Model of a Chinese compass of the Han dynasty
+p Model Si Nan of Han Dynasty.jpg
+s precession,mercator
+
+@dateline time International Date Line | 国际日期变更线
+t 消失的一天 | The day that wasn't
+z 2011 年，萨摩亚没有 12 月 30 日：人们星期四晚上睡下，醒来是星期六。为了和澳大利亚、新西兰同一天上班，它从日界线的一边搬到了另一边。那天过生日的人，只好等到明年。
+z> 日子是约定的，所以也可以约定没有。
+z= 日界线两侧的大小代奥米德岛
+e In 2011 Samoa had no 30 December. People went to bed on Thursday and woke up on Saturday. To share its working week with Australia and New Zealand, the country had moved to the other side of the date line. Those with a birthday that day had to wait a year.
+e> A date is an agreement, so it can be agreed away.
+e= The Diomede Islands, with the date line between them
+p Diomede Islands Bering Sea Jul 2006.jpg | 35 50
+s baarle,feb30
+
+@dazzle war Dazzle camouflage | 炫目迷彩
+t 炫目迷彩 | Dazzle camouflage
+z 一战时，英国给几千艘船涂上斑马一样的条纹。它不是为了藏起来，海上根本藏不住，而是让潜艇的观测员看不准船往哪边开、开多快。画家威尔金森想出了它，有没有用，至今说不清。
+z> 藏不住的时候，就让人看错。
+z= 涂着眩晕迷彩的军舰
+e In the First World War Britain painted thousands of ships in stripes like zebras. It was not to hide them, for at sea nothing hides. It was to keep the man at the periscope from telling which way they were going and how fast. The painter Norman Wilkinson thought of it; whether it worked is still not clear.
+e> If you can't be hidden, be misread.
+e= A dazzle ship
+p USS West Mahomet (ID-3681) cropped.jpg
+s pepperedmoth,anamorphosis
+
+@maginot war Maginot Line | 马奇诺防线
+t 马其诺防线 | Maginot Line
+z 法国花了十年，在德法边境修起地下铁路、发电厂和旋转炮塔，专为不让上一场战争重演。1940 年，德军从北边的森林绕了过去。防线本身，几乎没有被攻破过。
+z> 它守住了它该守的地方，只是战争没有从那里来。
+z= 马其诺防线的一座工事
+e For ten years France built underground railways, power stations and turning turrets along the German border, so that the last war should not happen again. In 1940 the Germans came through the forests to the north. The line itself was hardly ever broken.
+e> It held what it was meant to hold. The war came another way.
+e= A fort of the Maginot Line
+p Maginot line 1.jpg
+s rabbitfence,potemkin
+
+@ghostarmy war Ghost Army | -
+t 幽灵部队 | Ghost Army
+z 1944 年，一千一百名美国士兵用充气坦克、录好的行军声和假电报，冒充两个师，在欧洲演了二十多场戏。队里多是艺术学校的学生和广告人。直到 1996 年，这段经历才解密。
+z> 他们打过的仗里，最成功的是没有打起来的那些。
+z= 充气的假坦克
+e In 1944 some 1,100 American soldiers with inflatable tanks, recordings of columns on the march and faked radio traffic passed for two divisions, and gave more than twenty performances across Europe. Many were art students and advertising men. It stayed secret until 1996.
+e> Their best battles were the ones that didn't take place.
+e= A dummy tank, inflated
+p DummyShermanTank.jpg
+s potemkin,trojan
+
+@petrov war 1983 Soviet nuclear false alarm incident | 1983年苏联核警报误报事件
+t 彼得罗夫的一夜 | The night of Stanislav Petrov
+z 1983 年 9 月 26 日凌晨，苏联预警系统显示五枚美国导弹正在飞来。值班军官彼得罗夫该做的是立刻上报。他想：真要开战，不会只打五枚。他报告说是误报。那是云层反射的阳光。
+z> 有时候，世界靠的是一个人没有照章办事。
+z= 切尔诺贝利附近的苏联预警雷达
+e In the early hours of 26 September 1983 the Soviet warning system showed five American missiles on their way. It was the duty of the officer on watch, Stanislav Petrov, to report it at once. He thought: nobody starts a war with five. He called it a false alarm. It was sunlight on clouds.
+e> Sometimes the world depends on one person not following the procedure.
+e= A Soviet early-warning radar near Chernobyl
+p DUGA Radar Array near Chernobyl, Ukraine 2014.jpg
+s deadman,byzantine
+
+@truce war Christmas truce | 聖誕節休戰
+t 圣诞节休战 | Christmas truce
+z 1914 年平安夜，西线的德国士兵在战壕上点起蜡烛唱歌，对面的英国士兵跟着唱。第二天，约十万人走进无人地带，交换香烟，合影，有人踢了球。将军们下令：以后不许再有。以后也几乎没有了。
+z> 停战不需要命令，打仗才需要。
+z= 1914 年圣诞节，英德士兵站在一起
+e On Christmas Eve 1914 German soldiers put candles on their trenches and sang, and the British across from them joined in. Next day some 100,000 men walked out into no man's land, swapped cigarettes, had their picture taken; some played football. The generals ordered that it must not happen again, and it hardly did.
+e> It takes no order to stop fighting. It takes one to go on.
+e= British and German soldiers together, Christmas 1914
+p Christmas Truce 1914 IWM Q 50719.jpg
+s dmz,fools
+
+@caltrop war Caltrop | 蒺藜 (武器)
+t 铁蒺藜 | Caltrop
+z 四根尖刺，怎么扔，总有三根撑着地、一根朝天。两千多年前它对付战马，二战时扎卡车轮胎。防波堤上那些四脚的混凝土块用的是同一个道理：没有哪一面是“放错了”。
+z> 好的设计，是怎么摔都站得对。
+z= 罗马铁蒺藜
+e Four spikes: however you throw it, three stand on the ground and one points up. Over two thousand years ago it was meant for horses, in the Second World War for the tyres of lorries. The four-legged concrete blocks on breakwaters use the same idea: there is no wrong way up.
+e> Good design lands right however it falls.
+e= A Roman caltrop
+p Roman caltrop.jpg
+s haber,joint
+
+@trojan war Trojan Horse | 特洛伊木馬
+t 特洛伊木马 | Trojan Horse
+z 打了十年没有打开的城门，是特洛伊人自己打开的：他们把礼物拖了进去，还为此拆掉一段城墙。祭司拉奥孔警告过，送礼的希腊人也要提防。今天，最常见的入侵方式仍然是请你自己点一下。
+z> 最坚固的门，总是从里面打开的。
+z= 米科诺斯陶瓮上的木马，约公元前 670 年
+e The gates that ten years of war had not opened were opened by the Trojans themselves, who hauled the gift inside and pulled down part of the wall to do so. The priest Laocoön had warned them of Greeks bringing gifts. The commonest break-in today still asks you to click on something yourself.
+e> The strongest door is always opened from within.
+e= The horse on a jar from Mykonos, about 670 BC
+p Mykonos vase.jpg
+s thething,cuckoo
+
+@zonerouge war Zone rouge | -
+t 红色地带 | Zone Rouge
+z 一战结束后，法国把东北部一千多平方公里划为“红区”，凡尔登一带最多：没爆炸的炮弹和毒物太多，不许住人，不许耕种，种上了树。如今那里是安静的森林，地面仍是弹坑的形状。照现在的速度，清完还要几百年。
+z> 签字结束的战争，土地还没有签。
+z= 凡尔登的旧战场
+e After the First World War France marked more than a thousand square kilometres of its north-east as the red zone, much of it around Verdun. There were too many unexploded shells and too much poison, so nobody was to live or plough there, and trees were planted. It is quiet forest now, still shaped by craters. At the present rate it will take centuries to clear.
+e> The war was signed away. The ground has not signed.
+e= The old battlefield of Verdun
+p Battelfield Verdun.JPG
+s dmz,trinitite
+
+@carrots war Carrot | 胡萝卜
+t 吃胡萝卜能夜视？ | Carrots and night vision
+z 二战时，英国夜航飞行员战绩惊人，报纸说是因为胡萝卜吃得多。其实他们装上了机载雷达，不想让德国人知道。胡萝卜正好过剩，政府便顺水推舟。八十年后，家长还在这样劝孩子。
+z> 最长寿的谣言，往往对谁都没有坏处。
+z= 胡萝卜
+e In the war Britain's night fighters did astonishingly well, and the papers put it down to carrots. In fact they had radar on board, which the Germans were not to know. There was a glut of carrots, so the government was glad to agree. Eighty years later parents still tell it to their children.
+e> The rumours that live longest are those that do nobody any harm.
+e= Carrots
+p Vegetable-Carrot-Bundle-wStalks.jpg | 12 50
+s ghostarmy,nocebo
+
+@palimpsest past Archimedes Palimpsest | 阿基米德重寫本
+t 重写本 | Palimpsest
+z 1229 年，一位修士缺羊皮纸，便刮掉一本旧书的字，写上祷文。旧书是阿基米德。七百多年后，科学家用紫外线和同步辐射把底下的字照了出来，里面有别处全都失传的著作。
+z> 刮掉它的人，也是把它保存下来的人。
+z= 阿基米德重写本
+e In 1229 a monk short of parchment scraped the writing off an old book and wrote prayers on it. The old book was Archimedes. More than seven hundred years later ultraviolet light and X-rays from a synchrotron brought the lower writing out, with works that survive nowhere else.
+e> The man who scraped it off was also the one who saved it.
+e= The Archimedes Palimpsest
+p Codex ephremi (The S.S. Teacher's Edition-The Holy Bible - Plate XXIV).jpg
+s pentimento,geniza
+
+@geniza past Cairo Geniza | 开罗隔匿臜
+t 开罗基尼扎 | Cairo Geniza
+z 犹太人不扔写有上帝之名的纸，便把旧纸塞进开罗会堂的一间阁楼，一塞就是近千年。里面有圣经，也有购物单、情书、欠条和孩子的习字。四十万张废纸，成了中世纪最细的一份日常生活档案。
+z> 没有人打算留给后世的东西，说的话最真。
+z= 基尼扎残页
+e Jews don't throw away paper that may bear the name of God, so they stuffed old papers into an attic of a synagogue in Cairo, for nearly a thousand years. There were Bibles, and shopping lists, love letters, debts, a child's writing exercises. Four hundred thousand scraps make the finest record of daily life in the Middle Ages.
+e> What nobody meant to leave to posterity speaks most truly.
+e= A leaf from the Geniza
+p Bab voc fragment 2.jpg
+s dunhuang,palimpsest
+
+@damnatio past Damnatio memoriae | 記錄抹煞
+t 除忆诅咒 | Damnatio memoriae
+z 罗马皇帝卡拉卡拉杀了弟弟盖塔，下令把他从一切雕像、铭文和画上抹掉。这幅全家像里，盖塔的脸只剩一团空白。一千八百年后，大家看这幅画，第一眼看的就是那团空白。
+z> 用力抹掉的痕迹，比名字更显眼。
+z= 塞维鲁一家，左下的脸被抹去
+e The emperor Caracalla had his brother Geta killed and ordered him removed from every statue, inscription and painting. In this family portrait his face is a blank. Eighteen hundred years later the blank is the first thing anybody looks at.
+e> The mark of rubbing out is plainer than the name.
+e= The family of Septimius Severus, one face removed
+p Portrait of family of Septimius Severus - Altes Museum - Berlin - Germany 2017.jpg
+s taboo,pierre
+
+@chainedlibrary past Chained library | -
+t 锁链图书馆 | Chained library
+z 印刷术之前，一本书抵得上一座农庄，图书馆便给每本书拴上铁链，链子刚好够拿到桌前读。书脊朝里放，免得链子打结。锁住它，正是为了让人人都能来读。
+z> 有时候锁不是为了不给，是为了还在。
+z= 赫里福德大教堂的锁链书架
+e Before printing a book could cost as much as a farm, so libraries put each on a chain just long enough to reach the desk. The spines faced inwards, to keep the chains from tangling. The books were locked up so that everyone could come and read them.
+e> A lock is not always there to refuse you; it may be why the thing is still there.
+e= A chained bookcase in Hereford Cathedral
+p Libraries in the Medieval and Renaissance Periods Figure 4.jpg
+s index,cardcatalog
+
+@herculaneum past Herculaneum papyri | -
+t 赫库兰尼姆古卷 | Herculaneum papyri
+z 公元 79 年的火山把一座别墅的图书馆烧成了炭卷，一碰就碎。2023 年，几个大学生用 CT 扫描和机器学习，从没有打开的卷子里读出了第一个词：紫色。
+z> 等了两千年的读者，是不用打开书的那一种。
+z= 炭化的纸草卷
+e In AD 79 the volcano charred the library of a villa into rolls that crumble at a touch. In 2023 students using CT scans and machine learning read the first word from inside one that had never been opened: purple.
+e> After two thousand years came a reader who needn't open the book.
+e= Charred rolls
+p Herculaneum papyri.jpg
+s phonautograph,vinegar
+
+@wunderkammer past Cabinet of curiosities | 珍奇屋
+t 珍奇屋 | Cabinet of curiosities
+z 十六世纪的收藏家把鳄鱼标本、贝壳、古币和“独角兽的角”挤在同一间屋里，按好奇来排，不按学科。后来科学家把它们分门别类，搬进了博物馆，屋子空了，那种什么都想看一眼的心情也少了一点。
+z> 分类让人找得到，不分类让人撞得上。
+z= 那不勒斯的因佩拉托珍奇屋，1599 年
+e Collectors of the 16th century crammed crocodiles, shells, old coins and the horn of a unicorn into one room, arranged by curiosity and not by subject. Later science sorted them and moved them to museums, and something of the wish to look at everything stayed behind in the empty room.
+e> Order lets you find things. Disorder lets you run into them.
+e= Ferrante Imperato's cabinet in Naples, 1599
+p RitrattoMuseoFerranteImperato.jpg
+s bowerbird,cardcatalog
+
+@cardcatalog past Library catalog | 卡片目錄
+t 卡片目录 | The card catalogue
+z 1791 年，法国革命政府没收了大批教会藏书，要编一份全国书目，缺纸，就写在扑克牌的背面。卡片目录由此开始，用了两百多年。2015 年，最大的印制商印完最后一批，停了机器。
+z> 从前找一本书，手指会先经过几十本别的书。
+z= 国会图书馆的卡片目录
+e In 1791 the French Revolution had seized the libraries of the Church and wanted a list of all the books. Paper was short, so it was written on the backs of playing cards. That was the beginning of the card catalogue. The largest printer of cards ran off its last batch in 2015.
+e> To look for one book, your fingers used to pass dozens of others.
+e= The card catalogue of the Library of Congress
+p Yale card catalog.jpg
+s wunderkammer,chainedlibrary
+
+@dunhuang past Dunhuang manuscripts | 敦煌文獻
+t 藏经洞 | The library cave
+z 十一世纪初，有人把几万卷经书、契约和账本封进敦煌的一间小洞，抹上泥，再画上壁画。原因没有人知道。1900 年，道士王圆箓扫沙子时发现了墙上的裂缝。里面有 868 年印的《金刚经》，现存最早标有日期的印刷书。
+z> 封起来的人忘了说原因，反倒让它们活了下来。
+z= 868 年《金刚经》
+e Early in the 11th century somebody shut tens of thousands of scrolls, contracts and accounts into a small cave at Dunhuang, plastered it over and had the wall painted. Nobody knows why. In 1900 the monk Wang Yuanlu, clearing sand, saw a crack. Inside was a Diamond Sutra printed in 868, the oldest dated printed book we have.
+e> Whoever sealed them up forgot to say why, and so they lived.
+e= The Diamond Sutra of 868
+p Jingangjing.jpg
+s geniza,crypt
+
+@stelae past Stele Forest | 西安碑林
+t 石头课本 | The stone classics
+z 837 年，唐朝把十二部儒家经典共六十多万字刻在 114 块石碑上，立在长安的国子监，给抄书的人核对。书会抄错，石头不会。真要用时，人们便拓一张带走，石碑于是被一点点磨平。
+z> 标准立得太好用，也会被用坏。
+z= 西安碑林
+e In 837 the Tang dynasty had twelve classics, more than 600,000 characters, cut into 114 slabs and set up at the academy in Chang'an, so that copyists could check their text. Books pick up errors, stone doesn't. People took rubbings home, and little by little that wore the letters flat.
+e> A standard can be so useful that it is used up.
+e= The Forest of Stelae in Xi'an
+p 碑林10号.JPG
+s rosetta,movabletype
+
+@terracotta past Terracotta Army | 秦始皇兵马俑
+t 兵马俑 | Terracotta Army
+z 兵马俑本来是彩色的，红袍绿裤，粉脸黑发。埋了两千多年，漆层下的生漆一遇干空气，几分钟就卷曲脱落。所以秦始皇的主墓室至今没有打开：考古学家在等保存的办法。
+z> 最难的发掘，是忍住不挖。
+z= 兵马俑一号坑
+e The terracotta soldiers were painted: red coats, green trousers, pink faces, black hair. After two thousand years in the ground the lacquer beneath the paint curls and drops off within minutes in dry air. So the emperor's own tomb is still closed: the archaeologists are waiting until they know how to keep what they find.
+e> The hardest digging is not to dig.
+e= Pit 1 of the terracotta army
+p 51714-Terracota-Army.jpg
+s lascaux,crypt
+
+@moai past Moai | 摩艾石像
+t 摩艾石像 | Moai
+z 复活节岛的传说讲，石像是自己走到海边的，人们当作神话听。2012 年，研究者用三根绳子左右拉动一座五吨重的复制品，它真的摇摇晃晃地走了起来。
+z> 有的神话，是被当成了神话的说明书。
+z= 复活节岛的石像
+e The statues of Easter Island walked to the coast by themselves, say the islanders, and it was taken for a myth. In 2012 researchers with three ropes rocked a replica of five tonnes from side to side, and it waddled along.
+e> Some myths are instructions that nobody recognised.
+e= Statues on Easter Island
+p AhuTongariki.JPG
+s rongorongo,erratic
+
+@gobekli past Göbekli Tepe | 哥贝克力石阵
+t 哥贝克力石阵 | Göbekli Tepe
+z 一万一千多年前，土耳其东南部的人还没有种地、没有陶器，却立起了五米多高的石柱，刻上狐狸和蝎子。过去以为先有农业，才有余力盖神庙；这里提出了反过来的可能：为了一起盖它，人们才学会种地。
+z> 也许不是吃饱了才聚在一起，而是想聚在一起，才需要吃饱。
+z= 哥贝克力石阵
+e More than eleven thousand years ago people in south-east Turkey, without crops or pottery, set up pillars over five metres high and carved foxes and scorpions on them. First came farming, it was thought, and then the leisure for temples. Here it may have been the other way round: to build it together they learned to farm.
+e> Perhaps they didn't gather because they were fed; they had to be fed because they wished to gather.
+e= Göbekli Tepe
+p Göbekli Tepe, Urfa.jpg
+s seastar,moai
+
+@nazca past Nazca lines | 纳斯卡线条
+t 纳斯卡线条 | Nazca Lines
+z 秘鲁沙漠里的蜂鸟、猴子和几公里长的直线，是人们搬开深色石块、露出浅色地面画成的，两千年来没有风雨来擦掉。最完整的样子要从空中才看得见，而画它的人从没到过空中。
+z> 画给看不见的读者，也可以画得很直。
+z= 纳斯卡的线条
+e Hummingbird, monkey and lines kilometres long were drawn in the desert of Peru by moving dark stones off pale ground, and in two thousand years neither wind nor rain has wiped them away. They are seen best from the air, where those who made them never were.
+e> You can draw straight for a reader you will never see.
+e= Lines at Nazca
+p Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 49.JPG
+s goldenrecord,fairycircle
+
+@lascaux past Lascaux | 拉斯科洞窟壁画
+t 拉斯科洞窟 | Lascaux
+z 1940 年，几个少年和一条狗发现了这个画满野牛和马的山洞。一万七千年没有事，开放参观十五年，人的呼吸就让墙上长出了绿藻。1963 年它永远关上了，游客现在看的是隔壁的复制品。
+z> 太多人想亲眼看见，于是谁也看不见了。
+z= 拉斯科的壁画
+e In 1940 some boys and a dog found this cave full of bulls and horses. It had come through 17,000 years. After fifteen years of visitors their breath had made green algae grow on the walls. In 1963 it was shut for good, and people now look at a copy next door.
+e> So many wished to see it with their own eyes that nobody can.
+e= Paintings in the cave of Lascaux
+p Lascaux painting.jpg
+s terracotta,bristlecone
+
+@claytablet past Clay tablet | 泥板
+t 泥板 | Clay tablet
+z 公元前 612 年，尼尼微城破，亚述王的图书馆烧了。羊皮和蜡板化成灰，三万块泥板却被大火烧成了陶，反而更结实，留到今天。《吉尔伽美什》就在其中。
+z> 要让一座图书馆传下去，也许该用不怕火的那种字。
+z= 楔形文字泥板
+e When Nineveh fell in 612 BC the library of the Assyrian king burned. Leather and wax were gone, but thirty thousand tablets of clay were fired into pottery and came out tougher than before. The epic of Gilgamesh was among them.
+e> If a library is to last, perhaps write it in something that fire improves.
+e= A tablet in cuneiform
+p Tablet Rimush Louvre AO5476.jpg
+s linearb,domesday
+
+@eanasir past Complaint tablet to Ea-nāṣir | 致埃阿納齊爾投訴泥板
+t 三千七百年前的差评 | A complaint to Ea-nasir
+z 公元前 1750 年前后，乌尔的商人埃亚—纳西尔收到一封投诉信：铜的成色不对，信使还受了怠慢，把钱还给我。人们在他家里挖出了不止一封这样的信，他全都留着。
+z> 名垂青史的方式有很多种，其中一种是差评。
+z= 投诉泥板
+e About 1750 BC the merchant Ea-nasir of Ur got a letter: the copper is not what you promised, you were rude to my messenger, give me back my money. More than one such letter was dug up in his house. He had kept them all.
+e> There are many ways into history, and one is a bad review.
+e= The complaint
+p Complaint tablet to Ea-Nasir 2023.JPG
+s linearb,lemons
+
+@yongle past Yongle Encyclopedia | 永乐大典
+t 永乐大典 | Yongle Encyclopedia
+z 1408 年，两千多名学者把能找到的书都抄进了一万一千多册，没有删，没有改。正本后来不知去向，至今没有线索；副本被偷、被烧、被抢，剩下四百来册，散在世界各地。
+z> 收得最全的那一部，也只有一部。
+z= 《永乐大典》
+e By 1408 more than two thousand scholars had copied every book they could find into over eleven thousand volumes, nothing cut and nothing changed. The original has vanished without trace. The one copy was stolen, burned and looted, and some four hundred volumes are left, scattered over the world.
+e> The most complete of all collections was still only one.
+e= The Yongle Encyclopedia
+p 永樂大典 04.jpg
+s claytablet,seedvault
+
+@crypt past Crypt of Civilization | 文明窖藏
+t 8113 年再打开 | The Crypt of Civilization
+z 1940 年，亚特兰大一所大学封上了一间地下室，写明公元 8113 年才可以打开。里面有微缩胶卷、口琴、唐老鸭玩具，门口放着一台教人学英语的机器，因为到那时，大概没有人会了。
+z> 真想让六千年后的人看懂，先要承认他们不认识我们。
+z= 封存之前的地下室
+e In 1940 a university in Atlanta sealed a room underground, not to be opened before the year 8113. Inside are microfilms, a harmonica and a toy Donald Duck, and by the door stands a machine that teaches English, since by then probably nobody will know it.
+e> To be understood in six thousand years, begin by admitting that they won't know us.
+e= The room before it was sealed
+p Crypt of civilization.jpg
+s goldenrecord,onkalo
+
+@onkalo past Onkalo spent nuclear fuel repository | 安克羅核廢料貯存庫
+t 十万年的仓库 | Onkalo
+z 芬兰在地下四百多米的花岗岩里挖隧道，存放核废料，要安全十万年。难题在于门口写什么：没有一种文字传得了那么久，危险的标志可能反而引人来挖。有人主张，最好的办法是让人彻底忘记它。
+z> 有一种责任，是对还不会说我们语言的人说话。
+z= 安克罗的隧道
+e Finland is digging tunnels in granite more than 400 metres down for its nuclear waste, which must be safe for 100,000 years. The puzzle is what to write at the entrance: no script has ever lasted that long, and a warning may only invite people to dig. Some hold that the best thing would be to have it forgotten.
+e> There is a duty to speak to people who will not know our language.
+e= A tunnel at Onkalo
+p Onkalo 2.jpg
+s crypt,trinitite
+
+@vinegar past Vinegar syndrome | -
+t 醋酸综合症 | Vinegar syndrome
+z 档案馆的人一打开铁盒，闻到醋味，就知道来晚了：醋酸片基正在分解，收缩、卷曲、变脆。更糟的是，它放出的酸气会让旁边的胶片也开始发酸，一盒传一盒。
+z> 记忆坏掉的时候，是有气味的，而且会传染。
+z= 患了“醋酸综合症”的胶片
+e An archivist opens the tin, smells vinegar, and knows that it is late: the acetate is breaking down, and the film shrinks, curls and turns brittle. Worse, the acid it gives off starts the films beside it, tin after tin.
+e> When memory goes bad it has a smell, and it is catching.
+e= Film with vinegar syndrome
+p Vinegar Syndrome D.D. Teoli Jr (2).jpg
+s nitrate,domesday

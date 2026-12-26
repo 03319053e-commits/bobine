@@ -1,0 +1,439 @@
+@goodhart num Goodhart's law | 古德哈特定律
+t 古德哈特定律 | Goodhart's law
+z 1975 年，经济学家古德哈特发现，央行刚把某个货币指标定为目标，它和经济之间的稳定关系就散了。苏联笑话里讲得更直白：钉子厂按重量考核，就造一颗巨钉；按数量考核，就造一地没用的小钉。
+z> 数字一旦成了目标，就不再说实话。
+z= 铁钉
+e In 1975 the economist Charles Goodhart noticed that a monetary measure stopped tracking the economy as soon as the bank steered by it. The Soviet joke version: pay a nail factory by weight and it makes one giant nail, by number and it makes a heap of useless pins.
+e> Once a number is the goal, it stops telling you the truth.
+e= Nails
+p Clou 127.jpg
+s cobra,simpson
+
+@regression num Regression toward the mean | -
+t 回归均值 | Regression toward the mean
+z 高尔顿量过上千人的身高，发现特别高的父母，孩子往往没那么高；特别矮的，孩子又会高一些。极端的结果里总掺着运气，下一次运气不在，数值便退回平均。
+z> 挨骂之后的进步、得奖之后的平庸，多半只是运气回了家。
+z= 高尔顿板：小球一层层碰撞，堆成钟形
+e Francis Galton measured families and found that very tall parents have children less tall, and very short parents children less short. Every extreme result contains some luck, and luck does not repeat itself.
+e> Much of what we credit to scolding, or blame on praise, is only luck going home.
+e= A Galton board: beads bounce through pins and pile up in the shape of a bell
+p Galton box.jpg | 50 72
+s gambler,survivorship
+
+@simpson num Simpson's paradox | 辛普森悖论
+t 辛普森悖论 | Simpson's paradox
+z 1973 年，伯克利研究生院录取了 44% 的男生，却只录取 35% 的女生。可是逐个院系看，这种偏向几乎消失，有的还略偏女生：她们更多地申请了名额最少的院系。
+z> 同一份数据，合起来和拆开来，可以讲出相反的故事。
+z= 伯克利加州大学的萨瑟门
+e In 1973 Berkeley's graduate school admitted 44 percent of the men and 35 percent of the women who applied. Department by department the gap all but vanished, and some leaned towards women: they had applied where places were scarcest.
+e> The same figures can tell opposite stories, depending on where you draw the lines.
+e= Sather Gate, University of California, Berkeley
+p Sather Gate at University of California, Berkeley, California LCCN2013633500 (edited).jpg
+s goodhart,survivorship
+
+@survivorship num Survivorship bias | 倖存者偏差
+t 幸存者偏差 | Survivorship bias
+z 二战时，军方想给返航轰炸机弹孔最多的部位加装甲。统计学家瓦尔德说，应该加在没有弹孔的地方：那些部位中弹的飞机，都没能飞回来。
+z> 最要紧的证据，常常在没回来的那些里面。
+z= 返航飞机弹孔分布的示意图
+e During the war, officers wanted armour where returning bombers had the most holes. The statistician Abraham Wald said to put it where there were none: planes hit there had not come back.
+e> The evidence that matters most is often among those who never returned.
+e= Where returning aircraft had been hit, drawn to show the idea
+p Survivorship-bias.svg
+s simpson,lindy
+
+@pigeonhole num Pigeonhole principle | 鴿巢原理
+t 鸽巢原理 | Pigeonhole principle
+z 十只鸽子住进九个格子，至少有一格要挤两只。就凭这句大实话可以证明：北京一定有两个人头发根数完全相同，而且一根也不用数。
+z> 人比位置多的时候，不必看见谁在挤，也知道有人在挤。
+z= 十只鸽子，九个格子
+e Put ten pigeons into nine holes and one hole must hold two. From this truism it follows that two people in Beijing have exactly the same number of hairs, and nobody has to count.
+e> Where there are more people than places, the crowding can be proved without being seen.
+e= Ten pigeons, nine holes
+p TooManyPigeons.jpg
+s arrow,fourcolor
+
+@quasicrystal num Quasicrystal | 准晶体
+t 准晶体 | Quasicrystal
+z 1982 年，谢赫特曼看到一种教科书说不可能存在的晶体对称。组长让他回去重读课本，随后请他离开课题组。2011 年，他一个人领了诺贝尔化学奖。
+z> “不可能”有时只是说：课本里还没有。
+z= 铝钯锰准晶表面的原子模型
+e In 1982 Dan Shechtman saw a crystal with a symmetry that the textbooks ruled out. The head of his group told him to reread the textbook, then asked him to leave. In 2011 he received the Nobel Prize in Chemistry, alone.
+e> Impossible may only mean: not in the book yet.
+e= Model of the atoms on the surface of an aluminium-palladium-manganese quasicrystal
+p Quasicrystal1.jpg
+s girih,semmelweis
+
+@coastline num Coastline paradox | -
+t 海岸线悖论 | Coastline paradox
+z 英国的海岸线有多长？用 200 公里的尺子量是 2400 公里，用 50 公里的尺子量是 3400 公里；尺子越短，量到的弯越多。理查森本来在研究漫长的国界会不会引发战争，却发现西班牙和葡萄牙给出的共同边界，长度能差出两成。
+z> 有些问题没有答案，因为问的人没说用哪把尺。
+z= 挪威的峡湾海岸
+e How long is the coast of Britain? About 2,400 km with a 200 km ruler, 3,400 km with a 50 km one: the shorter the ruler, the more bends it finds. Lewis Fry Richardson came upon this while asking whether long borders lead to wars.
+e> Some questions have no answer until you say which ruler you mean.
+e= Fjords on the coast of Norway
+p Fjords of Norway 2.jpg
+s mercator,birtawil
+
+@gambler num Gambler's fallacy | 賭徒謬誤
+t 赌徒谬误 | Gambler's fallacy
+z 1913 年 8 月，蒙特卡洛赌场的轮盘连出 26 次黑。赌客认定“该出红了”，一路加注，输掉几百万法郎。轮盘没有记忆，每一次都从头开始。
+z> “该轮到我了”——没有谁在记这本账。
+z= 轮盘
+e In August 1913 a roulette wheel in Monte Carlo landed on black 26 times running. Players lost millions betting that red was due. The wheel has no memory; every spin starts from nothing.
+e> Nobody keeps the account that says it must be your turn.
+e= A roulette wheel
+p 13-02-27-spielbank-wiesbaden-by-RalfR-094.jpg
+s regression,omikuji
+
+@braess num Braess's paradox | 布雷斯悖论
+t 布雷斯悖论 | Braess's paradox
+z 给拥堵的路网加一条新路，每个人都挑最快的走，结果可能人人更慢。反过来也成立：首尔拆掉市中心的高架路，让清溪川重见天日，周围的车流反而快了。
+z> 给每个人多一个选择，加起来可以更糟。
+z= 首尔清溪川，上面的高架路已经拆除
+e Add a road to a crowded network, let everyone take the quickest way, and everyone may arrive later. It works in reverse: when Seoul tore down an elevated motorway to free the Cheonggyecheon stream, traffic around it moved faster.
+e> One more choice for each can leave everybody worse off.
+e= The Cheonggyecheon in Seoul, once buried under a motorway
+p Cheonggyecheon stream at sunrise with trees in Seoul.jpg
+s commons,desirepath
+
+@zero num 0 | 0
+t 零 | Zero
+z 巴比伦人早就会留一个空位；把“没有”当成一个数来加减乘除的，是印度数学家。628 年，婆罗摩笈多写下零的运算规则。这套数字经阿拉伯传入欧洲，一度让人起疑：1299 年，佛罗伦萨禁止钱商用它记账。
+z> 给“没有”一个位置，后面的一切才数得下去。
+z= 巴赫沙利手稿，黑点就是零
+e Others had left a gap; in 628 the Indian mathematician Brahmagupta wrote rules for calculating with nothing. The new figures reached Europe through Arabic and met suspicion: in 1299 Florence forbade its money changers to keep books in them.
+e> Give nothing a place of its own and you can count as far as you like.
+e= The Bakhshali manuscript; the dots are zeros
+p Bakhshali manuscript.jpg
+s ryoanji,linearb
+
+@avalanche num Self-organized criticality | 自组织临界性
+t 自组织临界性 | Self-organized criticality
+z 一粒一粒往沙堆上撒沙，坡度会自己长到将塌未塌的程度。此后每一粒都可能只滚两下，也可能带下整面坡，事先看不出差别。地震和山火的大小分布，也像这堆沙。
+z> 问哪一粒沙该负责，是问错了问题。
+z= 雪崩
+e Drop sand grain by grain and the pile builds itself to the verge of collapse. From then on a grain may roll an inch or bring down a slope, and nothing tells them apart beforehand. Earthquakes and forest fires come in the same mix of sizes.
+e> Asking which grain was to blame is the wrong question.
+e= An avalanche
+p Avalanche on Everest.jpg
+s sorites,normalaccident
+
+@lindy num Lindy effect | 林迪效应
+t 林迪效应 | Lindy effect
+z 纽约林迪熟食店里，喜剧演员爱猜同行的节目还能演多久。由此长出一条经验：不会自然老死的东西，已经活得越久，预期还能活得越久。读了两千年的书，多半比去年的畅销书长命。
+z> 时间是最严的编辑，它留过的稿子，多半还会留。
+z= 巨石阵，立了约五千年
+e Comedians at Lindy's, a New York delicatessen, liked to guess how long a colleague's run would last. The rule that grew from it: for things that do not age, every year survived promises another. A book read for two thousand years will probably outlive last year's bestseller.
+e> Time is the strictest editor, and mostly keeps what it has kept.
+e= Stonehenge, some five thousand years old
+p Stonehenge2007 07 30.jpg
+s ise,bristlecone
+
+@arrow num Arrow's impossibility theorem | 阿罗悖论
+t 阿罗不可能定理 | Arrow's impossibility theorem
+z 1951 年，阿罗证明：选项一旦有三个以上，就没有一种排序投票的办法能同时满足几条看似最起码的公平要求，除非由一个人说了算。
+z> 每种投票制度都有自己的不公平，选制度就是选哪一种。
+z= 透明投票箱
+e In 1951 Kenneth Arrow proved that with three or more options no way of combining ranked ballots can meet a handful of modest demands for fairness, unless one person decides for everybody.
+e> Every voting system is unfair in its own way; choosing one means choosing which.
+e= Transparent ballot boxes
+p Виборчі урни в Україні.jpg
+s kleroterion,liberumveto
+
+@fourcolor num Four color theorem | 四色定理
+t 四色定理 | Four color theorem
+z 给地图上色，邻区不同色，四种颜色就够。1976 年的证明让计算机查验了一千八百多种情形，没有人能亲手核对。数学家为此争论：一个没人读得完的证明，算不算证明？
+z> 被机器说服，和真的明白，是两回事。
+z= 只用四种颜色填满的图
+e Four colours are enough for any map. The proof of 1976 had a computer go through some 1,800 cases, more than anyone could check by hand, and mathematicians argued whether a proof that nobody can read is one.
+e> To be convinced by a machine is not the same as to understand.
+e= A figure filled with four colours
+p Four Colour Map Example.svg
+s pigeonhole,turk
+
+@y2k comp Year 2000 problem | 2000年问题
+t 千年虫 | The year 2000 problem
+z 早年内存昂贵，程序用两位数记年份，到了 2000 年，计算机会以为回到了 1900。全世界花了约三千亿美元提前修补，那一夜几乎平安无事，于是有人说当初是小题大做。
+z> 预防做得越好，看上去越像多此一举。
+z= 2000 年 1 月 3 日，法国一所工程学院的电子牌写着“1900 年”
+e Memory was dear, so programs stored years in two digits, and 2000 would have looked like 1900. The world spent some 300 billion dollars on repairs. The night passed quietly, and many concluded that there had been no danger.
+e> Prevention that works looks like a waste of money.
+e= On 3 January 2000 a French engineering school's sign welcomed visitors in 1900
+p Bug de l'an 2000.jpg
+s techdebt,smallpox
+
+@rubberduck comp Rubber duck debugging | 小黄鸭调试法
+t 小黄鸭调试法 | Rubber duck debugging
+z 程序出了错又找不到，就对着一只橡皮鸭逐行解释代码。讲着讲着，自己就听出了哪里不对。鸭子一句话也不用说。
+z> 讲给别人听，是逼自己补上悄悄跳过的那一步。
+z= 程序员桌上的橡皮鸭
+e When a bug will not show itself, programmers explain the code line by line to a rubber duck. Somewhere in the telling they hear the mistake. The duck says nothing.
+e> We explain things to others to find the step we had skipped ourselves.
+e= The duck at work
+p Rubber duck assisting with debugging.jpg
+s eliza,cave
+
+@automaton comp Cellular automaton | 細胞自動機
+t 元胞自动机 | Cellular automaton
+z 一排格子，每格只看左右邻居，按一条极简单的规则变黑或变白。有些规则会长出谁也预测不了的图案，而织锦芋螺的壳上，早就画着几乎一样的花纹。
+z> 复杂不需要复杂的作者，守规矩的邻居就够了。
+z= 织锦芋螺
+e A row of cells, each turning black or white by looking only at its neighbours. Some of these tiny rules grow patterns that nobody can predict, and the shell of the textile cone snail has long carried one that looks almost the same.
+e> Complexity needs no complicated author, only neighbours who keep to a rule.
+e= A textile cone snail
+p Textile cone.JPG
+s murmuration,termites
+
+@corerope comp Core rope memory | -
+t 绳芯存储器 | Core rope memory
+z 阿波罗飞船的程序是织出来的：铜线穿过磁环是 1，从旁边绕过去是 0。工程师叫它“小老太太存储器”，因为把登月软件一针一线织进去的，是工厂里的女工。
+z> 通往月球的路上，有一段是针线活。
+z= 阿波罗制导计算机的绳芯存储器
+e The programs that flew to the Moon were woven. A wire through a magnetic core meant one, a wire around it zero, and women in a factory threaded them by hand. The engineers called it little old lady memory.
+e> Part of the road to the Moon was needlework.
+e= Rope memory from the Apollo guidance computer
+p Agc rope.jpg
+s jacquard,radiumgirls
+
+@antikythera comp Antikythera mechanism | 安迪基西拉机械装置
+t 安迪基西拉机械 | Antikythera mechanism
+z 1901 年从希腊沉船里捞起的一块铜锈中，藏着三十多个齿轮，能推算日月的位置和日月食。同样精密的齿轮装置，此后一千多年没有再出现。
+z> 知识会断代，进步没有保证书。
+z= 安提基特拉机械最大的残片
+e A lump of green bronze raised from a Greek wreck in 1901 held some thirty gears that worked out the places of Sun and Moon and foretold eclipses. Nothing as intricate appeared again for more than a thousand years.
+e> Knowledge can be lost; progress comes with no guarantee.
+e= The largest fragment
+p Antikythera Fragment A (Front).webp
+s susong,scurvy
+
+@luddite comp Luddites | 盧德運動
+t 卢德派 | The Luddites
+z 1811 年起，英国纺织工人夜里结队砸织机。他们多是熟练工，恨的是厂主拿机器压低工钱。政府派出一万二千名士兵，议会规定砸机器可以判死刑。
+z> 问题从来不只是机器能做什么，还有好处归谁。
+z= 1812 年的版画《卢德派首领》
+e From 1811 English textile workers went out at night to smash looms. Most were skilled hands, and what they fought was the use of machines to cut their pay. The government sent 12,000 soldiers, and Parliament made frame-breaking a hanging matter.
+e> The question was never only what the machine can do, but who gets the gain.
+e= The Leader of the Luddites, a print of 1812
+p Luddite.jpg | 50 22
+s jacquard,jevons
+
+@turk comp Mechanical Turk | 土耳其行棋傀儡
+t 土耳其行棋傀儡 | Mechanical Turk
+z 1770 年亮相的自动下棋机赢过许多名人，拿破仑也在其中。柜子里其实藏着一位棋手。后来亚马逊用它的名字命名了一个平台，专把机器做不好的零活分给看不见的人。
+z> 看到会思考的机器，先看看柜子里有没有人。
+z= 18 世纪的剖面图：棋手怎样藏在柜中
+e The chess-playing automaton shown in 1770 beat many opponents, Napoleon among them. A chess master was hidden in the cabinet. Amazon later gave its name to a service that hands the small tasks machines can't do to people nobody sees.
+e> When a machine seems to think, look inside the cabinet.
+e= How the player might have been hidden, an 18th-century guess
+p Racknitz - The Turk 3.jpg
+s eliza,fourcolor
+
+@eliza comp ELIZA effect | ELIZA效應
+t ELIZA效应 | ELIZA effect
+z 1966 年，魏岑鲍姆写了个程序，大半时候只会把你的话改成问句，扮作心理医生。他的秘书明知那是程序，聊了几句之后却请他先出去一下。
+z> 对一个会说“请继续”的东西，我们很容易掏出心来。
+z= 和 ELIZA 的一段对话
+e In 1966 Joseph Weizenbaum wrote a program that mostly turned your words back into questions, in the manner of a therapist. His secretary, who knew what it was, soon asked him to leave the room.
+e> We readily give a heart to anything that says: please go on.
+e= A conversation with ELIZA
+p Video Game Museum in Berlin (44129332940).jpg
+s turk,facemars
+
+@domesday comp Digital dark age | 数字黑暗时代
+t 数字黑暗时代 | Digital dark age
+z 1086 年的《末日审判书》写在羊皮纸上，今天仍能读。1986 年，BBC 请上百万人为它做了一部激光视盘版；不到二十年，能播放的机器几乎绝迹，内容只好另行抢救。
+z> 最新的格式，往往最先失传。
+z= 1986 年的 BBC 末日书系统
+e The Domesday Book of 1086 can still be read. For its anniversary in 1986 the BBC and a million contributors made a new one on laserdisc. Within twenty years hardly a machine was left that could play it, and it had to be rescued.
+e> The newest format is often the first to be lost.
+e= The BBC Domesday system of 1986
+p VCF 2010 Domesday tray open.jpg
+s vinegar,claytablet
+
+@endian comp Endianness | 字节序
+t 大端与小端 | Big-endian, little-endian
+z 一个数存进内存，先放高位还是先放低位？两派争得不可开交。1980 年，丹尼·科恩借《格列佛游记》给他们起名“大端”和“小端”：小人国为了鸡蛋该从哪头敲开，打过几代人的仗。
+z> 有些争论，选哪边都行，要紧的是大家选同一边。
+z= 敲开的鸡蛋
+e Should a number be stored with its big end first or its little end? Engineers fought over it until Danny Cohen, in 1980, named the camps after Gulliver's Travels, where nations go to war over the right end to open an egg.
+e> In some quarrels either side will do, as long as everybody takes the same one.
+e= An egg, opened
+p Soft-boiled-egg.jpg | 50 35
+s gauge,shibboleth
+
+@byzantine comp Byzantine fault | 拜占庭将军问题
+t 拜占庭将军问题 | The Byzantine generals problem
+z 几位将军围城，只能靠信使商量是否进攻，而其中可能有叛徒，对不同的人说不同的话。1982 年，兰波特等人证明：只凭口信，叛徒必须少于三分之一，忠诚的人才能达成一致。
+z> 一个群体容得下多少说谎的人，是可以算出来的。
+z= 君士坦丁堡的狄奥多西城墙
+e Generals around a city can only send messengers, and some of them may be traitors who tell each side something else. In 1982 Lamport, Shostak and Pease proved that the loyal ones can be sure to agree only if fewer than a third are lying.
+e> How many liars a group can bear is a number that can be worked out.
+e= The Theodosian Walls of Constantinople
+p Theodosian Walls of Constantinople.jpg
+s prisoner,quorum
+
+@techdebt comp Technical debt | 技术负债
+t 技术债 | Technical debt
+z 坎宁安在 1992 年打过一个比方：先交付一版不够好的代码，好比借钱，能让你走得更快，前提是尽早还。不还，每改一处都要付利息，直到全部时间都用来付利息。
+z> 每一句“先这样吧”，都是以将来的自己的名义借的。
+z= 缠成一团的线缆
+e Ward Cunningham's comparison of 1992: shipping code that is not quite right is like borrowing. It speeds you up if you pay it back soon. If you don't, every change costs interest, until interest is all you pay.
+e> Every "leave it like that for now" is a loan in your future name.
+e= Cables
+p A jumble of fiber optic cables.jpg
+s y2k,vasa
+
+@jacquard comp Jacquard machine | 雅卡尔织布机
+t 雅卡尔提花机 | The Jacquard machine
+z 1804 年，雅卡尔用打孔卡控制每一根经线的起落，普通工人也能织出繁复的花纹。里昂的织工看到的是饭碗，巴贝奇看到的是怎样给机器下命令。
+z> 计算机的祖先里，有一台织布机。
+z= 带打孔卡的提花织机
+e In 1804 Jacquard let punched cards decide which threads rise, so that ordinary hands could weave what had taken a master. The weavers of Lyon saw their living go. Charles Babbage saw how to give orders to a machine.
+e> Among the ancestors of the computer is a loom.
+e= A loom with its chain of punched cards
+p A Jacquard loom showing information punchcards, National Museum of Scotland.jpg
+s luddite,corerope
+
+@rupert phys Prince Rupert's drop | 鲁珀特之泪
+t 鲁珀特之泪 | Prince Rupert's drop
+z 把熔化的玻璃滴进冷水，会得到一颗拖着细尾的泪珠。圆头经得起锤子，因为内部的应力把表面死死绷住；可只要折断尾巴，整颗瞬间炸成粉末。
+z> 有的坚固是绷出来的，要害在最细的地方。
+z= 几颗鲁珀特之泪
+e Let molten glass fall into cold water and it sets as a tear with a long tail. The head withstands a hammer, because the strain inside holds the skin tight. Snap the tail and the whole drop bursts into powder.
+e> Some strength is only tension, and its weak point is the thinnest part.
+e= Prince Rupert's drops
+p Prince Ruperts drops.jpg
+s tacoma,keystone
+
+@cherenkov phys Cherenkov radiation | 契忍可夫輻射
+t 切连科夫辐射 | Cherenkov radiation
+z 光在水里比在真空中慢四分之一。高速电子穿过水时能跑赢它，便拖出一道蓝光，好比飞机突破音障时的轰鸣。反应堆水池里的幽蓝就是这么来的。
+z> 规则没有被打破，只是换了地方，上限变低了。
+z= 爱达荷先进试验反应堆的堆芯
+e In water light travels a quarter slower than in empty space. Fast electrons overtake it there and trail a blue glow, as an aircraft trails its boom. That is the blue in the pool of a reactor.
+e> The law isn't broken; the limit is lower here.
+e= The core of the Advanced Test Reactor in Idaho
+p Advanced Test Reactor.jpg
+s trinitite,bowerbird
+
+@fatamorgana phys Fata Morgana (mirage) | 複雜蜃景
+t 法塔莫干纳 | Fata Morgana
+z 冷空气贴着海面，暖空气压在上面，光线弯曲，把地平线下的船和岛拉长、叠起、倒悬在空中。1818 年，约翰·罗斯被一道并不存在的山脉挡住，掉头返航；他还先用上司的名字给它命了名。
+z> 所有人都看见了，也不等于它在那里。
+z= 海平线上的蜃景
+e Cold air on the sea and warm air above it bend the light until ships and islands below the horizon hang stretched in the sky. In 1818 John Ross turned back before a mountain range that was not there. He had already named it after a superior.
+e> That everybody saw it doesn't mean that it was there.
+e= A mirage on the horizon
+p 20160607 Ferry FataMorgana Mirage BalticSea DSC01734 PtrQs.jpg
+s potemkin,facemars
+
+@foucault phys Foucault pendulum | 傅科摆
+t 傅科摆 | Foucault pendulum
+z 1851 年，傅科在巴黎先贤祠的穹顶下挂起 67 米长的摆。摆动的方向慢慢转开，却没有谁推它：转的是地板，是地球。人人都知道地球在转，这一次是站在屋里看着它转。
+z> 你觉得自己站着没动，是因为脚下动得太稳。
+z= 先贤祠里的傅科摆
+e In 1851 Léon Foucault hung a 67-metre pendulum under the dome of the Panthéon. Its swing slowly turned, though nothing pushed it: the floor was turning, and the Earth with it. Everybody knew that; now they could watch.
+e> You feel that you stand still because the ground moves so steadily.
+e= The pendulum in the Panthéon, Paris
+p Panthéon Pendule de Foucault2.JPG
+s precession,michelson
+
+@michelson phys Michelson–Morley experiment | 迈克耳孙-莫雷实验
+t 迈克耳孙—莫雷实验 | The Michelson–Morley experiment
+z 1887 年，迈克耳孙和莫雷要测出地球穿过“以太”的速度。仪器足够灵敏，结果却是零。他们以为失败了；后来的相对论，正站在这个零上面。
+z> 认真做过的“没有”，也是一项发现。
+z= 1887 年的干涉仪，石台浮在水银上
+e In 1887 Michelson and Morley set out to measure how fast the Earth moves through the ether. Their instrument was good enough, and the answer was nothing. They thought they had failed; relativity stands on that nothing.
+e> A careful "nothing there" is a discovery too.
+e= The interferometer of 1887, a block of stone afloat on mercury
+p Michelson morley experiment 1887.jpg
+s hornantenna,phlogiston
+
+@cloudchamber phys Cloud chamber | 云室
+t 云室 | Cloud chamber
+z 威尔逊想在实验室里造出他在苏格兰山顶见过的云。在他的云室里，看不见的粒子飞过，沿途会凝出一串水珠。1932 年，人们就是从一道弯错了方向的白线里认出了反物质。
+z> 看不见的东西，可以看它经过之后留下了什么。
+z= 云室里的粒子径迹
+e C. T. R. Wilson wanted to make in the laboratory the clouds he had seen on a Scottish summit. In his chamber invisible particles leave threads of droplets behind them. Antimatter was recognised in 1932 by one such thread that bent the wrong way.
+e> What can't be seen can be known by what it leaves behind.
+e= Tracks in a cloud chamber
+p Cloud chamber bionerd.jpg
+s einsteinring,lowbackground
+
+@lowbackground phys Low-background steel | 低本底钢
+t 低本底钢 | Low-background steel
+z 1945 年以后炼的钢，都带着核试验散进空气里的一点放射性。最灵敏的探测器只好去找更早的钢，来源之一是 1919 年在斯卡帕湾自沉的德国舰队。
+z> 有一种清白，只有旧东西还有。
+z= 斯卡帕湾的德国军舰
+e Steel made since 1945 carries a trace of the bomb tests in the air that was blown through it. The most sensitive instruments need older steel, some of it cut from the German fleet that sank itself at Scapa Flow in 1919.
+e> There is an innocence that only old things still have.
+e= A German ship at Scapa Flow
+p SMS Hindenburg sunk.jpg
+s trinitite,icecore
+
+@trinitite phys Trinitite | 玻璃石
+t 核爆玻璃 | Trinitite
+z 1945 年 7 月 16 日的第一次核爆，把新墨西哥的沙漠熔成一层浅绿色的玻璃，有人拿它做过首饰。2021 年，人们在一块红色的样品里找到了准晶，也是在那一秒里生成的。
+z> 历史有时把自己写在沙上，再烧成玻璃。
+z= 一块核爆玻璃
+e The first atomic explosion, on 16 July 1945, melted the desert of New Mexico into pale green glass. Some of it was made into jewellery. In 2021 a red piece turned out to hold a quasicrystal, formed in that same second.
+e> Sometimes history writes itself in sand and fires it to glass.
+e= A piece of trinitite
+p Trinitite from Trinity Site.jpg
+s fulgurite,onkalo
+
+@pitchdrop phys Pitch drop experiment | 瀝青滴漏實驗
+t 沥青滴漏实验 | Pitch drop experiment
+z 沥青一锤就碎，却在流动。为了证明这一点，帕内尔 1927 年在布里斯班把它装进漏斗。平均约十年落下一滴；守了它五十多年的梅因斯通，一次也没有亲眼看见。
+z> 慢到看不见的变化，也是变化。
+z= 昆士兰大学的沥青滴漏
+e Pitch shatters under a hammer, yet it flows. To show it, Thomas Parnell put some in a funnel in Brisbane in 1927. A drop falls about once in ten years. John Mainstone kept watch for more than fifty and never saw one.
+e> A change too slow to see is still a change.
+e= The experiment at the University of Queensland
+p University of Queensland Pitch drop experiment-white bg.jpg
+s rebound,erratic
+
+@obscura phys Camera obscura | 暗箱
+t 暗箱 | Camera obscura
+z 暗室墙上开一个小孔，外面的世界就会上下颠倒地投在对面墙上。《墨经》在两千多年前记下了这个现象，并用光沿直线行走来解释。
+z> 要看清外面，有时得先把屋里弄暗，把口子开小。
+z= 蒲甘的佛塔，倒映在寺内墙上
+e Make a small hole in the wall of a dark room and the world outside appears on the opposite wall, upside down. The Chinese followers of Mozi described it more than two thousand years ago and explained it by light travelling in straight lines.
+e> To see the outside clearly it can help to darken the room and narrow the opening.
+e= A pagoda at Bagan, upside down on a temple wall
+p เงาสะท้อนพระธาตุลำปางหลวง.jpg
+s cave,latent
+
+@tacoma phys Tacoma Narrows Bridge (1940) | -
+t 塔科马海峡大桥 | Tacoma Narrows Bridge
+z 1940 年通车四个月后，它在每小时 64 公里的风里扭成麻花，坠入海峡。风并不算大，糟的是桥面自己的摆动不断从风里取力，越摆越凶。
+z> 摧毁它的力气，有一大半来自它自己的回应。
+z= 倒塌前一小时，桥面正在扭动
+e Four months after it opened in 1940, the bridge twisted itself to pieces in a wind of 64 km/h. The wind was moderate; the deck's own swinging drew more and more force from it.
+e> Much of the force that broke it was its own response.
+e= The deck twisting, an hour before it fell
+p America's Highways 1776–1976 - page 431a.jpg
+s damper,bullwhip
+
+@chladni phys Ernst Chladni | 恩斯特·克拉德尼
+t 克拉德尼图形 | Chladni figures
+z 在铜板上撒沙，用琴弓擦它的边，沙粒会逃离振动的地方，聚成星形的线。拿破仑看过演示，悬赏求解其中的数学；得奖的是自学的索菲·热尔曼，而科学院当时不让她进会场。
+z> 沙子停在安静的地方，于是安静有了形状。
+z= 沙粒显出振动的节线
+e Draw a bow along the edge of a plate strewn with sand and the grains flee from where it shakes into lines and stars. Napoleon saw it and offered a prize for the mathematics. It went to Sophie Germain, self-taught, whom the Academy did not admit to its meetings.
+e> Sand gathers where it is quiet, and so quiet gets a shape.
+e= Sand on a vibrating plate
+p Chladni Plate Pattern 2.jpg
+s phonautograph,anechoic
+
+@hysteresis phys Hysteresis | 遲滯現象
+t 磁滞 | Hysteresis
+z 把磁场撤掉，铁却不回到原样：它的状态取决于一路上经历过什么。录音带就靠这点“不肯忘”，把声音留在一层氧化铁里。
+z> 原因消失了，后果还在，这就叫记忆。
+z= 一盘计算机磁带
+e Take the magnetic field away and iron does not go back to what it was: its state depends on what it has been through. Recording tape lives on this unwillingness to forget.
+e> When the cause is gone and the effect remains, we call it memory.
+e= A reel of computer tape
+p Largetape.jpg
+s printthrough,latent

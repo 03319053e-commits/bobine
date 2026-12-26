@@ -1,0 +1,901 @@
+@nushu word Nüshu | 女书
+t 女书 | Nüshu
+z 湖南江永的女人从前不被允许上学，便有了自己的文字：纤细的斜笔，一个字记一个音，写在扇面、手帕和送给出嫁姐妹的“三朝书”里。许多书随主人一起下葬，留下来的不多。
+z> 不许她们识字，她们就自己造字。
+z= 女书
+e In Jiangyong, Hunan, women were not allowed to go to school, and they came to have a script of their own: slender slanting strokes, one sign to a syllable, on fans, handkerchiefs and booklets for a sister who was to marry. Many were buried with their owners, and few survive.
+e> Forbidden to learn writing, they made one.
+e= Nüshu
+p NüshuScript.jpg
+s cherokee,hangul
+
+@rosetta word Rosetta Stone | 羅塞塔石碑
+t 罗塞塔石碑 | Rosetta Stone
+z 碑上用三种文字刻着同一道公元前 196 年的诏令，内容乏味：祭司们可以少交税。1822 年，商博良靠着它读懂了埃及象形文字。假如祭司只写给自己人看，我们今天还是读不懂。
+z> 翻译的人，常常救了被翻译的人。
+z= 罗塞塔石碑
+e Three scripts on one stone give the same dull decree of 196 BC: the priests are let off some taxes. With its help Champollion read the hieroglyphs in 1822. Had the priests written only for their own kind, we could not read them now.
+e> The translator often saves the translated.
+e= The Rosetta Stone
+p Rosetta Stone.JPG
+s linearb,babel
+
+@linearb word Linear B | 线形文字B
+t 线形文字 B | Linear B
+z 1952 年，业余研究者、建筑师文特里斯读懂了现存最早的希腊文。大家盼着读到荷马以前的史诗，结果是账本：多少只羊，多少罐油，谁欠了多少麦子。宫殿失火，才把这些泥板烧硬，留到今天。
+z> 文字最早记下的不是英雄，是谁还欠着什么。
+z= 线形文字 B 泥板
+e In 1952 Michael Ventris, an architect and amateur, read the oldest Greek that has come down to us. People had hoped for epics older than Homer. What came out was bookkeeping: so many sheep, so many jars of oil, who still owes grain. The tablets survive because the palaces burned down and baked them.
+e> The first thing writing kept was not heroes but who owed what.
+e= A tablet in Linear B
+p NAMA Linear B tablet of Pylos.jpg
+s claytablet,tally
+
+@quipu word Quipu | 奇普
+t 奇普 | Quipu
+z 印加帝国没有我们所说的文字，却用绳结管理着上千万人。结的种类和位置是数字，颜色和捻法可能还记着故事。殖民者烧掉了许多，会读的人也不在了，如今还剩一千来件。
+z> 不像书的东西，也可能是一座图书馆。
+z= 奇普
+e The Inca had no writing in our sense, yet ran an empire of ten million people with knotted cords. The kind of knot and its place are numbers; colour and twist may have told stories. The colonisers burned many, the readers are gone, and about a thousand are left.
+e> What doesn't look like a book may still be a library.
+e= A quipu
+p Inca Quipu.jpg
+s tally,linearb
+
+@rongorongo word Rongorongo | 朗戈朗戈
+t 朗格朗格 | Rongorongo
+z 复活节岛的木板上刻满鸟、鱼和人形，每读完一行要把板子倒过来。1860 年代，奴隶贩子和疫病在几年里带走了岛上大部分人，包括识字的那些。剩下二十多件，散在各地的博物馆，至今没人能读。
+z> 一种文字的死，只需要最后几个读者来不及教下去。
+z= 刻着朗格朗格的木板
+e Wooden tablets from Easter Island are covered with birds, fish and figures, and the reader turned them upside down after every line. In the 1860s slave raids and disease took most of the islanders within a few years, with those who could read. Some two dozen pieces are left in museums, and nobody can read them.
+e> A script dies when its last readers have no time to teach.
+e= A tablet with rongorongo
+p Rongorongo B-v Aruku-Kurenga (color) edit1.jpg
+s moai,quipu
+
+@boustrophedon word Boustrophedon | 牛耕式轉行書寫法
+t 牛耕式书写 | Boustrophedon
+z 古希腊人刻碑，写到行尾就掉头往回写，字母也跟着反过来，像牛拉着犁走到田头再转身。克里特岛的格尔蒂法典，六百多行都是这样来回刻的。后来大家约定只朝一边写，每行便多了一次空跑。
+z> 我们以为天经地义的方向，不过是后来的一项约定。
+z= 格尔蒂法典
+e The early Greeks carved to the end of a line, turned round and wrote back, with the letters reversed too, as an ox turns at the end of a furrow. The code of Gortyn on Crete runs to and fro for more than 600 lines. Later people settled on one direction, and every line begins with an empty trip back.
+e> A direction we take for natural is only a later agreement.
+e= The law code of Gortyn
+p Federico Halbherr Gortyn.jpg
+s qwerty,endian
+
+@braille word Braille | 盲文
+t 盲文 | Braille
+z 一位法国军官设计过一种夜里用手摸的密码，士兵嫌太复杂。1824 年，十五岁的盲童路易·布莱叶把它减到六个点。学校的老师看不懂，一度禁止学生使用；他去世两年后，法国才正式采用。
+z> 最好用的工具，往往出自最需要它的那个人。
+z= 用手指读盲文
+e A French officer had devised a code for reading by touch at night, and the soldiers found it too hard. In 1824 Louis Braille, blind and fifteen years old, cut it down to six dots. His school later banned it, for the teachers couldn't read it. France adopted it two years after his death.
+e> The best tool often comes from the one who needs it most.
+e= Reading Braille
+p Reading Braille.jpg | 30 50
+s cherokee,telegraphcode
+
+@silbo word Silbo Gomero | -
+t 戈梅拉哨语 | Silbo Gomero
+z 加那利群岛的戈梅拉岛沟壑纵深，走到对面要半天，于是人们把西班牙语吹成口哨，能传几公里。脑成像显示，会的人听它时，用的是处理语言的区域。电话一来，它差点消失；1999 年起，岛上的孩子必须在学校里学。
+z> 山谷有多深，决定了话要怎么说。
+z= 戈梅拉岛的沟壑
+e On La Gomera in the Canaries it can take half a day to walk across a ravine, so people whistled their Spanish, and it carried for kilometres. In those who know it the brain hears it as language. The telephone nearly finished it; since 1999 the island's children have to learn it at school.
+e> How deep the valley is decides how people speak.
+e= The ravines of La Gomera
+p La Gomera D81 7693 (32635325232).jpg
+s whale52,telegraph
+
+@dord word Dord | Dord
+t 不存在的词 | Dord
+z 1934 年的《韦氏词典》里多了一个词：dord，意思是“密度”。其实是编辑写的卡片“D or d，密度的缩写”被看成了一个词。它在词典里待了五年才被发现，又过了好几年才删掉。
+z> 印在书上，就有人相信；没人用过，也没人发觉。
+z= 一摞词典
+e In 1934 Webster's dictionary gained a word: dord, meaning density. A slip that read "D or d, abbreviation for density" had been taken for a single word. It stood there for five years before anybody noticed, and longer before it was removed.
+e> What is in print is believed. Nobody had ever used it, and nobody had noticed.
+e= A pile of dictionaries
+p Woerterbuchstapel Langenscheidt.jpg
+s nullisland,phantomisland
+
+@hangul word Hangul | 諺文
+t 谚文 | Hangul
+z 1446 年，朝鲜世宗公布了二十八个字母，说是可怜百姓有话说不出来。辅音的形状照着发音时舌头和嘴唇的样子画，聪明人一个上午就能学会。士大夫却反对：太容易的文字，怎么能算文字。
+z> 有人嫌它太容易，正说明他们靠“难”活着。
+z= 《训民正音》
+e In 1446 King Sejong of Korea published 28 letters out of pity, he wrote, for people who could not put down what they wanted to say. The consonants are drawn after the tongue and lips that make them, and a clever person can learn them in a morning. The scholars objected: writing so easy was hardly writing.
+e> Those who found it too easy were living off its being hard.
+e= The document that introduced the letters
+p Hunminjeongum.jpg
+s nushu,qwerty
+
+@taboo word Naming taboo | 避讳
+t 避讳 | Naming taboo
+z 古代中国人写字要避开皇帝的名字，或者换一个字，或者少写最后一笔。康熙名叫玄烨，清代的书里“玄”字便缺了一点。几百年后，学者正靠这些缺笔来断定一本书印于哪一朝。
+z> 不许说出的名字，反而把时间记得最清楚。
+z= 避讳缺笔的字
+e In old China nobody might write the name of the emperor: you used another character or left off the last stroke. The Kangxi emperor was called Xuanye, so in books of his dynasty the character xuan lacks a dot. Centuries later such missing strokes tell scholars when a book was printed.
+e> The name that must not be written keeps the date best.
+e= Characters with a stroke left out
+p Omitting a stroke.png
+s shibboleth,damnatio
+
+@cherokee word Cherokee syllabary | 切罗基音节文字
+t 切罗基文字 | Cherokee syllabary
+z 塞阔雅不识字，也不会英语，只是看见白人盯着“会说话的叶子”。他琢磨了十二年，1821 年为切罗基语造出八十多个音节符号。几年之内，族人的识字率就超过了周围的移民，还办起了报纸。
+z> 他没有学会他们的字，只学会了一件事：话可以写下来。
+z= 塞阔雅最初的字表
+e Sequoyah could not read and knew no English; he had only seen white people looking at their talking leaves. After twelve years' work he had, in 1821, some eighty signs for the syllables of Cherokee. Within a few years more of his people could read than of the settlers around them, and they printed a newspaper.
+e> He never learned their letters, only that speech can be written down.
+e= The syllabary as first devised
+p Original Cherokee Syllabary.jpg
+s nushu,braille
+
+@babel word Tower of Babel | 巴別塔
+t 巴别塔 | Tower of Babel
+z 《创世记》说，人们本来讲同一种语言，要造一座通天的塔；神没有推倒它，只是让他们彼此听不懂，工程就停了。勃鲁盖尔画的塔，每一层拱廊都是歪的，上面的还没有盖好，下面的已经开始裂。
+z> 大工程垮掉，往往不是因为砖，而是因为话。
+z= 勃鲁盖尔《巴别塔》，1563 年
+e People once spoke one language, says Genesis, and set out to build a tower to heaven. God didn't knock it down; he made them unable to understand each other, and the work stopped. In Bruegel's painting every arcade leans, and below it is cracking while above it is still going up.
+e> Great works fail less often for want of bricks than for want of words.
+e= Pieter Bruegel, The Tower of Babel, 1563
+p Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg
+s rosetta,sagrada
+
+@phaistos word Phaistos Disc | 斐斯托斯圓盤
+t 斐斯托斯圆盘 | Phaistos Disc
+z 三千七百年前的克里特岛上，有人用四十五枚印章，在一块湿泥上按出 241 个符号，可以说是最早的“活字”。可是同样的东西再也没有找到第二件，所以谁也破译不了，也没法证明别人破译错了。
+z> 只有一份的话，等于没有说完。
+z= 斐斯托斯圆盘
+e Some 3,700 years ago somebody on Crete pressed 241 signs into wet clay with 45 stamps, a kind of movable type before its time. Nothing else like it has ever been found. So nobody can read it, and nobody can prove another's reading wrong.
+e> Said only once, a thing is never quite said.
+e= The Phaistos Disc
+p Phaistos Disc — Side A.jpg
+s wow,movabletype
+
+@oraclebone word Oracle bone script | 甲骨文
+t 甲骨文 | Oracle bone script
+z 商朝人把想问的事刻在龟甲和牛骨上，烧出裂纹来看吉凶。三千年后，农民把它们挖出来当“龙骨”卖给药铺，磨成粉治病。1899 年，据说王懿荣在自己的药里认出了字。
+z> 有些历史，是在被吃掉之前认出来的。
+z= 刻字的甲骨
+e The Shang wrote their questions on turtle shell and ox bone, heated them and read the answer in the cracks. Three thousand years later farmers dug them up and sold them to pharmacies as dragon bones, to be ground for medicine. In 1899 Wang Yirong is said to have recognised writing in his own prescription.
+e> Some history was recognised just before it was swallowed.
+e= An inscribed bone
+p Shang Inscribed Ox Scapula (for divination).jpg
+s omikuji,claytablet
+
+@movabletype word Movable type | 活字印刷术
+t 活字印刷术 | Movable type
+z 1040 年代，毕昇用胶泥刻字、火烧变硬，排成版来印书。史书没有记他是谁，只因为沈括的《梦溪笔谈》写了一笔，我们才知道有过这个人，而且知道他是平民。四百年后，古腾堡用金属字印了《圣经》。
+z> 发明者的名字，要靠一个愿意写下平民的人。
+z= 金属活字
+e In the 1040s Bi Sheng cut characters in clay, baked them and set them up to print. No official history says who he was. We know of him only because Shen Kuo gave him a paragraph in his essays, and noted that he was a commoner. Four hundred years later Gutenberg printed the Bible with metal type.
+e> The inventor's name depended on someone willing to write down a commoner.
+e= Metal type
+p Metal movable type.jpg
+s phaistos,index
+
+@voynich word Voynich manuscript | 伏尼契手稿
+t 伏尼契手稿 | Voynich manuscript
+z 羊皮纸测定为十五世纪初，画着没人认识的植物，写着没人认识的字，字母的分布却很像真的语言。二战中破译日本密码的弗里德曼研究了它三十年，没有结果。
+z> 它最像语言的地方，是让每个人都觉得自己快要懂了。
+z= 手稿中的植物
+e The parchment dates from the early 15th century. It shows plants nobody knows and a script nobody can read, though its letters behave much like those of a real language. William Friedman, whose team broke Japan's wartime cipher, worked on it for thirty years without result.
+e> What it has most in common with language is that everyone feels close to understanding it.
+e= Plants from the manuscript
+p Voynich Manuscript (32).jpg
+s rorschach,phaistos
+
+@telegraphcode word Chinese telegraph code | 中文电码
+t 中文电码 | Chinese telegraph code
+z 莫尔斯电码只为字母而设。十九世纪要发中文电报，得先查书把每个汉字换成四位数字，收到后再查回来，而数字的收费又比字母高。整整几代人，用自己的语言说话要多付钱、多花时间。
+z> 所谓通用标准，对有些人来说是一道附加税。
+z= 电报机的电键
+e Morse code was made for the alphabet. To send Chinese in the 19th century you looked up every character in a book, turned it into four digits, and had it looked up again at the other end, and digits cost more than letters. For generations people paid extra, in time and money, to use their own language.
+e> What is called a universal standard is for some a surcharge.
+e= A telegraph key
+p Morsetaste.jpg
+s qwerty,telegraph
+
+@kintsugi art Kintsugi | 金繼
+t 金缮 | Kintsugi
+z 据说十五世纪的足利义政把摔裂的茶碗送回中国修，寄回来时钉着难看的铁锔。日本匠人于是另找办法：用漆粘合，再在裂缝上撒金粉。碎过的地方成了整只碗最亮的一道线。
+z> 裂痕不用藏，它是这只碗经历的一部分。
+z= 金缮修复的茶碗
+e In the 15th century, so it is told, the shogun Yoshimasa sent a cracked tea bowl to China for repair, and it came back with ugly metal staples. Japanese craftsmen looked for another way: join the pieces with lacquer and dust the seams with gold. Where it had broken, the bowl now shines most.
+e> The crack needn't be hidden. It is part of what the bowl has lived through.
+e= A tea bowl mended with gold
+p Tea bowl, Korea, Joseon dynasty, 16th century AD, Mishima-hakeme type, buncheong ware, stoneware with white engobe and translucent, greenish-gray glaze, gold lacquer - Ethnological Museum, Berlin - DSC02061.JPG
+s boro,concrete
+
+@ryoanji art Ryōan-ji | 龍安寺
+t 龙安寺 | Ryōan-ji
+z 京都龙安寺的白砂上摆着十五块石头。无论坐在廊下的哪一处，最多只能看见十四块，总有一块被挡住。五百年来没有人确知是谁设计的，也没有人说得清是不是有意的。
+z> 想看全，就得承认自己站在某一处。
+z= 龙安寺石庭
+e Fifteen stones stand on the white gravel of Ryōan-ji in Kyoto. Wherever you sit on the veranda you can see at most fourteen; one is always hidden. In five hundred years nobody has been sure who laid it out, or whether it was meant.
+e> To see it whole you must first admit that you sit somewhere.
+e= The stone garden of Ryōan-ji
+p Kare-sansui zen garden, Ryōan-ji, Kyoto 20190416 1.jpg | 62 50
+s blindspot,shakkei
+
+@anamorphosis art The Ambassadors (Holbein) | 出訪英國宮廷的法國大使
+t 变形的骷髅 | Anamorphosis
+z 霍尔拜因 1533 年画了两位体面的使节，身边摆满地球仪和乐器。画的下方有一道古怪的斜影，正面怎么看都不像什么。走到画的右侧贴着墙回头一望：那是一个骷髅。
+z> 有些事实，要离开正对着它的位置才看得见。
+z= 霍尔拜因《大使们》，1533 年
+e In 1533 Hans Holbein painted two splendid envoys among globes and instruments. Across the foot of the picture lies an odd slanting smear that looks like nothing at all. Walk to the right, close to the wall, and glance back: it is a skull.
+e> Some facts can be seen only by leaving the place in front of them.
+e= Hans Holbein, The Ambassadors, 1533
+p Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg
+s vanitas,einsteinring
+
+@vanitas art Vanitas | 虚空派
+t 虚空派 | Vanitas
+z 十七世纪的荷兰和西班牙，商人最有钱的时候，流行往家里挂一种静物画：骷髅、快烧完的蜡烛、停了的表、翻开的书。画本身很贵，画的是钱没有用。
+z> 提醒人一切皆空的东西，卖得很好。
+z= 佩雷达《虚空的寓言》
+e In the 17th century, when Dutch and Spanish merchants had never been richer, a kind of still life came into fashion: a skull, a candle burning low, a stopped watch, an open book. The picture was expensive, and what it said was that money is no use.
+e> What reminds us that all is vanity has always sold well.
+e= Antonio de Pereda, Allegory of Vanity
+p Antonio de Pereda - Allegory of Vanity - Google Art Project.jpg
+s anamorphosis,mandala
+
+@trompe art Trompe-l'œil | 视觉陷阱
+t 错视画 | Trompe-l'œil
+z 老普林尼记过一场比赛：宙克西斯画的葡萄引来了鸟，他得意地请对手揭开画上的帘子。帘子就是画。他认输说：我骗过了鸟，帕拉修斯骗过了我。
+z> 看穿别人的把戏之后，人最容易上当。
+z= 佩雷·博雷尔《逃离批评》，1874 年
+e Pliny tells of a contest. Zeuxis painted grapes so real that birds flew at them, and proudly asked his rival to draw the curtain from his own picture. The curtain was the picture. Zeuxis gave in: he had deceived the birds, but Parrhasius had deceived him.
+e> Nobody is easier to fool than someone who has just seen through a trick.
+e= Pere Borrell del Caso, Escaping Criticism, 1874
+p Escaping criticism-by pere borrel del caso.png | 50 26
+s potemkin,fourthwall
+
+@pentimento art Pentimento | -
+t 悔笔 | Pentimento
+z 画家改了主意，用颜料盖住原先的手势；几百年后，上面的颜料变得透明，旧的那只手又浮了出来。意大利语管它叫“后悔”。红外照片里，阿尔诺芬尼举起的手换过好几个位置。
+z> 盖住的犹豫，时间会替你透出来。
+z= 凡·艾克《阿尔诺芬尼夫妇像》，1434 年
+e A painter changes his mind and covers a gesture. Centuries later the upper paint turns transparent and the old hand comes through. Italians call it a repentance. Infrared shows that Arnolfini's raised hand was moved more than once.
+e> The doubt you painted over, time lets through.
+e= Jan van Eyck, The Arnolfini Portrait, 1434
+p Van Eyck - Arnolfini Portrait.jpg | 50 22
+s palimpsest,phonautograph
+
+@droste art Droste effect | 德罗斯特效应
+t 德罗斯特效应 | Droste effect
+z 1904 年荷兰的一罐可可粉上，护士端着托盘，托盘里有同一罐可可粉，罐上又有护士端着托盘。照理可以一直画下去，实际上画到第三层，油墨就分辨不出来了。
+z> 无限只存在于道理里，印刷厂有它的极限。
+z= 德罗斯特可可罐，1904 年
+e On a Dutch cocoa tin of 1904 a nurse carries a tray, and on the tray is the same tin with the same nurse carrying a tray. In principle it goes on for ever. In practice, by the third the ink can no longer tell.
+e> Infinity exists in principle; the printer has his limits.
+e= Droste's cocoa tin of 1904
+p Droste Cacao - Pastilles blikje van 250 gram, foto 1.JPG
+s ouroboros,impossible
+
+@impossible art Penrose stairs | 彭罗斯阶梯
+t 彭罗斯阶梯 | Penrose stairs
+z 每一级都比前一级高，绕一圈却回到了原处。1958 年，彭罗斯父子把这幅图写进心理学论文；埃舍尔看到以后，让一队修士永远沿着它往上走。图的每个角都没有错，错的是整体。
+z> 每一步都在上升，不等于到了更高的地方。
+z= 彭罗斯阶梯
+e Every step is higher than the last, and once round you are back where you began. The Penroses, father and son, put the figure into a psychology paper in 1958; Escher saw it and set a line of monks climbing it for ever. No single corner is wrong, only the whole.
+e> That every step goes up doesn't mean that you get any higher.
+e= The Penrose stairs
+p Impossible staircase.svg
+s redqueen,shepard
+
+@frankfurt art Frankfurt kitchen | 法兰克福厨房
+t 法兰克福厨房 | Frankfurt kitchen
+z 1926 年，许特—利霍茨基掐着秒表数主妇的脚步，照着火车餐车的厨房，设计出六平方米多一点的整体厨房，装了约一万套。它省下了许多力气，也把做饭的人单独关进了一间小屋。
+z> 效率问的是怎么做更快，没有问为什么总是她做。
+z= 法兰克福厨房
+e In 1926 Margarete Schütte-Lihotzky timed housewives with a stopwatch, took a railway dining car as her model and fitted a whole kitchen into just over six square metres. Some 10,000 were built. It saved a great deal of labour, and it shut whoever cooked into a small room alone.
+e> Efficiency asks how to do it faster, not why it is always she who does it.
+e= A Frankfurt kitchen
+p Frankfurterkueche.jpg
+s pepper,hawthorne
+
+@monobloc art Monobloc (chair) | 一體成形椅
+t 白色塑料椅 | The Monobloc
+z 一次注塑，不到一分钟，一把椅子就好了，只要几美元。它可能是世界上最多的家具，婚礼、理发店、难民营里都有。巴塞尔曾禁止它出现在公共场所，因为有碍观瞻。它没有知名的设计者。
+z> 人人都坐过的东西，没有人在意是谁做的。
+z= 白色塑料椅
+e One shot of plastic, less than a minute, and a chair is done, for a few dollars. It may be the most common piece of furniture in the world: weddings, barbers' shops and refugee camps all have it. The city of Basel once banned it from public ground as an eyesore. It has no famous designer.
+e> Everybody has sat on it, and nobody asks who made it.
+e= A white plastic chair
+p White Monobloc chair.jpg
+s container,centennial
+
+@willow art Willow pattern | 青柳瓷
+t 青花柳树图案 | Willow pattern
+z 蓝白盘子上，一对恋人被追过小桥，化作两只鸟，据说是古老的中国传说。其实图案是十八世纪末的英国瓷匠拼的，故事是后来为了卖盘子编的。中国的工厂为了出口，又照着英国盘子画了回去。
+z> 说得够久，编出来的传统也有了乡愁。
+z= 柳树图案的盘子
+e On the blue and white plate two lovers are chased across a bridge and turn into birds, an ancient Chinese legend. In fact English potters put the pattern together at the end of the 18th century, and the story was made up later to sell it. Chinese factories then copied the English plate for export.
+e> Told for long enough, an invented tradition brings its own homesickness.
+e= A plate in the willow pattern
+p A blue and white plate with Willow pattern.jpg
+s bluewhite,delft
+
+@bluewhite art Blue and white pottery | 青花瓷
+t 青花瓷 | Blue and white pottery
+z 最“中国”的蓝，钴料来自波斯；最早的大买家也在那里，元代的大盘照着伊斯兰的宴席烧，中国文人起初嫌它俗气。几百年后，它成了代表中国的样子。
+z> 所谓传统，常常是一段谈成了的远方生意。
+z= 清康熙年间的青花瓷瓶
+e The most Chinese of blues came from Persia, as cobalt, and so did its first great customers: the big dishes of the Yuan dynasty were fired for Islamic feasts, and Chinese scholars at first found them vulgar. Some centuries later they were the very image of China.
+e> A tradition is often long-distance trade that went well.
+e= A blue and white vase of the Kangxi period
+p 清康熙 景德鎮窯青花五倫圖煨瓷瓶-Vase with auspicious animals MET DP-14359-001.jpg
+s willow,prussian
+
+@delft art Delftware | 台夫特陶器
+t 代尔夫特蓝陶 | Delftware
+z 明末战乱，中国瓷器断了货，代尔夫特的陶匠用白釉盖住粗陶，画上龙和宝塔来顶替。仿得太好，后来有了自己的名声；景德镇反过来接到订单，照着代尔夫特的样子烧。
+z> 模仿到最后，会长出自己的脸。
+z= 代尔夫特的罐子
+e When war at the end of the Ming cut off Chinese porcelain, the potters of Delft covered coarse clay with white glaze and painted dragons and pagodas on it. They did it so well that it won a name of its own, and Jingdezhen received orders for copies of Delft.
+e> Imitate for long enough and you grow a face of your own.
+e= A jar from Delft
+p Vase, c. 1680, Delft, Netherlands, tin-glazed earthenware - Art Institute of Chicago - DSC09979.JPG
+s bluewhite,crabs
+
+@cyanotype art Cyanotype | -
+t 蓝晒法 | Cyanotype
+z 1843 年，安娜·阿特金斯把海藻铺在涂过药水的纸上晒太阳，做成了世界上第一本用照片做插图的书。她只署了 A. A.，后来有藏家以为，那是“无名业余者”的缩写。
+z> 她把每一株海藻都写上了名字，唯独没写自己的。
+z= 阿特金斯《不列颠藻类》中的一页
+e In 1843 Anna Atkins laid seaweed on treated paper in the sun and made the first book in the world to be illustrated with photographs. She signed it only A. A., and a later collector took this to mean "Anonymous Amateur".
+e> She gave the name of every weed, and left out her own.
+e= A page of Anna Atkins's British Algae
+p Anna Atkins algae cyanotype.jpg
+s prussian,plates
+
+@snails art Marginalia | -
+t 与蜗牛作战的骑士 | Knights against snails
+z 十三世纪末的欧洲，抄经人喜欢在圣经和祈祷书的页边画同一件事：全副武装的骑士对着一只蜗牛，有时还丢下剑跪地求饶。它突然流行，几十年后又突然消失。为什么，至今没有定论。
+z> 一个时代最好懂的笑话，最先变成谜。
+z= 《戈尔勒斯顿诗篇》的页边，十四世纪：狐狸叼走一只鹅，鹅叫“嘎”
+e At the end of the 13th century scribes all over Europe drew the same thing in the margins of Bibles and prayer books: a knight in armour facing a snail, sometimes dropping his sword to beg for mercy. It came in suddenly and was gone some decades later. Nobody is sure why.
+e> The joke that everyone got is the first to become a riddle.
+e= In the margin of the Gorleston Psalter, 14th century: a fox makes off with a goose, which says “queck”
+p Gorleston1.jpg
+s voynich,animaltrial
+
+@isotype art Isotype (picture language) | 國際文字圖像教育系統
+t 图标的祖先 | Isotype
+z 1920 年代的维也纳，哲学家纽拉特想让没念过多少书的工人也看得懂统计：数量多，就多画几个小人，而不是把小人画大。今天机场里的男女图标，就是他们的后代。
+z> 他相信文字使人分开，图画使人相连。
+z= Isotype 图册中的一页
+e In Vienna in the 1920s the philosopher Otto Neurath wanted workers with little schooling to understand statistics. For more, draw more figures, not bigger ones. The men and women on the doors of every airport are their descendants.
+e> Words, he held, keep people apart; pictures join them.
+e= A page of Isotype
+p Basic by Isotype.jpg
+s babel,andon
+
+@carpet art Persian carpet | 波斯地毯
+t 故意织错的一针 | The Persian flaw
+z 导游会说，波斯织工总要故意织错一针，因为只有神才完美。研究地毯的人却很少找到证据：手工织几百万个结，错误自己会来。况且，声称自己本来可以完美，不也是一种骄傲吗？
+z> 我们喜欢把疏忽讲成谦卑。
+z= 波斯地毯
+e Guides will tell you that Persian weavers always tie one knot wrong on purpose, for only God is perfect. Those who study carpets find little proof of it: in millions of knots tied by hand the mistakes come by themselves. And to claim that you could have been perfect, isn't that pride too?
+e> We like to tell our slips as humility.
+e= A Persian carpet
+p Mantes carpet Louvre OA6610 detail1.jpg
+s kintsugi,girih
+
+@greatwave art The Great Wave off Kanagawa | 神奈川沖浪裏
+t 神奈川冲浪里 | The Great Wave off Kanagawa
+z 1831 年前后，北斋七十来岁。这幅版画当时的价钱和两碗面差不多，用的是新近进口的普鲁士蓝。它在本国算不上高雅艺术，漂到欧洲，却改变了一代画家。画的主角其实是远处那座小小的富士山。
+z> 浪再大，画的也是那个没有动的东西。
+z= 葛饰北斋《神奈川冲浪里》
+e Hokusai was about seventy when he made it around 1831. A print cost about as much as two bowls of noodles, and its colour was the newly imported Prussian blue. At home it hardly counted as art; in Europe it changed a generation of painters. Its real subject is the small Mount Fuji behind.
+e> However big the wave, the picture is of the thing that doesn't move.
+e= Katsushika Hokusai, The Great Wave off Kanagawa
+p Tsunami by hokusai 19th century.jpg
+s prussian,roguewave
+
+@boro art Boro (textile) | 襤褸
+t 褴褛 | Boro
+z 日本东北种不了棉花，布比粮食还金贵。农家把破处一层层补上，祖母的衣服补成孩子的被子，靛蓝叠着靛蓝。战后人们觉得丢脸，纷纷扔掉；如今，它挂在美术馆里。
+z> 穷的时候没有人觉得它美，因为那时它是有用的。
+z= 层层补缀的蓝布
+e Cotton won't grow in the north-east of Japan, and cloth was dearer than food. Farming families patched the holes layer on layer, until a grandmother's coat was a child's quilt, indigo upon indigo. After the war people were ashamed of it and threw it out. Now it hangs in museums.
+e> While they were poor nobody called it beautiful, for it was in use.
+e= Patched indigo cloth
+p Boro textile from Japan, with sashiko.jpg
+s kintsugi,sumptuary
+
+@girih art Girih | -
+t 吉里赫花砖 | Girih tiles
+z 一位研究生旅行时盯着伊斯兰建筑的花砖出神，回去细算，2007 年发表了结果：1453 年建成的伊斯法罕一座圣殿，墙上的图案几乎是完美的准周期图形，西方数学家要到 1970 年代才想出来。工匠没有留下公式，只留下了墙。
+z> 手有时比笔早知道五百年。
+z= 伊斯兰几何花砖
+e A graduate student on a journey kept looking at the tiles on Islamic buildings, then went home and did the sums. In 2007 he showed that a shrine in Isfahan, finished in 1453, carries an almost perfect quasi-periodic pattern, which Western mathematicians found only in the 1970s. The craftsmen left no formula, only the wall.
+e> The hand can know a thing five hundred years before the pen.
+e= Islamic geometric tiles
+p Samarkand Shah-i Zinda Tuman Aqa complex cropped2.jpg
+s quasicrystal,carpet
+
+@potemkin city Potemkin village | 波将金村庄
+t 波将金村 | Potemkin village
+z 传说 1787 年女皇巡游时，波将金沿河搭起布景般的村庄给她看，船一过就拆走，连夜搭到下游。历史学家多半认为，这是他的对手编的。假村子的故事，自己就是一座波将金村。
+z> 关于假象的传闻，也需要有人去看看背面。
+z= 画出来的窗户
+e In 1787, as the story goes, Potemkin put up sham villages along the river for his empress to admire from her boat, took them down as she passed and set them up again downstream by night. Most historians think his enemies made it up. The tale of the false villages is itself a Potemkin village.
+e> A rumour about a façade needs looking at from behind as well.
+e= Painted windows
+p Castle and brewery in Kolín 2.jpg
+s trompe,fatamorgana
+
+@haha city Ha-ha | -
+t 哈哈墙 | Ha-ha
+z 十八世纪的英国庄园主想从客厅一直望到远处的牛羊，又不愿意牛羊走进花园，便挖一道沟，把墙藏在沟里。从主人这边看，天地一片；从牛羊那边看，是一堵墙。据说名字来自走到跟前才发现它的人的惊叫。
+z> 从上面看不见的界限，从下面看是一堵墙。
+z= 从低处看哈哈墙
+e The owners of English estates in the 18th century liked to look from the drawing room straight out to the cattle, but not to have the cattle in the garden. So they sank the wall into a ditch. From the master's side the view runs on without a break; from the cattle's side it is a wall. The name is said to be the cry of those who came upon it.
+e> A boundary you can't see from above is a wall from below.
+e= A ha-ha seen from the low side
+p Beechworth Ha Ha from outside.JPG
+s hostile,kleroterion
+
+@caryatid city Caryatid | 女像柱
+t 女像柱 | Caryatid
+z 雅典厄瑞克忒翁神庙的门廊，由六位石头少女顶着。十九世纪初，额尔金勋爵锯走一位，运到伦敦。另外五位现在进了卫城博物馆，她们中间留着一个空位。
+z> 空着的位置，也是一种陈列。
+z= 厄瑞克忒翁神庙的女像柱
+e Six maidens of stone hold up the porch of the Erechtheion in Athens. At the start of the 19th century Lord Elgin had one of them taken away to London. The other five are now indoors, in the Acropolis Museum, and between them a place is kept empty.
+e> An empty place can be an exhibit too.
+e= The caryatids of the Erechtheion
+p Athènes Acropole Caryatides.JPG
+s rongorongo,spolia
+
+@spolia city Spolia | -
+t 被倒放的美杜莎 | Spolia
+z 伊斯坦布尔的地下水宫里，两根柱子不够高，工匠找来古庙的美杜莎头像垫在下面，一个侧着，一个倒着。没有人觉得需要解释：对他们来说，那只是两块尺寸合适的石头。
+z> 前朝的神，是后朝的建材。
+z= 伊斯坦布尔的地下水宫
+e In the underground cistern of Istanbul two columns were too short, so the builders put heads of Medusa from some older temple beneath them, one on its side, one upside down. Nobody thought it needed explaining: to them they were two stones of the right size.
+e> The gods of one age are building material for the next.
+e= The Basilica Cistern in Istanbul
+p Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg
+s ise,palimpsest
+
+@ise city Ise Shrine | 伊势神宫
+t 伊势神宫 | Ise Shrine
+z 从七世纪末起，伊势神宫大约每二十年就在旁边的空地上照原样重建一次，再把旧的拆掉。木头全是新的，神宫已有一千三百多岁。二十年，刚好够一代工匠把手艺教给下一代。
+z> 保存一样东西的办法之一，是不断地重新做它。
+z= 伊势神宫
+e Since the end of the 7th century the shrine at Ise has been rebuilt about every twenty years on the empty plot beside it, exactly as it was, and the old one taken down. The wood is always new, and the shrine is 1,300 years old. Twenty years is just long enough for one generation of carpenters to teach the next.
+e> One way to keep a thing is to go on making it.
+e= The Ise Shrine
+p Naiku 04.jpg | 62 50
+s theseus,baumol
+
+@dougong city Dougong | 斗栱
+t 斗拱 | Dougong
+z 屋檐下一层层交错的木块，不用一颗钉子，只靠榫头咬合。地震时，它们互相错动、摩擦，把力气一点点耗掉。榫卯之间那点松动不是手艺不精，而是活路。
+z> 能晃的，才不容易断。
+z= 斗拱
+e Under the eaves lie tiers of interlocking wood without a single nail, held by their joints alone. In an earthquake they shift and rub against each other and use up the force little by little. The looseness in the joints is not poor work but a way to survive.
+e> What can sway does not so easily break.
+e= Dougong
+p Foguang Temple 5.JPG
+s keystone,damper
+
+@shakkei city Borrowed scenery | -
+t 借景 | Borrowed scenery
+z 《园冶》说，造园妙在“借”：把墙外的远山、别人的塔，框进自家的窗里。一分钱没花，也没有占去别人什么，景致却大了一倍。唯一的风险是，借来的东西随时可能被楼挡住。
+z> 有些财富，靠的是邻居没有把它遮住。
+z= 借景入园
+e The Chinese classic on gardens says that the art lies in borrowing: frame a distant hill, or somebody else's pagoda, in your own window. It costs nothing and takes nothing from anyone, and the garden is twice as large. The one risk is that somebody builds in front of it.
+e> Some of our riches depend on what the neighbours don't put up.
+e= A garden that borrows its view
+p Garden in NPM.JPG
+s haha,commons
+
+@desirepath city Desire path | -
+t 如愿路 | Desire path
+z 设计好的石板路旁边，总有一条人踩出来的土路。有些大学干脆先不铺路，等学生把草地踩出痕迹再动工；据说芬兰的规划师会在初雪之后去公园，看脚印往哪儿走。
+z> 草地上的那条线，是所有人用脚投的票。
+z= 踩出来的近路
+e Beside the paved walk there is always a track that people have trodden. Some universities lay no paths until the students have marked the grass, and planners in Finland are said to visit the parks after the first snow to see where the footprints go.
+e> The line across the grass is a vote that everyone cast with their feet.
+e= A short cut across the grass
+p Desire Path Example.jpg
+s oxbow,slime
+
+@hostile city Hostile architecture | 敵意建築
+t 敌意设计 | Hostile architecture
+z 长椅中间多装一道扶手，窗台上嵌一排金属钉，桥下铺满倾斜的石块。它们都有别的名目，真正的意思是：不许躺下。看得懂的，只有本来想在这里过夜的人。
+z> 一座城市真正的话，写在它的椅子上。
+z= 不让人坐下的台阶
+e An extra armrest in the middle of a bench, a row of studs along a ledge, sloping stones under a bridge. Each goes by some other name; what it means is: don't lie down here. Only those who had hoped to sleep there can read it.
+e> What a city really says is written on its benches.
+e= A ledge made to keep people from sitting
+p Boulons anti-sdf sur un perron (Marseille, France).jpg
+s haha,desirepath
+
+@nailhouse city Holdout (real estate) | 钉子户
+t 钉子户 | Nail house
+z 1901 年前后，梅西百货要买下纽约第 34 街的整个街区，转角一小块地的主人却抢先一步买走，坐地起价。梅西绕着它盖起了世界最大的百货店，那个角落始终没有买到，几十年来只能租来挂自己的招牌。
+z> 图纸上最碍眼的那个角，记着有人说过不。
+z= 梅西百货和它没买下的转角，1907 年前后
+e Around 1901 Macy's set out to buy a whole block on 34th Street in New York, but somebody got to the small corner lot first and named a price. The largest store in the world was built round it. Macy's never got the corner, and for decades could only rent it for its sign.
+e> The most awkward corner on the plan remembers that somebody said no.
+e= Macy's and the corner it did not get, about 1907
+p Macy's Herald Square LC-USZ62-123584.jpg
+s spitehouse,baarle
+
+@spitehouse city Spite house | -
+t 刁难楼 | Spite house
+z 波士顿有一栋最窄处不到两米的房子。传说两兄弟分一块地，一个趁另一个当兵时盖了大屋，只给他留下一条缝；后者回来，就在缝里盖起一座楼，刚好挡住哥哥的阳光和风景。
+z> 有的房子不是为了住，是为了让别人住得不舒服。
+z= 波士顿的“瘦房子”
+e Boston has a house less than two metres wide at its narrowest. Two brothers shared a plot, the story goes, and while one was away in the army the other built himself a large house and left him a strip. He came home and built on the strip, just where it took his brother's light and view.
+e> Some houses are built not to be lived in but to spoil the living next door.
+e= The Skinny House, Boston
+p Spite house in Boston (36241p).jpg
+s nailhouse,hedgehog
+
+@sagrada city Sagrada Família | 圣家堂
+t 圣家堂 | Sagrada Família
+z 1882 年动工，1926 年高迪去世时只完成了不到四分之一。有人催他，他说自己的主顾并不着急。他知道看不到结局，便先把一面立面尽量往高处做，好让后来的人不好意思停下来。
+z> 做不完的事，要做得让别人愿意接着做。
+z= 圣家堂
+e It was begun in 1882, and when Gaudí died in 1926 less than a quarter was built. His client, he used to say, was in no hurry. He knew that he would not see the end, so he took one façade as high as he could, to make it hard for those after him to stop.
+e> What you can't finish, do so well that others want to go on.
+e= The Sagrada Família
+p Fachada de la Sagrada Familia - 2026 - a.jpg
+s ise,zeigarnik
+
+@greatstink city Great Stink | 大惡臭
+t 大恶臭 | Great Stink
+z 1858 年夏天，泰晤士河臭得议员们只好把窗帘浸了漂白粉挂起来。霍乱死了几万人都没能办成的事，十八天就立了法：给伦敦修一套下水道。工程师巴泽尔杰特把管子的口径加大了一倍，它用到今天。
+z> 问题要传到决定者的鼻子底下，才算问题。
+z= “沉默的强盗”，1858 年漫画
+e In the summer of 1858 the Thames stank so badly that Parliament hung curtains soaked in chloride of lime. What tens of thousands of deaths from cholera had not achieved took eighteen days: a law to build London's sewers. Joseph Bazalgette made the pipes twice as wide as needed, and they serve to this day.
+e> A problem becomes one when it reaches the noses of those who decide.
+e= "The silent highwayman", a cartoon of 1858
+p The silent highwayman.jpg
+s pump,semmelweis
+
+@pump city 1854 Broad Street cholera outbreak | 1854年宽街霍乱爆发事件
+t 宽街的水泵 | The Broad Street pump
+z 1854 年伦敦霍乱，医生斯诺把死者的住址一个个标在地图上，黑点都围着同一口水泵。最有力的证据是例外：附近啤酒厂的工人一个也没事，因为他们只喝啤酒。
+z> 一张地图说服人，靠的是把每个死者放回他住的地方。
+z= 今天的宽街水泵
+e During the cholera of 1854 the physician John Snow marked every death in Soho on a map, and the black bars crowded round one pump. The best evidence was the exception: at the brewery nearby nobody fell ill. They drank only beer.
+e> The map convinced because it put each of the dead back where they had lived.
+e= The Broad Street pump today
+p Pump Handle - John Snow .jpg
+s greatstink,semmelweis
+
+@dujiangyan city Dujiangyan | 都江堰
+t 都江堰 | Dujiangyan
+z 公元前 256 年前后，李冰治理岷江，没有筑坝，而是在江心垒起一道鱼嘴形的堤，让水自己分成两半：洪水时大半走外江，枯水时大半进灌渠。六字诀“深淘滩，低作堰”刻在石上，两千多年来年年照做。
+z> 不和水争高低，只给它安排去处。
+z= 都江堰的鱼嘴
+e Around 256 BC Li Bing tamed the Min River in Sichuan without a dam. A bank shaped like the mouth of a fish splits the stream so that in flood most of it goes past and in drought most of it goes to the fields. Dig the bed deep, keep the weir low, says the rule in stone, and it has been followed every year since.
+e> Don't fight the water; give it somewhere to go.
+e= The fish's mouth at Dujiangyan
+p 都江堰鱼嘴.jpg
+s subak,aral
+
+@folly city Folly | 裝飾性建築
+t 没有用处的塔 | Folly
+z 英国人喜欢在山坡上盖没有用处的塔和假废墟，只为好看。1840 年代的爱尔兰也盖过一些：大饥荒时，主人认为白给粮食会惯坏穷人，便雇他们修没有用的墙和不通向任何地方的路。
+z> 有时最荒唐的建筑，是为了不肯承认那是救济。
+z= 百老汇塔，1798 年建成
+e The English liked to put up towers and sham ruins on hillsides, for the look of them. Ireland got some in the 1840s for another reason: in the famine it was thought that free food would spoil the poor, so they were hired to build walls of no use and roads that led nowhere.
+e> The most absurd buildings may be there because nobody would call it charity.
+e= Broadway Tower, finished in 1798
+p Broadway tower.jpg | 84 50
+s whiteelephant,potemkin
+
+@shepard sound Shepard tone | 谢泼德音调
+t 谢泼德音调 | Shepard tone
+z 1964 年，谢泼德把几个相隔八度的音叠在一起，高的渐渐隐去，低的渐渐浮出，听上去便永远在升高，却从未到达。电影配乐用它制造没有尽头的紧张。
+z> 感觉一直在往上，未必离开过原来的地方。
+z= 理发店的旋转灯柱
+e In 1964 Roger Shepard laid tones an octave apart on top of each other. The high ones fade out while low ones fade in, and the sound seems to rise for ever without arriving. Film composers use it for tension that never lets go.
+e> You can feel that you are always rising and never have left the spot.
+e= A barber's pole
+p BarberPole.jpg | 90 50
+s impossible,redqueen
+
+@wolf sound Wolf interval | -
+t 狼音程 | Wolf interval
+z 纯正的五度叠十二次，回不到出发的音，总差那么一点。古人把误差全塞给一个很少用到的音程，它一响就像狼嚎。后来的十二平均律，让每个音都偏一点点，人人都不完美，狼就不见了。
+z> 误差消不掉，只能商量由谁来承担。
+z= 分成两半的黑键，好多容纳几个音
+e Stack twelve pure fifths and you don't come back to the note you left; a little is always over. People used to put the whole error into one interval that was seldom played, and it howled like a wolf. Equal temperament makes every note slightly wrong, and the wolf is gone.
+e> The error can't be removed. All we can settle is who is to carry it.
+e= Split keys, to make room for more notes
+p FEINTES BRISEES.jpg
+s joint,girih
+
+@printthrough sound Print-through | -
+t 复印效应 | Print-through
+z 录音带一圈圈卷着存放，磁性会从一层印到相邻的一层。于是在一首歌开始之前的寂静里，能听见它极轻的预告。所以母带都要倒着卷：让影子落在声音后面，被当成余响。
+z> 靠得太近，还没发生的事也会先漏出一点声音。
+z= 开盘录音带
+e Tape is stored wound on itself, and magnetism prints through from one layer to the next. In the silence before a song you can sometimes hear it, very softly, announce itself. That is why master tapes are kept wound backwards: then the ghost falls after the sound and passes for an echo.
+e> Lie too close together, and what hasn't happened yet leaks through.
+e= Tape on open reels
+p Reel-to-ReelTapeBigHub.agr.jpg
+s hysteresis,zeigarnik
+
+@loudness sound Loudness war | 响度战争
+t 响度战争 | Loudness war
+z 同一首歌，响一点听起来就“更好”。1990 年代起，唱片公司把轻的地方也推到最响，直到整首歌像一堵平墙，没有了起伏。流媒体后来自动把所有歌调到一样响，这场仗便白打了。
+z> 人人都提高嗓门之后，谁也没有更响，只是都没了轻声。
+z= 同一首歌历次再版的波形
+e Of two copies of a song the louder seems better. From the 1990s on record companies pushed the quiet parts up to the limit, until a whole song was a wall without relief. Streaming services now turn everything to the same level, and the war has been fought for nothing.
+e> When everybody shouts nobody is louder; only the soft voice is gone.
+e= The same song in successive reissues
+p ABBA - Super Trouper Title Track Remaster Waveform Comparisons (Small Version).png
+s redqueen,commons
+
+@missing sound Missing fundamental | 消失的基頻
+t 基频缺失 | Missing fundamental
+z 电话只传三百赫兹以上的声音，而男人说话的基频只有一百来赫兹，根本没有传过去。可是你仍然听得出他嗓音低沉：耳朵从剩下的泛音里，把那个不在场的低音算了出来。
+z> 我们听见的，有一部分是自己补上的。
+z= 拨盘电话
+e A telephone carries nothing below about 300 hertz, and a man's voice has its fundamental near 100. That note never reaches you. Yet you hear that he has a deep voice: from the overtones that are left the ear works out the one that isn't there.
+e> Part of what we hear we have supplied ourselves.
+e= A telephone dial
+p Rotarydial.JPG
+s blindspot,printthrough
+
+@anechoic sound Anechoic chamber | 消音室
+t 消声室 | Anechoic chamber
+z 1951 年，凯奇走进哈佛的消声室，想听听绝对的安静，却听见两个声音，一高一低。工程师告诉他：高的是你的神经，低的是你的血流。第二年，他写了一首四分三十三秒不演奏任何音符的曲子。
+z> 只要还有人在听，就没有真正的寂静。
+z= 消声室
+e In 1951 John Cage went into the anechoic chamber at Harvard to hear absolute silence, and heard two sounds, one high, one low. The high one, the engineer told him, was his nervous system, the low one his blood. The next year he wrote a piece in which for four minutes and 33 seconds nobody plays a note.
+e> As long as someone is listening there is no silence.
+e= An anechoic chamber
+p 360 anechoic chamber salford university uk.jpg
+s chladni,zero
+
+@thething sound The Thing (listening device) | 金唇
+t 国徽里的耳朵 | The Thing
+z 1945 年，苏联少先队员送给美国大使一枚木雕国徽。它在大使书房里挂了七年，里面藏着一个没有电池、没有电线的窃听器，只有被特定的无线电波照到时才会“说话”。设计它的人，就是特雷门琴的发明者。
+z> 最好的耳朵平时不出声，只在被问到时才回答。
+z= 复制品，打开后的样子
+e In 1945 Soviet schoolchildren gave the American ambassador a carved wooden seal of the United States. It hung in his study for seven years. Inside was a bug with no battery and no wires, which spoke only when a certain radio beam was turned on it. It was the work of the man who invented the theremin.
+e> The best ear is silent and answers only when asked.
+e= A replica, opened
+p Bugged-great-seal-open.jpg | 76 50
+s theremin,trojan
+
+@strad sound Stradivarius | 斯特拉迪瓦里琴
+t 斯特拉迪瓦里琴 | Stradivarius
+z 三百年来，人们用木材、清漆、小冰期来解释它为什么好听。2012 年和 2014 年，研究者请独奏家戴上不透光的眼镜来试琴，结果多数人更喜欢新琴，也分不清哪把是老的。
+z> 有一部分音色，来自知道它值多少钱。
+z= 一把小提琴
+e For three hundred years its sound has been put down to the wood, the varnish, the Little Ice Age. In 2012 and 2014 researchers had soloists try violins in dark goggles. Most preferred a new one, and they could not tell which were old.
+e> Part of the tone comes from knowing the price.
+e= A violin
+p Violin VL100.jpg
+s damascus,nocebo
+
+@glassharmonica sound Glass harmonica | 玻璃琴
+t 玻璃琴 | Glass harmonica
+z 1761 年，富兰克林把一排玻璃碗套在轴上，用湿手指去摸，声音像从远处飘来。莫扎特为它写过曲子。后来盛传它会让弹的人发疯，有的地方据说还禁了它；没有人找到过证据。
+z> 太像天外之音的东西，总会有人说它有毒。
+z= 玻璃琴
+e In 1761 Benjamin Franklin set a row of glass bowls on a spindle and played them with wet fingers, and the sound seemed to come from far away. Mozart wrote for it. Then it was rumoured to drive players mad, and some towns are said to have banned it. No proof was ever found.
+e> What sounds too much like another world is soon called poison.
+e= A glass harmonica
+p Page 674 (A Dictionary of Music and Musicians-Volume 1).jpg
+s theremin,nocebo
+
+@amen sound Amen break | -
+t 阿门鼓点 | Amen break
+z 1969 年一张唱片 B 面上的六秒鼓独奏，后来被采样了几千次，撑起了整个丛林和鼓打贝斯音乐。鼓手科尔曼没有收到过一分钱，2006 年在贫困中去世，可能始终不知道自己有多出名。
+z> 被用得最多的那段声音，署名写得最小。
+z= 收录这段鼓点的唱片
+e Six seconds of drums from the B-side of a record of 1969 have been sampled thousands of times and carry the whole of jungle and drum and bass. The drummer, Gregory Coleman, never got a penny. He died poor in 2006, perhaps without knowing how famous he was.
+e> The most used of all sounds has the smallest credit.
+e= The record with the break
+p Amen Brother 7 inch single.jpg
+s hela,bones
+
+@phonautograph sound Phonautograph | -
+t 声波记振仪 | Phonautograph
+z 1860 年，斯科特用猪鬃在熏黑的纸上画下一段歌声。他只想让声音看得见，从没想过能放出来。2008 年，研究者扫描了那张纸，一百四十八年前的《在月光下》从电脑里唱了出来。
+z> 有些信寄出的时候，还没有人发明拆信的办法。
+z= 声波记振仪
+e In 1860 Édouard-Léon Scott de Martinville drew a song on sooted paper with a bristle. He wanted to make sound visible and never thought of playing it back. In 2008 researchers scanned the sheet, and Au clair de la lune came out of a computer after 148 years.
+e> Some letters are sent before anyone has invented a way to open them.
+e= The phonautograph
+p Phonautograph 1859.jpg
+s latent,herculaneum
+
+@numbers sound Numbers station | 数字电台
+t 数字电台 | Numbers station
+z 半夜的短波里，一个不带感情的声音念着一组组数字，念完就消失。多半是发给间谍的：收听的人只需要一台普通收音机和一页用完就烧的密码纸。所有人都听得见，只有一个人听得懂。
+z> 最安全的秘密，是大声念给全世界听的那一种。
+z= 二战抵抗组织用的收发报机
+e On shortwave at midnight a voice without feeling reads groups of numbers and is gone. Most are thought to be for spies, who need no more than an ordinary radio and a sheet of code to be burned after use. Everybody can hear it, and one person can understand.
+e> The safest secret is the one read aloud to the whole world.
+e= A transmitter-receiver of a wartime resistance group
+p Radiozenderontvanger van Groep Packard (coll. nr. 85559) Museon-Omniversum.jpg
+s telegraph,wow
+
+@whale52 sound 52-hertz whale | 52赫茲鯨魚
+t 52 赫兹的鲸 | The 52-hertz whale
+z 1989 年起，水下听音器在北太平洋听到一头鲸独自唱着 52 赫兹的歌，比同类高出许多。媒体叫它“世上最孤独的鲸”，许多人给它写信。生物学家却说：别的鲸多半听得见它，未必真的不理它。
+z> 觉得它孤独的，是我们。
+z= 蓝鲸
+e Since 1989 hydrophones in the North Pacific have picked up a whale that sings at 52 hertz, far higher than its kind. The press called it the loneliest whale in the world, and people wrote it letters. Biologists point out that other whales can most likely hear it, and may well answer.
+e> The loneliness is ours.
+e= A blue whale
+p Anim1754 - Flickr - NOAA Photo Library.jpg
+s jeremy,silbo
+
+@muzak sound Muzak | -
+t 电梯音乐 | Muzak
+z 1940 年代起，Muzak 公司把音乐卖给工厂和办公楼。它把曲子按“刺激值”排好，十五分钟一组，越来越有劲，然后停十五分钟，好让人在下午犯困时继续干活。它的标准是：别让人注意到。
+z> 没有人在听的音乐，效果最好。
+z= 电梯里的按钮
+e From the 1940s the Muzak company sold music to factories and offices. Tunes were graded by stimulus and played in blocks of fifteen minutes, each a little livelier, then fifteen of silence, to carry workers through the afternoon. It was good if nobody noticed.
+e> Music works best on people who aren't listening.
+e= Buttons in a lift
+p Mit-old-elevator-panel.jpg
+s placebobutton,hawthorne
+
+@changeringing sound Change ringing | -
+t 变换鸣钟 | Change ringing
+z 英国教堂的敲钟人不奏旋律，而是按数学排列来敲：八口钟的次序换来换去，绝不重复。要敲遍全部四万零三百二十种，得十八个小时，历史上只完整敲过一次。
+z> 有人花了十八个小时，只为了一次也不重复。
+z= 钟楼里的钟
+e English bell-ringers play no tune. They ring permutations: eight bells change their order again and again and never repeat it. To ring all 40,320 orders takes eighteen hours, and it has been done only once by one band from start to finish.
+e> People have given eighteen hours to not repeating themselves once.
+e= Bells in a tower
+p St Bees bells in up position.jpg
+s cicada,ko
+
+@theremin sound Theremin | 特雷門
+t 特雷门琴 | Theremin
+z 1920 年，苏联物理学家特雷门在测气体密度时，发现手靠近仪器，声调就会变，于是做成一件不用碰的乐器。他在纽约成名，1938 年突然回国，被送进关押科学家的监狱，在那里研制窃听器。
+z> 同一双手，既能凭空奏出音乐，也能隔空偷走声音。
+z= 特雷门琴
+e In 1920 the Soviet physicist Leon Theremin was measuring gases when he noticed that the pitch of his apparatus changed as his hand came near, and he made an instrument that is played without touching. He was famous in New York, went home suddenly in 1938, and was put in a prison for scientists, where he built listening devices.
+e> The same hands could draw music from the air, and steal sound from it.
+e= A theremin
+p Etherwave Theremin Kit.jpg
+s thething,glassharmonica
+
+@bones sound Ribs (recordings) | 肋骨唱片
+t 肋骨唱片 | Music on ribs
+z 1950 年代的苏联买不到爵士和摇滚，年轻人便从医院捡来废弃的 X 光片，用自制的机器刻上唱纹，中间拿烟头烫一个洞。放几十遍就磨坏了，对着灯看，还能看见某个人的肋骨。
+z> 不许听的歌，刻在了骨头上。
+z= X 光片做的唱片
+e In the Soviet Union of the 1950s jazz and rock could not be bought, so young people took discarded X-ray plates from hospitals, cut grooves into them on home-made lathes and burned the hole with a cigarette. A few dozen plays wore one out. Hold it to the light and you see somebody's ribs.
+e> The songs they were not to hear were cut into bone.
+e= Records made from X-ray film
+p Rock on Bones2.jpg
+s samizdat,sumptuary
+
+@kuleshov stage Kuleshov effect | 库里肖夫效应
+t 库里肖夫效应 | Kuleshov effect
+z 同一张没有表情的脸，接上一碗汤，观众说他饿；接上一口棺材，观众说他悲痛；接上一个女人，观众说他动了情。1910 年代末，库里肖夫由此明白：意思不在画面里，在两个画面之间。
+z> 剪刀放在哪儿，情绪就从哪儿来。
+z= 35 毫米胶片
+e The same blank face: cut to a bowl of soup, and the audience says that he is hungry; cut to a coffin, and he grieves; cut to a woman, and he desires her. At the end of the 1910s Lev Kuleshov saw that the meaning is not in the picture but between two of them.
+e> Where the scissors go, the feeling follows.
+e= 35 mm film
+p 35mm movie negative.jpg
+s simpson,noh
+
+@latent stage Latent image | -
+t 潜影 | Latent image
+z 胶片曝光之后，看上去还是空白，影像已经在里面了，要等人来显影。1897 年，安德烈乘气球飞向北极，从此失踪。三十三年后，人们在冰上找到他的营地和底片，冲洗出来：气球躺在雪地上，两个人站着看它。
+z> 看不见，不等于没有拍下来。
+z= 显影前后
+e After exposure film still looks blank. The image is there and waits for somebody to develop it. In 1897 Andrée set off for the North Pole by balloon and vanished. Thirty-three years later his camp was found, and the film in it was developed: the balloon lies on the ice, and two men stand looking at it.
+e> That nothing can be seen doesn't mean that nothing was taken.
+e= Before and after developing
+p Latent Image.png
+s phonautograph,icecore
+
+@zoetrope stage Zoetrope | 幻影箱
+t 走马盘 | Zoetrope
+z 圆筒内侧画着一格一格的动作，外面开着细缝，转起来往里看，马就跑了。若没有那些缝，只会看见一片模糊：眼睛要先被挡住一下，动作才连得起来。
+z> 连续是由看不见的间隔拼成的。
+z= 走马盘
+e Inside the drum is a movement drawn picture by picture; in its wall are slits. Spin it, look through, and the horse runs. Without the slits there would be only a blur: the eye has to be shut out for a moment before the pictures can join.
+e> Continuity is made of gaps that we don't see.
+e= A zoetrope
+p Zoetrope.jpg
+s kuleshov,analemma
+
+@fourthwall stage Fourth wall | 第四面墙
+t 第四面墙 | Fourth wall
+z 十八世纪的狄德罗建议演员：想象舞台前沿有一堵墙，把观众隔在外面，当他们不存在。从此，最真实的表演，是大家一起假装没有人在看。戳破它的那一刻，观众总会笑。
+z> 所谓自然，是所有人说好了不去看那堵墙。
+z= 布景里的客厅
+e In the 18th century Diderot advised actors to imagine a wall along the front of the stage and to behave as if nobody were there. Since then the most lifelike acting has been an agreement that no one is watching. Whenever somebody breaks it, the audience laughs.
+e> What we call natural is that all have agreed not to mention the wall.
+e= A drawing room on the stage
+p The Cherry Orchard MAT.jpg
+s trompe,bunraku
+
+@deus stage Deus ex machina | 天外救星
+t 机械降神 | Deus ex machina
+z 希腊悲剧演到不可收拾，就用吊车把一位神放到台上，三言两语解决一切。亚里士多德不喜欢：结局应该从故事里长出来。可是欧里庇得斯照用不误，也许他想说的正是：靠人，这事已经没救了。
+z> 需要神来收场，说明故事早就不肯讲道理了。
+z= 希腊剧场
+e When a Greek tragedy had got past all help, a crane lowered a god onto the stage who settled everything in a few words. Aristotle disapproved: the end should grow out of the story. Euripides went on doing it, and perhaps that was his point: people could no longer get out of it by themselves.
+e> If a god has to end it, the story had long stopped listening to reason.
+e= A theatre
+p Medea rappresentation (2009) 07.JPG
+s fourthwall,chekhov
+
+@chekhov stage Chekhov's gun | 契诃夫之枪
+t 契诃夫之枪 | Chekhov's gun
+z 契诃夫对年轻作家说，第一幕墙上挂着枪，后面就得开火，不然别挂。这是写戏的规矩，不是生活的：真实的房间里挂满了从没响过的枪，我们却总忍不住想，它们一定意味着什么。
+z> 看多了故事的人，很难相信有的东西只是放在那里。
+z= 墙上的猎枪
+e If a rifle hangs on the wall in the first act, Chekhov told young writers, it must go off later; otherwise don't hang it there. It is a rule for plays, not for life. Real rooms are full of rifles that never fire, and yet we can't help thinking that they must mean something.
+e> Those raised on stories find it hard to believe that a thing is just there.
+e= A gun on the wall
+p Bagnères-de-Bigorre - Musée arts populaires 08.jpg
+s deus,spandrel
+
+@noh stage Noh | 能剧
+t 能剧 | Noh
+z 能面只有一副表情。演员微微低头，它就暗下来，像在哭；微微抬头，它就亮起来，像在笑。木头没有变，变的是光。演员的功夫，全在那几度的角度里。
+z> 面具什么也没有说，是你把话听完了。
+z= 同一张能面，三种角度
+e A Noh mask has one expression. When the actor bows his head a little it darkens and seems to weep; when he lifts it, it clears and seems to smile. The wood hasn't changed, the light has. All his art lies in those few degrees.
+e> The mask said nothing. You finished the sentence.
+e= One mask at three angles
+p Three pictures of the same noh 'hawk mask' showing how the expression changes with a tilting of the head.jpg
+s kuleshov,uncanny
+
+@stereoscope stage Stereoscope | 实体镜
+t 立体镜 | Stereoscope
+z 1850 年代，家家客厅里有一副立体镜，两张略有差别的照片合成一个有深度的世界，人们坐在沙发上看金字塔。当时的评论家担心，年轻人从此不肯出门。
+z> 每一代人的新眼镜，都被说成会让人看不见世界。
+z= 立体镜
+e In the 1850s every parlour had a stereoscope. Two slightly different photographs joined into a world with depth, and people saw the pyramids from the sofa. Critics feared that the young would never go out again.
+e> Each generation's new glasses are said to make people blind to the world.
+e= A stereoscope
+p Pocket stereoscope.jpg
+s zoetrope,facemars
+
+@shadow stage Shadow play | 皮影戲
+t 皮影戏 | Shadow play
+z 爪哇的皮影戏一演就是通宵。幕布的一边看影子，另一边看操偶人和彩绘的皮偶，两边都坐着观众，随便换。看见机关的人，并没有因此少受感动。
+z> 知道怎么做到的，不妨碍它是真的。
+z= 爪哇的皮影戏
+e A Javanese shadow play goes on all night. On one side of the screen you see shadows, on the other the puppeteer and his painted figures, and people sit on both and change over as they please. Those who see how it is done are moved no less.
+e> To know how it works doesn't make it less true.
+e= A shadow play in Java
+p Ki Sigit Ariyanto Dalang Wayang Kulit.jpg
+s cave,bunraku
+
+@bunraku stage Bunraku | 文樂
+t 文乐 | Bunraku
+z 文乐的木偶由三个人操纵，就站在台上，看得清清楚楚：两个穿黑衣蒙着脸，主操偶师往往连脸也不遮。开场几分钟后，观众就看不见他们了。
+z> 没有藏起来的东西，也可以被忘掉。
+z= 主操偶师露着脸，助手蒙着黑头巾
+e A bunraku puppet is worked by three men who stand on the stage in full view: two in black with covered faces, the chief often not even that. Within minutes the audience no longer sees them.
+e> What isn't hidden can be forgotten all the same.
+e= The chief puppeteer shows his face; his helper is hidden
+p Gion Corner Bunraku Puppet Play.jpg
+s uncanny,fourthwall
+
+@nitrate stage Film preservation | -
+t 会自燃的电影 | Nitrate film
+z 早期的胶片用硝化纤维做成，和火棉是近亲，在水里也能烧，放着不管会化成粉末。电影公司当年嫌占地方，成批销毁。美国默片大约四分之三已经彻底消失。
+z> 每一种新媒介，都是在丢掉以后才想起该留着。
+z= 分解中的硝酸胶片
+e Early film was made of cellulose nitrate, a cousin of guncotton. It burns even under water, and left alone it crumbles to dust. The studios thought it took up room and destroyed it by the ton. About three quarters of America's silent features are gone.
+e> With every new medium we remember to keep it only after it is lost.
+e= Nitrate film decaying
+p EYE Film Institute Netherlands - Nitrate film decay - 3.JPG
+s vinegar,domesday
