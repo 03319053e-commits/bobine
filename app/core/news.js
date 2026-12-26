@@ -20,7 +20,7 @@ const line = (x, l) => ({ kind: 'line', d: x[0], m: monthOf(x[0]), text: x[1], s
 const clip = (x, papers) => { const [src, town = ''] = papers[x[3]].split('|'); return { kind: 'clip', d: x[0], m: monthOf(x[0]), title: x[1], text: x[2], src, town, at: x[4], box: x[5], page: x[6], l: 'en' }; };
 /** One file of a kind, unpacked: 'en' and 'zh' are the chronicle, 'papers' the clippings. */
 async function shard(kind, first) { const key = `${kind}!${first}`; if (!kept.has(key)) kept.set(key, file(`${kind}-${first}`).then((j) => (kind === 'papers' ? j.list.map((x) => clip(x, j.papers)) : j.map((x) => line(x, kind)))).catch((e) => { kept.delete(key); throw e; })); return kept.get(key); }
-async function ofYear(kind, y) { const s = ((await index()).shards[kind] || []).find(([a, b]) => a <= y && y <= b); return s ? (await shard(kind, s[0])).filter((x) => Math.floor(x.d / 10000) === y) : []; }
+export async function ofYear(kind, y) { const s = ((await index()).shards[kind] || []).find(([a, b]) => a <= y && y <= b); return s ? (await shard(kind, s[0])).filter((x) => Math.floor(x.d / 10000) === y) : []; }
 
 /** Everything about one year. The months since the files were made are asked for live. */
 export async function nwYear({ y, lang = 'en' }) {

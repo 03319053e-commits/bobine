@@ -94,7 +94,7 @@ export function pictorialPage() {
     E.rows.replaceChildren(...justify(rest.map((x) => ratioShown(x.pic)), size.split(' ').map(Number), w < 600 ? 2 : 4).map((n) => { const row = rest.slice(i, i += n).map((x) => [x, ratioShown(x.pic)]); const sum = Math.max(1.5, row.reduce((s, [, r]) => s + r, 0)); return h('div', { class: `tale-row${n === 1 ? ' one' : n > 2 ? ' many' : ''}`, style: { 'grid-template-columns': row.map(([, r]) => `minmax(0, ${r.toFixed(3)}fr)`).join(' ') } }, row.map(([x, r]) => tale(x, { sizes: `${Math.ceil(w * r / sum)}px` }))); }));
   }
   function draw() {
-    if (!issue) return; const { front, brief } = issue; E.note.hidden = !front.length; E.at.replaceChildren(live() && front.length ? t('refreshed', { t: clockOf(issue.at / 1000) }) : '');
+    if (!issue) return; const { front, brief } = issue; E.note.hidden = !front.length && !brief.length; E.note.textContent = t(live() ? 'frontNote' : issue.kept ? 'keptNote' : 'pastNote'); E.at.replaceChildren(live() && front.length ? t('refreshed', { t: clockOf(issue.at / 1000) }) : '');
     if (!front.length) { E.lead.replaceChildren(E.mast, h('div', { class: 'front-none' }, message(t(live() ? 'noFront' : 'noFrontPast'), { label: t('retry'), run: () => ask(true) }))); E.rows.replaceChildren(); } else { const lead = tale(front[0], { lead: true, sizes: '(min-width: 900px) 46vw, 100vw', now: true }); E.lead.style.setProperty('--r', ratioShown(front[0].pic).toFixed(4)); E.lead.replaceChildren(E.mast, ...lead); lay(); }
     E.brief.replaceChildren(...(brief.length ? [h('section', { class: 'brief-list' }, h('h2', { class: 'sec-title' }, t('briefly')), h('ol', { class: 'heads two' }, brief.map((x) => (x.day ? line(x) : headline(x)))))] : []));
   }

@@ -10,6 +10,7 @@
 import { getJSON, getText } from './http.js';
 import { data } from './records.js';
 import { entity, dayPage, trim, weigh } from './chronicle.js';
+import { ofYear } from './news.js';
 import { subjects, fromFiles } from './morgue.js';
 import { pathOf, photo } from './plates.js';
 import { hashStr } from './util.js';
@@ -95,7 +96,7 @@ export const same = (a, b) => { if (a.l !== b.l) return false; const x = gist(a)
 export function makeUp(list, files, { front = 9, brief = 10, seed = '', most = 5 } = {}) {
   const l = list.slice().sort((a, b) => b.n - a.n); const got = []; const rest = []; const used = new Set(); const many = {}; const papers = {};
   for (const x of l) {
-    const twin = [...got, ...rest].find((y) => same(x, y)); if (twin) { if (twin.src !== x.src && !twin.also.some((q) => q.src === x.src)) twin.also.push({ src: x.src, url: x.url }); if (x.pic && !x.off && (!twin.pic || twin.pic.kind === 'file')) { if (twin.src !== x.src) twin.also = [{ src: twin.src, url: twin.url }, ...twin.also.filter((q) => q.src !== x.src)]; Object.assign(twin, { id: x.id, url: x.url, title: x.title, text: x.text, src: x.src, at: x.at, pic: x.pic }); } continue; } const s = { ...x, also: [], about: subjects(x.title, x.text) }; const key = s.about[0] || s.id;
+    const twin = [...got, ...rest].find((y) => same(x, y)); if (twin) { if (twin.src !== x.src && !/^(Wikipedia|维基百科)$/.test(x.src) && !twin.also.some((q) => q.src === x.src)) twin.also.push({ src: x.src, url: x.url }); if (x.pic && !x.off && (!twin.pic || twin.pic.kind === 'file')) { if (twin.src !== x.src) twin.also = [{ src: twin.src, url: twin.url }, ...twin.also.filter((q) => q.src !== x.src)]; Object.assign(twin, { id: x.id, url: x.url, title: x.title, text: x.text, src: x.src, at: x.at, pic: x.pic }); } continue; } const s = { ...x, also: [], about: subjects(x.title, x.text) }; const key = s.about[0] || s.id;
     if (got.length < front && !x.off && (many[key] || 0) < 2 && (papers[x.src] || 0) < most) { const pic = x.pic || fromFiles(s.about, files, used, seed); if (pic) { if (pic.id) used.add(pic.id); many[key] = (many[key] || 0) + 1; papers[x.src] = (papers[x.src] || 0) + 1; got.push({ ...s, pic }); continue; } } if (rest.length < brief * 4 && x.n > 0 && !x.off) rest.push(s);
   }
   // It opens with a photograph of the day, if there is one that matters nearly as much as the first story; failing that, with the picture of the event.
@@ -105,11 +106,20 @@ export function makeUp(list, files, { front = 9, brief = 10, seed = '', most = 5
 const isoBack = (iso, k) => new Date(Date.parse(`${iso}T00:00:00Z`) - k * 864e5).toISOString().slice(0, 10); const noon = (iso) => Date.parse(`${iso}T12:00:00Z`) / 1000;
 /** What an event is called, without its years: "Yemeni civil war (2014–present)" → "Yemeni civil war" */
 const calling = (name) => name.split(/[,，、]/)[0].replace(/\s*[（(][^（）()]*[）)]\s*$/, '').trim();
+/** A long line in two, a headline and what comes after it: at the end of a sentence if one fits, or
+    at a pause, or where the room ends. Nothing is said twice; "…" shows that the sentence goes on. */
+function inTwo(text, zh, long) {
+  const cut = (re, least) => { let at = 0; for (const m of text.matchAll(re)) { if (m.index > long) break; const s = text.slice(0, m.index); if (m.index >= least && !/(?:称|表示|指出|认为|说|宣布|报道)$/.test(s) && (s.match(/[（(“「『]/g) || []).length === (s.match(/[）)”」』]/g) || []).length) at = m.index; } return at; };
+  const end = cut(zh ? /[。；]/g : /(?<!\b(?:[A-Z]|Mr|Mrs|Dr|St|Gen|Lt|Col|Sen|Rep|No|vs))[.;] (?=[A-Z“"])/g, zh ? 10 : 30); if (end) return [text.slice(0, end), text.slice(end + 1).trim()];
+  const at = cut(zh ? /，(?=[^，。；]{6})/g : /, (?!(?:says?|said|ha[sd]|have|is|are|was|were|will|would|announces?|warns?|agrees?|to)\b)(?=[^,.;]{24})/g, zh ? 10 : 40); // not in the middle of an enumeration
+  if (at) return [text.slice(0, at), `…${text.slice(at + 1).trim()}`];
+  const to = zh ? long - 2 : text.lastIndexOf(' ', long - 2); return [`${text.slice(0, to).trim()}…`, `…${text.slice(to).trim()}`];
+}
 /** A line of the chronicle as a story. Its headline is the name of what it belongs to, or else the line itself. */
 function told(x, l, n) {
   const zh = l === 'zh'; const long = zh ? 40 : 105; const name = calling(x.name || x.topic || ''); const [src, url] = x.src?.find((s) => s[1]) || []; const page = link(l, zh ? `${x.iso.slice(0, 4)}年${Number(x.iso.slice(5, 7))}月` : `Portal:Current events/${x.iso.slice(0, 4)} ${MONTHS[Number(x.iso.slice(5, 7)) - 1]} ${Number(x.iso.slice(8))}`);
   const story = { id: `${l}:${x.iso}:${hashStr(x.text)}`, l, title: '', name: x.name || '', text: trim(x.text, zh ? 130 : 240), at: noon(x.iso), day: x.iso, src: src || (zh ? '维基百科' : 'Wikipedia'), url: url || page, wiki: src ? page : '', links: x.links, n, pic: null };
-  if (name.length > (zh ? 3 : 7) && name.length < long) story.title = name; else if (x.text.length <= long) { story.title = x.text.replace(/[。.]$/, ''); story.text = ''; } else story.title = trim(x.text, long); return story;
+  if (name.length > (zh ? 3 : 7) && name.length < long) story.title = name; else if (x.text.length <= long * 1.18) { story.title = x.text.replace(/[。.]$/, ''); story.text = ''; } else { [story.title, story.text] = inTwo(x.text, zh, long); story.text = trim(story.text, zh ? 130 : 240); } return story;
 }
 
 async function fromWiki(l, iso, { signal, live }) {
@@ -125,7 +135,14 @@ export async function mzToday({ lang = 'en', iso }, emit, signal) {
   const wiki = fromWiki(lang, iso, { signal, live: true }).catch(() => []); const page = async (more) => ({ iso, lang, at: Date.now(), ...makeUp([...all.values(), ...more], await files, { seed: iso, most: 5 }) }); await press;
   const quick = await Promise.race([wiki, new Promise((ok) => setTimeout(() => ok(null), all.size ? 1500 : 12000))]); if (quick) return page(quick); if (all.size) emit?.(await page([])); return page(await Promise.race([wiki, new Promise((ok) => setTimeout(() => ok([]), 14000))]));
 }
+/** What this site has kept itself about a day and the week before it, for when Wikipedia can't be reached. */
+async function shelf(l, iso) {
+  const days = [0, 1, 2, 3, 4, 5, 6].map((k) => isoBack(iso, k)); const on = new Map(days.map((d, k) => [numOf(d), k])); const all = (await Promise.all([...new Set(days.map((d) => Number(d.slice(0, 4))))].map((y) => ofYear(l, y)))).flat();
+  return all.filter((x) => on.has(x.d)).map((x) => { const q = l === 'en' && /^(.{8,60}?): (?=[A-Z“"])([\s\S]+)$/.exec(x.text); const k = on.get(x.d); return told({ iso: days[k], text: q ? q[2] : x.text, topic: q ? q[1] : '', src: [[x.src, x.url]], links: [] }, l, gravity(x.text, '', l === 'zh') - k * 0.9); });
+}
 /** An earlier day, out of the chronicle. A Chinese page is filled up from the English one when it is short. */
 export async function mzDay({ lang = 'en', iso }, _e, signal) {
-  const [own, more, files] = await Promise.all([fromWiki(lang, iso, { signal }), lang === 'zh' ? fromWiki('en', iso, { signal }).catch(() => []) : [], filed(lang)]); const list = own.length >= 7 ? own : [...own, ...more.map((x) => ({ ...x, n: x.n - 6 }))]; const page = makeUp(list, files, { seed: iso, most: 99, front: 9, brief: 12 }); return { iso, lang, at: Date.now(), past: true, ...page };
+  const [own, more, files] = await Promise.all([fromWiki(lang, iso, { signal }), lang === 'zh' ? fromWiki('en', iso, { signal }).catch(() => []) : [], filed(lang)]); let list = own.length >= 7 ? own : [...own, ...more.map((x) => ({ ...x, n: x.n - 6 }))]; let kept = false;
+  if (!list.length) { const [a, b] = await Promise.all([lang, lang === 'zh' ? 'en' : ''].map((l) => (l ? shelf(l, iso).catch(() => []) : []))); list = [...a, ...b.map((x) => ({ ...x, n: x.n - 6 }))]; kept = !!list.length; }
+  const page = makeUp(list, files, { seed: iso, most: 99, front: 9, brief: 12 }); return { iso, lang, at: Date.now(), past: true, kept, ...page };
 }
