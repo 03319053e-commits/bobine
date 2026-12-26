@@ -37,7 +37,10 @@ const ratioOf = (p, lo = 0.5, hi = 2.4) => Math.min(hi, Math.max(lo, p.w / p.h |
 function frame(p, { sizes = '100vw', lo, hi, alt = p.cap || '', tone = true, most = 1280, now = false } = {}) {
   const img = h('img', { class: 'big', alt, decoding: 'async', loading: now ? 'eager' : 'lazy', referrerPolicy: 'no-referrer' }); const press = p.kind === 'press'; const el = h('span', { class: press || !tone ? 'shot' : 'shot duo', style: { 'aspect-ratio': (press ? p.w / p.h : ratioOf(p, lo, hi)).toFixed(4), ...(p.at ? { '--at': p.at.split(/\s+/).map((v) => `${v}%`).join(' ') } : {}) } });
   const ground = h('span', { class: 'ground' }, p.small ? h('img', { class: 'small', alt: '', src: p.small, decoding: 'async', loading: now ? 'eager' : 'lazy' }) : null, img); el.append(ground); img.addEventListener('load', () => img.classList.add('in'), { once: true });
-  img.addEventListener('error', () => { img.remove(); if (!p.small) { el.classList.add('lost'); if (alt) ground.append(h('span', { class: 'lost-words' }, alt)); } }, { once: true });
+  let tries = press ? 2 : 0; img.addEventListener('error', () => {
+    if (tries++ < 2) { const { src, srcset } = img; img.removeAttribute('srcset'); img.removeAttribute('src'); setTimeout(() => { img.srcset = srcset; img.src = src; }, 1500 * tries); return; } // Commons may ask to come back later
+    img.remove(); if (!p.small) { el.classList.add('lost'); if (alt) ground.append(h('span', { class: 'lost-words' }, alt)); }
+  });
   if (press) img.src = p.u; else { img.sizes = sizes; img.srcset = plates(p.path, p.w, most); img.src = plate(p.path, 960, p.w); if (tone) { if (eye) eye.observe(el); else { el.addEventListener('pointerenter', () => bloom(el, true)); el.addEventListener('pointerleave', () => bloom(el, false)); } } } return el;
 }
 /** Who took it and under which terms. Pictures from Commons lead to their page there. */

@@ -52,7 +52,7 @@ async function once(url, { signal, timeout = 12000, headers, as = 'json', init }
 }
 
 async function get(url, opts = {}) {
-  const { retries = 0, fresh = false } = opts;
+  const { patient = false, retries = patient ? 3 : 0, fresh = false } = opts; // patient: told to wait, it waits and asks again
   const key = (opts.as || 'json') + url;
   if (!fresh) {
     const hit = cache.get(key);
@@ -67,7 +67,7 @@ async function get(url, opts = {}) {
       }
       return value;
     } catch (e) {
-      const transient = e instanceof HttpError ? e.status === 503 || e.status === 502 : e.name === 'TypeError';
+      const transient = e instanceof HttpError ? e.status === 503 || e.status === 502 || (patient && e.status === 429) : e.name === 'TypeError';
       if (i >= retries || !transient || opts.signal?.aborted) throw e;
       await sleep(900 * (i + 1), opts.signal);
     }

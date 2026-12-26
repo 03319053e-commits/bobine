@@ -7,6 +7,7 @@ import { subjects, fromFiles, SUBJECTS } from '../app/core/morgue.js';
 import { plate, plates, pathOf, photo, filePage, STEPS } from '../app/core/plates.js';
 import { paperItems, makeUp, same, boxed, zhDays, gravity, PRESS } from '../app/core/pictorial.js';
 import { dayPage } from '../app/core/chronicle.js';
+import { getJSON } from '../app/core/http.js';
 import { GROUPS } from '../app/ui/fields.js';
 import { packsForTest as words } from '../app/i18n.js';
 
@@ -61,6 +62,10 @@ test('Wikipedia’s own front pages', () => {
   const page = dayPage("'''Disasters and accidents'''\n*[[2026 Example floods]]\n**[[Exampletown]] is cut off after [[Example River|the river]] bursts its banks, the authorities say. [https://www.reuters.com/x (Reuters)]"); assert.deepEqual(page[0].links, ['2026 Example floods', 'Exampletown', 'Example River']);
 });
 
+test('told to come back later, it does', async () => {
+  const real = globalThis.fetch; let n = 0; const answers = [() => new Response('', { status: 429 }), () => { throw new TypeError('Failed to fetch'); }, () => new Response('{"ok":1}', { status: 200 })]; globalThis.fetch = async () => answers[n++]();
+  try { assert.deepEqual(await getJSON('https://en.wikipedia.org/w/api.php?later=1', { patient: true }), { ok: 1 }); assert.equal(n, 3); n = 0; await assert.rejects(getJSON('https://en.wikipedia.org/w/api.php?later=2')); assert.equal(n, 1); } finally { globalThis.fetch = real; }
+});
 test('no class of this page means something else on another one', () => {
   const js = readFileSync(new URL('../app/ui/pictorial.js', import.meta.url), 'utf8'); const mine = new Set([...js.matchAll(/class: ?(`[^`]*`|'[^']*')/g)].flatMap((m) => m[1].match(/[a-z][\w-]*/gi) || [])); const shared = new Set('air-head btn btn-quiet chip chips dim dymo dymo-text foot-note found head-row head-src heads icon-btn linkish news-find news-q num page sec-title sec-tools sheet styles year-big'.split(' '));
   for (const f of readdirSync(new URL('../css/', import.meta.url)).filter((x) => x !== 'pictorial.css')) for (const [, sel] of readFileSync(new URL(`../css/${f}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)) for (const x of sel.split(',')) { const c = /^\s*\.([\w-]+)\s*$/.exec(x)?.[1]; if (c && !shared.has(c)) assert.ok(!mine.has(c), `.${c} in ${f}`); }
