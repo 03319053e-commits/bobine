@@ -21,6 +21,7 @@ import { tlOpen, tlSlice, tlYear, tlFacts, tlMore, tlOne, tlThrough, labFind, la
 import { quotes, candles } from './quotes.js';
 import { mkOpen, mkYear, mkStats, mkAround } from './markets.js';
 import { nwToday, nwDays, nwYear, nwEvents, nwIndex, nwFind } from './news.js';
+import { mzToday, mzDay, mzIdeas, mzWiki } from './pictorial.js';
 
 let session = null;
 
@@ -101,7 +102,7 @@ export function scanPage(html, base) {
 const { airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo, pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows } = air;
 
 export const handlers = {
-  tlOpen, tlSlice, tlYear, tlFacts, tlMore, tlOne, tlThrough, labFind, labOne, labMore, quotes, candles, mkOpen, mkYear, mkStats, mkAround, nwToday, nwDays, nwYear, nwEvents, nwIndex, nwFind,
+  tlOpen, tlSlice, tlYear, tlFacts, tlMore, tlOne, tlThrough, labFind, labOne, labMore, quotes, candles, mkOpen, mkYear, mkStats, mkAround, nwToday, nwDays, nwYear, nwEvents, nwIndex, nwFind, mzToday, mzDay, mzIdeas, mzWiki,
   airOpen, airFind, airPage, airPlace, airFacets, airRandom, airMore, airNow, airPulse, airDetail, airStation, stationInfo: ({ id }) => stationInfo(id), pastOpen, pastNow, pastChannel, pastFind, pastPlace, pastFacets, pastDay, pastShows,
 
   async search(args, emit) {

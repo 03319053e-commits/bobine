@@ -1,0 +1,21 @@
+// Words for the picture paper.
+
+export const zh = {
+  pictorial: '画报', tab_issue: '今日', tab_leaves: '总目', issueNo: '{y} 年第 {n} 期', earlier: '前一天', later: '后一天', toToday: '回到今天', pickDay: '选一天', unknownMaker: '作者不详', frontOf: '{d}的要闻', briefly: '简讯', alsoIn: '另见', refreshed: '{t} 更新', freshPage: '有新的一版，换上',
+  shotBy: '照片：{by}', shotWiki: '照片：{by}，{lic}', shotYear: '照片：{by}，{lic}，摄于 {y} 年', shotFile: '资料图：{cap}。{by}，{lic}', readAtSrc: '到 {src} 读全文',
+  noFront: '现在读不到今天的新闻，稍后再试。下面的词条不受影响。', noFrontPast: '维基百科没有记下这一天，或者这会儿读不到。', frontNote: '彩色的是当天的新闻照片，由报纸随报道一起发出，读完即走，本站不保存；单色的是资料图和词条插图，指上去就显出原色。点标题到原站阅读。', pastNote: '过去的日子取自维基百科“新闻动态”（CC BY-SA 4.0）。',
+  fallsOpen: '随手翻到', fallsNote: '每天七条，来自七个不同的领域。', again: '再翻七条', leafNo: '第 {n} 条', openLeaf: '细看“{title}”', leafMore: '维基百科里还写着', leafMoreEn: '英文维基百科里还写着', readOn: '在维基百科继续读', noExtract: '这会儿读不到维基百科。', goesOn: '由此及彼', prevLeaf: '上一条', nextLeaf: '下一条', theLeaf: '词条', leafPicture: '图：{cap}。{by}，{lic}', shareLeaf: '分享这一条',
+  leavesTitle: '词条总目', leavesN: '{n} 条', findLeaf: '找一条，比如“城墙”“磁带”', noLeaf: '没有找到“{q}”。', leavesNote: '词条由 Bobine 编写，事实与维基百科核对过；图片来自维基共享资源，作者和许可写在每一张下面。', allFields: '全部',
+  fg_reason: '数与机器', fg_matter: '物质与工程', fg_world: '天与地', fg_life: '生命', fg_mind: '人心与思想', fg_order: '钱与法', fg_voice: '语言与声像', fg_made: '造物与仪式',
+  f_num: '数学与统计', f_comp: '计算', f_phys: '物理', f_chem: '化学与材料', f_eng: '工程与安全', f_astro: '天文', f_earth: '地球与海洋', f_life: '生态与演化', f_med: '医学', f_mind: '心理', f_money: '经济与组织', f_law: '法律与政治', f_word: '语言与文字', f_art: '艺术与设计', f_city: '建筑与城市', f_sound: '声音', f_stage: '影像与戏剧', f_idea: '哲学', f_rite: '习俗与信仰', f_food: '农业与饮食', f_play: '博弈与运动', f_time: '时间与地图', f_war: '军事', f_past: '考古与档案',
+};
+
+export const en = {
+  pictorial: 'Pictorial', tab_issue: 'Today', tab_leaves: 'All entries', issueNo: 'No. {n} of {y}', earlier: 'The day before', later: 'The day after', toToday: 'Back to today', pickDay: 'Choose a day', unknownMaker: 'Unknown maker', frontOf: 'The news of {d}', briefly: 'In brief', alsoIn: 'Also in', refreshed: 'Updated {t}', freshPage: 'A newer page is ready. Show it',
+  shotBy: 'Photo: {by}', shotWiki: 'Photo: {by}, {lic}', shotYear: 'Photo: {by}, {lic}, taken in {y}', shotFile: 'File photo: {cap}. {by}, {lic}', readAtSrc: 'Read it at {src}',
+  noFront: 'Today’s news can’t be read right now. Try again later; the entries below are not affected.', noFrontPast: 'Wikipedia has nothing for this day, or can’t be reached.', frontNote: 'Colour is for today: photographs that the papers send along with their reports, never kept here. File photos and the pictures of the entries are printed in one ink and show their colours when you point at them. Headlines lead to the report.', pastNote: 'Earlier days come from Wikipedia’s Current events (CC BY-SA 4.0).',
+  fallsOpen: 'It falls open at', fallsNote: 'Seven entries a day, from seven different fields.', again: 'Seven more', leafNo: 'Entry {n}', openLeaf: 'A closer look at “{title}”', leafMore: 'Wikipedia goes on', leafMoreEn: 'Wikipedia goes on', readOn: 'Read on at Wikipedia', noExtract: 'Wikipedia can’t be reached right now.', goesOn: 'From here to', prevLeaf: 'Previous entry', nextLeaf: 'Next entry', theLeaf: 'Entry', leafPicture: 'Picture: {cap}. {by}, {lic}', shareLeaf: 'Share this entry',
+  leavesTitle: 'All entries', leavesN: '{n} entries', findLeaf: 'Find one: “fence”, “tape”', noLeaf: 'Nothing found for “{q}”.', leavesNote: 'The entries are written for Bobine and were checked against Wikipedia. The pictures come from Wikimedia Commons; each names its maker and licence.', allFields: 'All',
+  fg_reason: 'Numbers and machines', fg_matter: 'Matter and works', fg_world: 'Sky and Earth', fg_life: 'Living things', fg_mind: 'Minds and ideas', fg_order: 'Money and law', fg_voice: 'Words, sound, film', fg_made: 'Things and rites',
+  f_num: 'Mathematics', f_comp: 'Computing', f_phys: 'Physics', f_chem: 'Chemistry', f_eng: 'Engineering', f_astro: 'Astronomy', f_earth: 'Earth and sea', f_life: 'Ecology', f_med: 'Medicine', f_mind: 'Psychology', f_money: 'Economics', f_law: 'Law and politics', f_word: 'Language', f_art: 'Art and design', f_city: 'Architecture', f_sound: 'Sound', f_stage: 'Film and stage', f_idea: 'Philosophy', f_rite: 'Customs', f_food: 'Farming and food', f_play: 'Games', f_time: 'Time and maps', f_war: 'War', f_past: 'Archives',
+};

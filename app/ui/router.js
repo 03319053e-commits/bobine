@@ -2,6 +2,7 @@
 //   #/            the timeline      #/records?y=1959   one year of it
 //   #/find        discover          #q=bach&t=albums   search
 //   #/labels      #/label/d:1866    #/markets          #/markets/past?i=US,GB
+//   #/news        #/news/past?y=    #/pictorial        #/pictorial/index?i=goodhart
 //   #/artist/Name?r=audius:id       #/album/archive/id
 //   #/queue   #/library/likes       #/playlist/id      #/opened/n
 //   #r=…          a shared playlist (links from version 1 still open)
@@ -45,8 +46,8 @@ function room(wide) {
 }
 
 /** Where a page lies: the archives stand side by side, and so do the two halves of each. */
-const TABS = ['records', 'radio', 'markets', 'news', 'library'];
-function spot(pg) { const { name, args } = pg.route; const half = name === 'labels' ? 1 : !TABS.includes(name) ? -1 : !args?.[0] || name === 'library' ? 0 : args[0] === 'past' ? 1 : -1; return half < 0 ? null : { tab: TABS.indexOf(pg.tab), half, ink: pg.el.querySelector('.mode.on')?.getBoundingClientRect() }; }
+const TABS = ['records', 'radio', 'markets', 'news', 'pictorial', 'library'];
+function spot(pg) { const { name, args } = pg.route; const half = name === 'labels' ? 1 : !TABS.includes(name) ? -1 : !args?.[0] || name === 'library' ? 0 : ['past', 'index'].includes(args[0]) ? 1 : -1; return half < 0 ? null : { tab: TABS.indexOf(pg.tab), half, ink: pg.el.querySelector('.mode.on')?.getBoundingClientRect() }; }
 /** A page beside the last one comes in from its own side. Between two halves the heading stays and
     only its line moves over; anything else fades in, and so does a page that changes the room. */
 function enter(pg, was, host, moved) {

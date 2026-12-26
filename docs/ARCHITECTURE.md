@@ -4,7 +4,7 @@ Bobine is a static page made of ES modules. No build step, and two libraries tha
 
 Two goals shaped everything: **the tape must keep turning smoothly** while hundreds of results pour in, and **anyone should be able to add a source** in one small file.
 
-The site is an archive first. Four pages, [records](#the-timeline-of-records), [radio](#radio), [markets](#markets) and the [news](#the-news), each show a long stretch of time and share one year; search sits behind the magnifier. Three of them have two halves, now and then, and the first has the timeline and its labels.
+The site is an archive first. Four pages, [records](#the-timeline-of-records), [radio](#radio), [markets](#markets) and the [news](#the-news), each show a long stretch of time and share one year; the fifth is a [picture paper](#the-picture-paper), new every day. Search sits behind the magnifier. Three of the four have two halves, now and then, and the first has the timeline and its labels; the paper has today and its index.
 
 ```
                     page                                     worker
@@ -18,7 +18,8 @@ The site is an archive first. Four pages, [records](#the-timeline-of-records), [
 │ ui/dial.js    the world as a tuning scale│   │ core/air.js      radio, past  │
 │ ui/chart.js   candles, lines, panes      │   │ core/markets.js  history      │
 │ ui/brief.js   the news beside a chart    │◀──│ core/quotes.js   live prices  │──▶ 3 exchanges
-│ theme.js      colours                    │   │ core/news.js     news, search │──▶ 4 papers, Wikipedia
+│ ui/pictorial.js  the picture paper       │   │ core/news.js     news, search │──▶ 4 papers, Wikipedia
+│ theme.js      colours                    │   │ core/pictorial.js  the paper  │──▶ 3 papers, Wikipedia, Commons
 └──────────────────────────────────────────┘   └──────────────────────────────┘
       client.js  call('album', {src, id}, {onPart, signal})   →  core/api.js
 ```
@@ -142,6 +143,24 @@ What is needed is not everything that was in the papers, but what helps to read 
 
 **Search** (`nwFind`) goes through the same files from the year at hand outwards and streams what it finds; all of it takes about 150 ms once loaded. A Chinese question is also asked in English, with the words the papers of the time used (`ENGLISH`). Several words have to stand near each other.
 
+## The picture paper
+
+A page of two halves: what happened today, and what has nothing to do with it. One rule holds it together. **Colour is for photographs of the day.** Everything out of the archives, file photographs and the pictures of the entries, is printed in one ink on the colour of the paper, and shows its own colours when somebody points at it (or, without a mouse, has it in the middle of the screen). So nobody can take a picture from the files for one of the event, and photographs from a hundred cameras look like one publication.
+
+**The upper half** (`core/pictorial.js`) is made up by the reader's own browser; there is no job that builds it. `PRESS` lists the feeds, all of them open to web pages. A story's points come from its place in the feed, its age, what it is about (`weigh`, as in the chronicle) and whether it brings a photograph. Wikipedia adds what its editors put on the front page (`box`) and the lines of the chronicle for these days. `makeUp()` then does what an editor would: the same story from two papers becomes one, a subject comes twice at most, no paper fills the page, comment and puzzles stay out, and it opens with a photograph of the day if one of the first stories has one. The papers don't wait for Wikipedia longer than a second and a half; the page goes out and is made up again when the rest is there, unless somebody has begun to read.
+
+A press photograph is shown as the feed delivers it: whole, in colour, with the photographer's name, from the paper's own server, and nothing of it is kept. For a story without one there are two sources. Wikipedia's free picture of the event is taken if `photo()` believes it is a photograph and Commons says who made it. Failing that comes **the morgue**, the drawer of file photographs every newspaper has (`core/morgue.js`): 193 subjects, each a pattern in two languages with a weight, and 335 pictures of places and things, never of people. A picture that shows a certain place names it (`@usa` in `crawler/plates/files`) and goes only with stories from there or from nowhere in particular: the first version put the wall at Tijuana beside a battle on the border of Sudan.
+
+Earlier days come out of the chronicle alone (`mzDay`), back to 2003, when Wikipedia's pages of days begin.
+
+**Rows without a cut.** Pictures side by side share one height, so their widths are their shapes, and a row is a grid whose columns are those numbers. `justify()` weighs every way of dividing the pictures into rows. It is given what the shapes of a row should add up to, as a rhythm: `3 4.5 4.5` makes a pair of large ones and then threes. Only a step in the width of the page changes it.
+
+**The lower half** (`core/draw.js`) falls open at seven entries from seven fields. The day decides, not the server: the pool is shuffled with a seed for its round and dealt out so that no field comes twice on a page and every entry comes once before any comes again. *Seven more* is really random but starts from those not seen for longest. `arrange()` looks at the shapes of the seven pictures and finds each its place: the widest lies across the page, the tallest stands, one that can stand it becomes round.
+
+**The entries** are written by hand in `crawler/plates/*.txt`, one paragraph each, in both languages: what it is, one line on what else it says, a picture, and two other entries to go on to. `crawler/plates.py` asks Commons for the author and the licence of every picture, refuses what is not free, tidies the names, and makes a small grey copy of each (2.7 MB in all) for the index and for the moment before the large one arrives. To add an entry, write a paragraph and run it. The unit tests check that every field, link, subject, licence and copy is there.
+
+Pictures come from `thumb.wikimedia.org`, which serves seven widths and refuses any other (`STEPS` in `core/plates.js`).
+
 ## Colours
 
 All colours are in `css/ink.css`, twice: daylight, blue and white, and the lamp, black and orange. No other file names one. When somebody picks an accent, `core/ink.js` turns the whole set to it in OKLCH: every colour keeps its lightness and moves its hue and strength with the accent, so what could be read before can still be read. A list of pairs (`READ`) says what stands on what and how much contrast it needs; where a hue comes out too weak, it is moved until it isn't. The unit test tries the extremes.
@@ -204,6 +223,8 @@ Same rule: what moves is moved by `transform`, and a canvas is painted when its 
 | Dragging through three centuries, four lines and three panes | 60.0 | 53.5 |
 | Another stretch of time | 58.0 | 40.0 |
 | Leafing through the news year by year | 59.7 | 32.0 |
+| Scrolling through the picture paper while its photographs arrive | 58.0 | 57.9 |
+| Seven other entries, four times in a row | 53.5 | 54.3 |
 
 Two things that helped more than any cleverness in the drawing: sections that are off screen are left out of layout and paint (`content-visibility`, at the end of `css/motion.css`), which was worth ten frames a second on the slow phone, and the long lists of a year are only built when somebody stays with it.
 
@@ -213,7 +234,7 @@ Everything in `css/motion.css` answers something somebody did. A page beside the
 
 ### One name, one meaning
 
-The class names of all pages share one space. The radio's map once shrank to 22 pixels while a hand was on it, because it was given the class `drag` for that moment and so was the handle of a row in the queue. The picture was right again as soon as the hand let go, which is when everybody looked. Two lessons: a state on a component gets a name nothing else uses (`turning`), and the browser test now looks at *every frame* of a movement, not only at the end of it.
+The class names of all pages share one space. The radio's map once shrank to 22 pixels while a hand was on it, because it was given the class `drag` for that moment and so was the handle of a row in the queue. The picture was right again as soon as the hand let go, which is when everybody looked. Two lessons: a state on a component gets a name nothing else uses (`turning`), and the browser test now looks at *every frame* of a movement, not only at the end of it. The picture paper ran into the same thing with `band` and `flip`, so a unit test now compares its class names with every other stylesheet.
 
 ## Offline
 
@@ -233,11 +254,12 @@ All text from outside is inserted as text. `ui/dom.js` drops link addresses that
 
 Audio is never copied. One request per site checks that a browser can play from it and whether it sends CORS headers.
 
-The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. The news has three, described under [The news](#the-news). The workflow `crawl.yml` runs `radio.mjs` every Monday and the timeline's and the markets' scripts on the 6th of each month, when the new Discogs dump is out. What they write has to pass the unit tests before it is committed. Two hosts treat GitHub's machines differently from others: Discogs refuses them, so the counts keep their last state there and have to be renewed on somebody's own computer, and many stations don't answer them in time, so a station from the last list only leaves it when its server clearly says no. A commit made by a workflow doesn't make GitHub Pages publish, so the last step asks for it. The other scripts, the news among them, wait for somebody to press the button or to run them.
+The radio page has three more scripts, described under [Radio](#radio): `radio.mjs`, `airwaves.mjs` and `land.mjs`. The timeline has two, which need each other: `records.mjs` finds the labels that can be heard, `pressings.mjs --also <cache>/heard.json` keeps those however small they are, and `records.mjs` once more learns how big each one is. `markets.py` rebuilds the market history from scratch in under a minute. The news has three, described under [The news](#the-news). The picture paper has one, `plates.py`, to be run after its entries have been changed. The workflow `crawl.yml` runs `radio.mjs` every Monday and the timeline's and the markets' scripts on the 6th of each month, when the new Discogs dump is out. What they write has to pass the unit tests before it is committed. Two hosts treat GitHub's machines differently from others: Discogs refuses them, so the counts keep their last state there and have to be renewed on somebody's own computer, and many stations don't answer them in time, so a station from the last list only leaves it when its server clearly says no. A commit made by a workflow doesn't make GitHub Pages publish, so the last step asks for it. The other scripts, the news among them, wait for somebody to press the button or to run them.
 
 ## Tests
 
 - `tests/core.test.mjs`: parsing, ranking, share links, torrents, licence rules, station names, places, the clock of the past channels, crawler. Plain Node.
 - `tests/archive.test.mjs`: listings of records, the packed counts, whether the published numbers add up, public-domain dates, market statistics, names in both languages.
 - `tests/news.test.mjs`: indicators, wiki text, headlines, search, the readings, every occasion against the numbers, the news files against their index, colours and contrast.
-- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, the news, colours, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.
+- `tests/pictorial.test.mjs`: the daily draw, rows of pictures, feeds, how a page is made up, which file photograph goes with what, class names, and every entry with its links and licences.
+- `tests/e2e.py`: a real browser with every service faked, covering the timeline, labels, live and past markets, the news, the picture paper, colours, search, gapless playback, pages, the dial and the past channels, sharing, local files, reload, phone layout and opening without a connection. It also fails on any page error, policy violation or missing word. It runs in Chromium; the archive pages, dragging and playback have also been tried in WebKit and Firefox by hand.

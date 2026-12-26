@@ -25,6 +25,7 @@
   /* maps, clocks and charts */
   --dial-paper: #fbfcff; --dial-line: #8fa6e4; --dial-night: #e3e9f6; --face-day: #ffffff; --face-day-ink: #0c1633; --face-day-rim: #b9c3d6; --face-night: #14204a; --face-night-ink: #ffffff; --face-night-rim: #14204a;
   --sz0: #0b1750; --sz1: #19349f; --sz2: #2f4ec8; --sz3: #5473e0; --sz4: #7b94ec; --sz5: #9fb1ee; --sz-off: #56627f;
+  --duo: #142c8a; --hinge: #142c8a; --on-hinge: #f7f9ff; --hinge-line: #b4c8ff; --hinge-key: #ffffff; --on-hinge-key: #142c8a;
   --tone0: #1e3fb8; --tone1: #0c1633; --tone2: #4f83ff; --tone3: #8a8f99; --plot-fill: rgba(30, 63, 184, .07); --shade: rgba(86, 98, 127, .09);
 }
 :root[data-lamp=night] {
@@ -47,6 +48,7 @@
 
   --dial-paper: #13110f; --dial-line: #a8682f; --dial-night: #0b0a08; --face-day: #ffe6c8; --face-day-ink: #2a1a0c; --face-day-rim: #ffe6c8; --face-night: #241d17; --face-night-ink: #ffdcb2; --face-night-rim: #7b5a3b;
   --sz0: #fff2e0; --sz1: #ffd3a1; --sz2: #ffae5f; --sz3: #e4852f; --sz4: #b5631f; --sz5: #844820; --sz-off: #a69586;
+  --duo: #f29a4a; --hinge: #0b0a09; --on-hinge: #f8f0e7; --hinge-line: #ffb86e; --hinge-key: #ffe9cf; --on-hinge-key: #1b0f04;
   --tone0: #ff9d3c; --tone1: #efe6db; --tone2: #dc4b2a; --tone3: #8d9ba6; --plot-fill: rgba(255, 157, 60, .1); --shade: rgba(214, 190, 166, .07);
   color-scheme: dark;
 }

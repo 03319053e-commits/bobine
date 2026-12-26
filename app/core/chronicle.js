@@ -54,10 +54,12 @@ export function monthPage(text) {
   const out = []; const parts = text.split(/^==+\s*(.*?)\s*==+\s*$/m); for (let i = 1; i < parts.length; i += 2) { const m = /([A-Z][a-z]+) (\d{1,2})\b/.exec(plain(parts[i])); if (!m || !month(m[1])) continue; let dead = 0; for (const b of bullets(parts[i + 1])) { if (JUNK.test(b.raw)) { dead = b.d; continue; } if (dead && b.d > dead) continue; dead = 0; if (b.head && plain(b.raw).length < 60) continue; const up = b.up.length ? plain(b.up[b.up.length - 1]).replace(/[:–-]\s*$/, '') : ''; const t = plain(b.raw); if (t.length < 25) continue; out.push({ d: Number(m[2]), text: up && up.length < 60 && !JUNK.test(up) ? `${up}: ${t}` : t, src: sources(b.raw) }); } }
   return out;
 }
-/** "Portal:Current events/2008 September 15" → [{ cat, topic, text, src }] */
+/** The articles a line leads to: first what it belongs to, then what it mentions. */
+const linked = (b) => [...new Set([...b.up.slice().reverse(), b.raw].flatMap((s) => [...s.matchAll(/\[\[:?([^\]|#]+)/g)].map((m) => m[1].trim())))].filter((s) => s && !/^(File|Image|Category|Portal|Wikipedia):/i.test(s));
+/** "Portal:Current events/2008 September 15" → [{ cat, topic, text, src, links }] */
 export function dayPage(text) {
   const body = text.replace(/^[\s\S]*?\|\s*content\s*=\s*/, '').replace(/<!-- All news items above this line -->[\s\S]*$/, ''); const out = []; let cat = '';
-  for (const block of body.split(/\n(?=;|'''[^'\n]+'''\s*(?:\n|$)|=+)/)) { const h = /^\s*(?:;\s*(.+)|'''([^'\n]+)'''\s*|=+\s*(.+?)\s*=+)/.exec(block); if (h) cat = plain(h[1] || h[2] || h[3]); for (const b of bullets(block)) { const t = plain(b.raw); if (b.head || t.length < 30) continue; const topic = b.up.map((u) => plain(u).replace(/[:.]$/, '')).filter((u) => u && u.length < 90); out.push({ cat, topic: topic[topic.length - 1] || '', text: t, src: sources(b.raw) }); } }
+  for (const block of body.split(/\n(?=;|'''[^'\n]+'''\s*(?:\n|$)|=+)/)) { const h = /^\s*(?:;\s*(.+)|'''([^'\n]+)'''\s*|=+\s*(.+?)\s*=+)/.exec(block); if (h) cat = plain(h[1] || h[2] || h[3]); for (const b of bullets(block)) { const t = plain(b.raw); if (b.head || t.length < 30) continue; const topic = b.up.map((u) => plain(u).replace(/[:.]$/, '')).filter((u) => u && u.length < 90); out.push({ cat, topic: topic[topic.length - 1] || '', text: t, src: sources(b.raw), links: linked(b) }); } }
   return out;
 }
 /** "1987", or "1987 in the United States": sections by month, bullets that begin with the day. → [{ m, d, text, src }] */

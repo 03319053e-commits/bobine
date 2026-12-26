@@ -1,14 +1,14 @@
 # Bobine
 
-一台蓝白开盘机，和它播放的四座档案：一百四十年的唱片，正在播出和早已播完的广播，三个世纪的市场，以及那些年里登在报纸上的事。唱片和广播点开就能听，市场的线此刻还在往前走。
+一台蓝白开盘机，和它播放的五座档案：一百四十年的唱片，正在播出和早已播完的广播，三个世纪的市场，那些年里登在报纸上的事，还有一份每天重排的画报。唱片和广播点开就能听，市场的线此刻还在往前走。
 
-An open-reel deck and the four archives it plays: records, radio, markets and the news. [English below](#english).
+An open-reel deck and the five archives it plays: records, radio, markets, the news, and a picture paper made up anew every day. [English below](#english).
 
 **在线使用 / Live:** https://03319053e-commits.github.io/bobine/
 
 ![唱片时间线](docs/records.webp)
 
-## 四座档案
+## 五座档案
 
 <a id="records"></a>
 ### 唱片
@@ -60,9 +60,20 @@ An open-reel deck and the four archives it plays: records, radio, markets and th
 - **搜索**：三百年一起搜，图上显示哪些年提得多。中文关键词也会去搜英文报纸，“石油危机”会同时找 oil crisis。
 - **今天**：纽约时报、华尔街日报、MarketWatch 和德国之声的标题，中英文都有，几家都在报的排在前面，点开是原文。右边把当天的汇率、利率、股指和油价放在一起读，每种读法配一条报道。读法是写死的规则，不是预测。
 
+<a id="pictorial"></a>
+### 画报
+
+![画报的下半版](docs/pictorial.webp)
+
+- **上半版是今天的要闻**，用照片讲，由你的浏览器当场排版。消息来自纽约时报、德国之声和纽约时报中文网，加上维基百科编辑选进“新闻动态”的事件；几家都在报的并成一条，点标题到原站去读。彩色的是当天的新闻照片，由纽约时报随报道一起发出，写明摄影记者。
+- **没有配图的消息**用一张资料图：335 张地点和事物的照片，单色印刷，写着“资料图”。拍的是某个地方的，不会配给别处的事。
+- **往前翻**：日期旁的箭头翻到前一天，点日期能选 2003 年以来的任何一天，内容取自维基百科。
+- **下半版是随手翻到的七条**，来自七个不同的领域，每天一换，当天每个人看到的都一样。按“再翻七条”就是随机的，先出你最久没见过的。
+- **词条共 377 条，24 个领域**，从古德哈特定律、幽灵字、切斯特顿的栅栏到金缮和挪威的种子库。每条先说它是什么，再用一句话说它还说明了什么。点开有大图、维基百科的开头，和由此通向的另外几条。“总目”是全部词条的印样，可以按领域看，也可以搜。
+
 ### 同一个年份
 
-四座档案共用一个年份。在市场里拖到 1939 年，点“听这一年”，放的就是那年的声音；在唱片里翻到 1945 年，下面就是那年的广播、股市和报纸。
+前四座档案共用一个年份。在市场里拖到 1939 年，点“听这一年”，放的就是那年的声音；在唱片里翻到 1945 年，下面就是那年的广播、股市和报纸。
 
 ## 搜索和播放
 
@@ -173,6 +184,16 @@ An open-reel deck and the four archives it plays: records, radio, markets and th
 | 纽约时报、华尔街日报、MarketWatch、德国之声、纽约时报中文网的 RSS | 标题和链接 | 今天的要闻，由你的浏览器直接读取，不保存 |
 | [Federal Reserve History](https://www.federalreservehistory.org)、[NBER](https://www.nber.org)、各国央行等 | 链接 | 一百次大波动的出处，每条都列在文末 |
 
+画报：
+
+| 来源 | 授权 | 用在哪里 |
+| --- | --- | --- |
+| 纽约时报、纽约时报中文网、德国之声的 RSS | 版权归报社和摄影记者 | 当天的标题和导语，以及纽约时报随附的新闻照片；由你的浏览器直接从报社读取，原样显示，不保存 |
+| [维基百科](https://www.wikipedia.org)英文版和中文版 | CC BY-SA 4.0 | 当天和过去每一天的事；词条点开后的开头 |
+| [维基共享资源](https://commons.wikimedia.org) | 每张不同：公有领域、CC0、CC BY、CC BY-SA 等，写在图下 | 词条插图、资料图和事件的配图 |
+
+词条是为 Bobine 写的，事实与维基百科核对过。发现写错的，欢迎[提 issue](https://github.com/03319053e-commits/bobine/issues)。
+
 电台的城市和时区来自 [GeoNames](https://www.geonames.org)（CC BY 4.0），中文地名来自 [Wikidata](https://www.wikidata.org)，地图来自 [Natural Earth](https://www.naturalearthdata.com)。
 
 艺人资料来自 [MusicBrainz](https://musicbrainz.org)、[Cover Art Archive](https://coverartarchive.org)、[ListenBrainz](https://listenbrainz.org)、[Wikidata](https://www.wikidata.org) 和 [Wikipedia](https://www.wikipedia.org)（CC BY-SA）。
@@ -254,6 +275,12 @@ python3 crawler/papers.py choose                                     # 剪报：
 
 `data/news/events.json` 是手写的，欢迎补充和指正。
 
+画报的词条写在 `crawler/plates/*.txt`，一段一条，中英文都有；资料图列在 `crawler/plates/files`。改过以后运行：
+
+```sh
+pip install pillow && python3 crawler/plates.py    # 向维基共享资源核对每张图的作者和许可，做一份单色小样
+```
+
 GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新电台，每月 6 日更新唱片时间线里能播放的录音和市场历史，核对无误后提交并发布。Discogs 目前不答复 GitHub 的机器，所以发行数要在自己的电脑上更新。新闻不在自动更新之列：快照之后的月份由页面直接去维基百科取。其他几份可以在那里手动更新。
 
 **想加入或移除你的网站或电台？** 网站请提一个 issue，或者改 [`crawler/seeds.txt`](crawler/seeds.txt)。在 robots.txt 里对 `BobineCrawler` 写 `Disallow: /` 同样有效。电台请直接在 [Radio Browser](https://www.radio-browser.info) 上添加或更正，下次更新就会带过来。
@@ -265,13 +292,14 @@ GitHub Actions 里的 “Refresh the index” 会自己更新：每周一更新�
 <a id="english"></a>
 ## English
 
-Bobine is an open-reel deck in your browser and the four archives it plays. It is a zero-build static site: everything streams straight from the hosts that keep it, and there is no Bobine server.
+Bobine is an open-reel deck in your browser and the five archives it plays. It is a zero-build static site: everything streams straight from the hosts that keep it, and there is no Bobine server.
 
 - **Records.** Eleven tracks of tape, one per medium, from cylinders and 78s through open reel, LP, 7-inch, 8-track, cassette, CD and CD-R to files, and one for recordings no label put out. The width is how many records came out that year, each track at its own level; the shade is how big their labels were. Both are counted from the 17 million dated releases in Discogs, which is what collectors have entered, not what was sold. Blue marks under a track show the years you can hear today: 438,000 open recordings. Turn the needle to a year, solo a medium, narrow it to a country or a style, or let it play on, one record a year. 2,833 labels have pages of their own.
 - **Radio.** Live radio from 226 countries and territories on a world-shaped dial. Drag it and let go: it settles on the nearest town and plays, with static in between. 14,732 stations that really play in a web page, by style, region, language, local time of day and lossless; about a quarter of them say which song is on. Behind it, 14 channels of the past that never stop, among them all of 21 September 1939 on WJSV and 37 hours of NBC from D-Day, run by your own clock; a year scale over 3,870 recordings from 1934 to 2024; and the archives of 21 stations, one of them nearly hour by hour since 2010.
 - **Markets.** Share prices from 1709, British government bonds from 1753, the pound in dollars from 1791, New York from 1815: 187 series. Lay up to four over each other: all are 100 in the same month and share one log scale, and moving the needle never moves the lines. Under them volume (New York by the month from 1875), MACD, drawdown, central bank rates, inflation and CAPE. And 56 currencies, indices, bonds, metals, fuels and shares moving now, as candles with averages, Bollinger bands, volume, MACD and RSI. The live ones are contract prices, close to the official ones but not the same, and nothing here is advice.
 - **News.** Beside every chart stands what was in the papers. A hundred big moves since 1720, each with what happened, why prices moved, by how much, and where to check it. 14,664 clippings from American front pages, 1870 to 1963, which open to be read. A chronicle of 33,000 entries since 1700 in English and Chinese. All of it can be searched, by year or in one go. For today: headlines from The New York Times, The Wall Street Journal, MarketWatch and Deutsche Welle, and what the day's prices say together, by plain rules that are written down in the code.
-- **One year for all four.** Stop the markets at 1939 and press *Hear this year*.
+- **Pictorial.** The upper half is today's news told in photographs, made up on the spot by your own browser: reports from The New York Times and Deutsche Welle, the events Wikipedia's editors put on their front page, and the photographs the Times sends along with its reports, in colour and with the photographer's name. A story without a picture gets one from the files, printed in one ink and marked as such. The arrows lead to any earlier day since 2003. The lower half falls open at seven entries from seven fields, new every day, or at random when you ask for more: 377 of them, from Goodhart's law and ghost characters to kintsugi and the seed vault, each with a picture, what it is, and one line on what else it says.
+- **One year for the first four.** Stop the markets at 1939 and press *Hear this year*.
 - **Blue and white by day, black and orange by lamp**, or any other colour you like: pick one and the whole set follows, with text that stays readable.
 - **Search** is behind the magnifier: tracks, albums, artists, playlists, radio, mixes, film soundtracks and forum recommendations from 17 sources in one ranked answer. Three ranges: *core*, *wide*, and *deep*, which keeps turning pages, follows artists and reads links in comments until you stop it.
 - **82 composers** recognised in several languages, with their best-known works and free recordings going back to the 1900s.
@@ -288,4 +316,4 @@ The look is inspired by classic Swiss portable recorders. Bobine is not affiliat
 
 ## License
 
-Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Release counts: [Discogs](https://data.discogs.com) data dumps, CC0. The news: clippings are chosen from [American Stories](https://huggingface.co/datasets/dell-research-harvard/AmericanStories), CC BY 4.0, and shown by the Library of Congress's own image server; `data/news/en-*.json` and `zh-*.json` are taken from Wikipedia and stay under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Market history: see the [table of sources](#sources); `data/markets/long.json` is adapted from the Jordà–Schularick–Taylor Macrohistory Database and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.
+Code: [MIT](LICENSE). Font: Archivo, [SIL OFL](fonts/OFL.txt). In `vendor/`: [WebTorrent](https://github.com/webtorrent/webtorrent), [MIT](vendor/webtorrent.LICENSE.txt), and [hls.js](https://github.com/video-dev/hls.js), [Apache 2.0](vendor/hls.LICENSE.txt). Release counts: [Discogs](https://data.discogs.com) data dumps, CC0. The news: clippings are chosen from [American Stories](https://huggingface.co/datasets/dell-research-harvard/AmericanStories), CC BY 4.0, and shown by the Library of Congress's own image server; `data/news/en-*.json` and `zh-*.json` are taken from Wikipedia and stay under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The picture paper: the entries in `data/plates/` are written for Bobine, MIT like the code; every picture is from [Wikimedia Commons](https://commons.wikimedia.org) and keeps the licence printed under it; photographs of the day belong to the papers and their photographers, are read from their feeds and never stored here. Market history: see the [table of sources](#sources); `data/markets/long.json` is adapted from the Jordà–Schularick–Taylor Macrohistory Database and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Station data: [Radio Browser](https://www.radio-browser.info), public domain. Towns and time zones: [GeoNames](https://www.geonames.org), CC BY 4.0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. Music and streams belong to their creators and play from the original hosts under their own licences.

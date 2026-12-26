@@ -26,6 +26,8 @@ export const subOf = (id) => { const [g, , , , cc] = THINGS[id]; return g === 'f
 // ---- time --------------------------------------------------------------------------------
 
 export const clockOf = (s) => { const d = new Date(s * 1000); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+/** "3 hours ago" */
+export const ago = (s) => { const m = Math.max(1, Math.round((Date.now() / 1000 - s) / 60)); const [n, u] = m < 60 ? [m, 'minute'] : m < 1440 ? [Math.round(m / 60), 'hour'] : [Math.round(m / 1440), 'day']; const w = new Intl.RelativeTimeFormat(loc(), { numeric: 'auto' }).format(-n, u); return zh() ? w.replace(/(\d)(?=\p{Script=Han})/u, '$1 ') : w; };
 export const dayOf = (s, year) => fmt({ month: 'short', day: 'numeric', ...(year ? { year: 'numeric' } : {}) }).format(new Date(s * 1000));
 /** Months are counted as year × 12 + month − 1. */
 export const monthText = (m) => { const y = Math.floor(m / 12); return zh() ? `${y} 年 ${(m % 12) + 1} 月` : new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m % 12, 1)); };

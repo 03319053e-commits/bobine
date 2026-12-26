@@ -1,7 +1,7 @@
 {
   "name": "Bobine",
   "short_name": "Bobine",
-  "description": "A blue-and-white open-reel deck and three archives to play on it: records, radio and markets.",
+  "description": "A blue-and-white open-reel deck and five archives to play on it: records, radio, markets, the news and a picture paper.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

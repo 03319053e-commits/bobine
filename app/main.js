@@ -25,6 +25,7 @@ import { labelsPage, labelPage } from './ui/labels.js';
 import { marketsPage } from './ui/markets.js';
 import { marketsPastPage } from './ui/longrun.js';
 import { newsPage, newsPastPage } from './ui/news.js';
+import { pictorialPage, leavesPage } from './ui/pictorial.js';
 
 const { engine, bus } = player;
 setLang(detect(settings.lang));
@@ -75,10 +76,10 @@ bus.addEventListener('wantcontent', () => { engine.unlock(); player.playList(sam
 
 // ---- pages -----------------------------------------------------------------------------
 
-for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), news: (r) => (r.args[0] === 'past' ? newsPastPage : newsPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
+for (const [name, make] of Object.entries({ records: recordsPage, labels: labelsPage, label: labelPage, markets: (r) => (r.args[0] === 'past' ? marketsPastPage : marketsPage)(r), news: (r) => (r.args[0] === 'past' ? newsPastPage : newsPage)(r), pictorial: (r) => (r.args[0] === 'index' ? leavesPage : pictorialPage)(r), discover, search: searchPage, artist: artistPage, album: albumPage, opened: albumPage, library: libraryPage, playlist: playlistPage, shared: playlistPage, queue: queuePage, composers: composersPage, radio: (r) => ({ past: pastPage, channel: channelPage, station: keepPage }[r.args[0]] || radioPage)(r) })) router.define(name, make);
 
 let lastSearch = null;
-function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }
+function ink() { const on = $('#tabs [aria-current]'); const i = $('#tab-ink'); if (!on) { i.style.opacity = 0; return; } i.style.opacity = 1; i.style.width = '100px'; i.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; const box = $('#tabs'); if (box.scrollWidth > box.clientWidth + 1 && !on.classList.contains('aside')) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; }
 router.bus.addEventListener('page', ({ detail: pg }) => {
   if (pg.route.name === 'search') lastSearch = location.hash;
   for (const a of $$('#tabs a')) if (a.dataset.tab === pg.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -91,8 +92,9 @@ router.bus.addEventListener('page', ({ detail: pg }) => {
 /** Search waits behind the magnifier. It goes back to the last results, or to the page of ideas. */
 function find() { const at = router.current()?.route.name; if (at !== 'search' && at !== 'discover') router.go(lastSearch || '#/find'); if (narrow()) $('#library').scrollIntoView(); $('#q').focus(); $('#q').select(); }
 $('#find-btn').addEventListener('click', find);
-addEventListener('resize', ink); router.bus.addEventListener('room', () => repaintWave());
+addEventListener('resize', ink); router.bus.addEventListener('room', () => repaintWave()); router.bus.addEventListener('kick', (e) => deck.kick(e.detail));
 document.fonts?.ready.then(ink);
+$('#tabs').addEventListener('scroll', (e) => e.target.classList.toggle('pushed', e.target.scrollLeft > 2), { passive: true });
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', `${Math.round(e.target.offsetHeight)}px`)).observe($('.lib-top'));
 
 // remember which cover was pressed, so it can travel to the next page

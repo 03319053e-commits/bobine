@@ -177,6 +177,8 @@ svg .f { fill: currentColor; stroke: none; }
   .tabs { gap: clamp(10px, 4.2cqw, 20px); } .tabs a { font-size: 16.5px; } .top-row { gap: 6px; }
   .tabs a.aside { align-self: center; padding: 8px 7px; } .aside svg { display: block; } .aside .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lib-tools { margin-right: -10px; }
+  /* and if they still don't fit, they can be pushed along under it */
+  .tabs { overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .tabs::-webkit-scrollbar { display: none; } .tabs.pushed { mask-image: linear-gradient(90deg, transparent, #000 20px); } .tab-ink { bottom: 0; } .tabs a.aside { position: sticky; right: 0; align-self: stretch; display: flex; align-items: center; background: var(--paper); } .tabs a.aside::before { content: ''; position: absolute; right: 100%; top: 0; bottom: 2px; width: 22px; background: linear-gradient(90deg, transparent, var(--paper)); pointer-events: none; }
 }
 @container head (max-width: 330px) { .tabs { gap: 8px !important; } .tabs a { font-size: 14px !important; } .tabs a.aside { padding: 8px 4px !important; } .lib-tools .icon-btn { width: 30px !important; } .top-row { gap: 2px; } }
 @container head (max-width: 372px) { .tabs { gap: 11px; } .tabs a { font-size: 15px; } .tabs a.aside { padding: 8px 5px; } .lib-tools .icon-btn { width: 36px; } }

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-e5LkJPkZ/BCvIe4rpBJU/NsGXDrwXidB1BtQrhIBUMU=' 'wasm-unsafe-eval' https://www.youtube.com https://w.soundcloud.com https://widget.mixcloud.com https://player.vimeo.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob: wss:; worker-src 'self' blob:; frame-src https://www.tradingview-widget.com https://www.youtube-nocookie.com https://www.youtube.com https://w.soundcloud.com https://player-widget.mixcloud.com https://player.vimeo.com https://open.spotify.com https://bandcamp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Bobine — 开盘机与三座档案</title>
-  <meta name="description" content="一台蓝白开盘机，和它播放的四座档案：1888 年以来各种媒介、大小厂牌的唱片时间线，四十万段录音点开就能听；全球一万四千多个电台和 1934 年以来的历史广播；此刻的汇率、债券、股指和 1709 年以来各国市场的走势；1700 年以来的新闻，写明价格为什么动。">
+  <title>Bobine — 开盘机与五座档案</title>
+  <meta name="description" content="一台蓝白开盘机，和它播放的五座档案：1888 年以来各种媒介、大小厂牌的唱片时间线，四十万段录音点开就能听；全球一万四千多个电台和 1934 年以来的历史广播；此刻的汇率、债券、股指和 1709 年以来各国市场的走势；1700 年以来的新闻，写明价格为什么动；还有一份每天重排的画报。">
   <meta name="theme-color" content="#E6EBF4">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -13,7 +13,7 @@
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bobine — an open-reel deck and its archives">
-  <meta property="og:description" content="An open-reel deck and four archives: 140 years of records by medium and size of label, live radio from everywhere with broadcasts since 1934, markets from 1709 to this minute, and the news since 1700 that explains them.">
+  <meta property="og:description" content="An open-reel deck and five archives: 140 years of records by medium and size of label, live radio from everywhere with broadcasts since 1934, markets from 1709 to this minute, the news since 1700 that explains them, and a picture paper made up anew every day.">
   <meta property="og:image" content="https://03319053e-commits.github.io/bobine/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>try{var s=JSON.parse(localStorage.getItem('bobine.settings.v1')||'{}'),n=s.lamp===true||(s.lamp==='auto'||!s.ink)&&matchMedia('(prefers-color-scheme: dark)').matches,d=document.documentElement,k=JSON.parse(localStorage.getItem('bobine.ink.v1')||'{}')[n?'night':'day'];if(n)d.dataset.lamp='night';if(k)d.style.cssText=k}catch(e){}</script>
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/radio.css">
   <link rel="stylesheet" href="css/archive.css">
   <link rel="stylesheet" href="css/news.css">
+  <link rel="stylesheet" href="css/pictorial.css">
   <link rel="stylesheet" href="css/motion.css">
   <script type="module" src="app/main.js"></script>
 </head>
@@ -70,6 +71,7 @@
             <a href="#/radio" data-tab="radio" data-t="radio">广播</a>
             <a href="#/markets" data-tab="markets" data-t="markets">市场</a>
             <a href="#/news" data-tab="news" data-t="news">新闻</a>
+            <a href="#/pictorial" data-tab="pictorial" data-t="pictorial">画报</a>
             <a href="#/library" data-tab="library" class="aside"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.4c.6-2.6 2.6-3.8 5-3.8s4.4 1.2 5 3.8"/></svg><span class="word" data-t="library">我的</span></a>
             <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
           </nav>
