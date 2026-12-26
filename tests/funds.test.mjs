@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { classOf, feeLater, fold, read, summary, dayBefore, closed, splice, valueAt, rolling, deepest, saving, fnList, fnOne, AREAS } from '../app/core/funds.js';
+import { classOf, feeLater, fold, read, summary, dayBefore, closed, splice, startOf, valueAt, rolling, deepest, saving, fnList, fnOne, AREAS } from '../app/core/funds.js';
 import { zh, en } from '../app/i18n-funds.js';
 
 const near = (a, b, d = 1e-9) => assert.ok(Math.abs(a - b) <= d, `${a} ≠ ${b}`); const DAY = 86400; const at = (y, m, d) => Date.UTC(y, m - 1, d, 12) / 1000;
@@ -41,7 +41,7 @@ test('the banking day before', () => {
 });
 
 test('a coarse line and a finer one become one', () => {
-  const a = { x: [0, 100, 200, 300], y: [100, 110, 121, 133.1] }; const b = { x: [150, 160, 300], y: [100, 101, 118] }; const l = splice(a, b); assert.deepEqual(l.x, [0, 100, 150, 160, 300]); near(l.y[2], 110 * Math.sqrt(1.1), 1e-9); near(l.y[4] / l.y[2], 1.18);
+  const a = { x: [0, 100, 200, 300], y: [100, 110, 121, 133.1] }; const b = { x: [150, 160, 300], y: [100, 101, 118] }; const l = splice(a, b); assert.deepEqual(l.x, [0, 100, 150, 160, 300]); near(l.y[4], 133.1, 1e-9); near(l.y[4] / l.y[2], 1.18); assert.deepEqual(l.y.slice(0, 2), [100, 110], 'the whole stretch still ends where it did');
   assert.equal(splice(null, b), b); assert.equal(splice(a, { x: [], y: [] }), a); assert.equal(splice(a, { x: [400], y: [1] }), a, 'nothing to join'); near(valueAt(a, 50), Math.sqrt(100 * 110)); assert.ok(Number.isNaN(valueAt(a, -1)) && Number.isNaN(valueAt(a, 301))); assert.equal(valueAt(a, 0), 100); assert.equal(valueAt(a, 300), 133.1);
 });
 
@@ -49,6 +49,11 @@ const steady = (r, from, to, step = 7) => { const x = []; for (let t = from; t <
 test('twelve months rolling, and the deepest fall', () => {
   const l = steady(0.08, at(2020, 1, 1), at(2024, 1, 1)); const r = rolling(l); assert.ok(Number.isNaN(r[10])); near(r[r.length - 1], 0.08, 1e-9);
   assert.deepEqual(deepest({ x: [1, 2, 3, 4, 5, 6], y: [100, 120, 90, 100, 121, 115] }), { fall: 90 / 120 - 1, from: 2, to: 3, back: 5 }); assert.equal(deepest({ x: [1, 2, 3], y: [100, 80, 90] }).back, null); assert.equal(deepest({ x: [1, 2], y: [1, 2] }), null);
+});
+
+test('all lines count from a day they all have a price for', () => {
+  const d = (...l) => ({ x: l.map((n) => n * DAY), y: l.map(() => 1) }); const a = d(0, 10, 20, 30, 40); assert.equal(startOf([a], 20.5 * DAY), 20 * DAY, 'the last price before a Saturday'); assert.equal(startOf([a], 19.75 * DAY), 20 * DAY, 'a quarter of a day early is the same day'); assert.equal(startOf([a], -5 * DAY), 0); assert.equal(startOf([a], 99 * DAY), 40 * DAY);
+  assert.equal(startOf([a, d(12, 25, 30, 40)], 0), 30 * DAY, 'the first both have'); assert.equal(startOf([a, d(12, 25, 33)], 0), 20 * DAY, 'none in common: the nearest there is'); assert.equal(startOf([a, d(0, 5, 40)], 0), 0);
 });
 
 test('a monthly sum, looking back', () => {

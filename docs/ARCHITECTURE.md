@@ -140,7 +140,7 @@ To add an instrument: one line in `THINGS`, and its name as `q_…` in both lang
 
 **The day in short** (`summary()`). The day is the one most funds were priced on; the others are counted and left out. Every fund counts once. The headline is a rule: three in four is *across the board*, less than a twentieth of a per cent is *hardly moved*. `fnDay()` adds what a dozen prices did between the banking day before and that day, the same readings as on the page of live prices, and headlines published on it. None of it recommends anything, and it should stay that way.
 
-**A line of thirty years with points for one.** The service gives about four hundred points for any stretch, so daily prices only for the last year. `splice()` brings a finer line to the height of the coarse one and joins them; choosing a shorter stretch asks for a finer line once. What is worked out from the coarse part, such as the deepest fall, is marked *about*.
+**A line of thirty years with points for one.** The service gives about four hundred points for any stretch, so daily prices only for the last year. `splice()` joins a finer line to the coarse one, brought to the same height on the last day, where both have a real price; choosing a shorter stretch asks for a finer line once. All lines of a chart count from one day on which every one of them has a price (`startOf()`), so the returns on it are those Nordea states. What is worked out from the coarse part, such as the deepest fall, is marked *about*.
 
 **Looking back at saving** (`saving()`) buys on the first of every month at the price between the two nearest points. The yearly rate is the one that turns all payments into the final value.
 

@@ -126,9 +126,16 @@ const first = (a, v) => { let lo = 0; let hi = a.length; while (lo < hi) { const
 /** The value of a line at any moment between two of its points; NaN outside. */
 export function valueAt({ x, y }, at) { const i = first(x, at); if (i >= x.length) return NaN; if (x[i] === at) return y[i]; if (!i) return NaN; const k = (at - x[i - 1]) / (x[i] - x[i - 1]); return y[i - 1] * (y[i] / y[i - 1]) ** k; }
 /** The service gives about four hundred points, however long the time. A line over thirty years and a finer one
-    over the last few become one: coarse at first, then finer. The finer one is brought to the height of the other. */
+    over the last few become one: coarse at first, then finer. They are brought to one height on the last day,
+    where both have a real price; where the finer one begins, the coarse one would only have a guess. */
 export function splice(a, b) {
-  if (!b?.x.length) return a; if (!a?.x.length || b.x[0] <= a.x[0]) return b.x.length >= (a?.x.length || 0) || !a?.x.length ? b : a; const i = first(a.x, b.x[0]); if (i >= a.x.length) return a; const k = valueAt(a, b.x[0]) / b.y[0]; return { x: [...a.x.slice(0, i), ...b.x], y: [...a.y.slice(0, i), ...b.y.map((v) => v * k)] };
+  if (!b?.x.length) return a; if (!a?.x.length || b.x[0] <= a.x[0]) return b.x.length >= (a?.x.length || 0) || !a?.x.length ? b : a; const i = first(a.x, b.x[0]); if (i >= a.x.length) return a; const end = Math.min(a.x[a.x.length - 1], b.x[b.x.length - 1]); const k = valueAt(a, end) / valueAt(b, end); return { x: [...a.x.slice(0, i), ...b.x], y: [...a.y.slice(0, i), ...b.y.map((v) => v * k)] };
+}
+/** The day from which all lines count: the last price on or before the one asked for, and one that every
+    line really has. Between two coarse points there would only be a guess, up to two per cent off. */
+export function startOf(lines, want) {
+  const main = lines[0].x; const all = (u) => lines.every(({ x }) => x[first(x, u)] === u); const last = main[main.length - 1]; const from = Math.max(main[Math.max(0, first(main, Math.min(want + 0.8 * 86400, last) + 1) - 1)], ...lines.map(({ x }) => x[0]));
+  return all(from) ? from : main.find((u) => u >= from && u < from + 75 * 86400 && all(u)) ?? main[Math.min(main.length - 1, first(main, from))];
 }
 /** The return over the twelve months before each point. */
 export const rolling = (l) => Float64Array.from(l.x, (t, i) => l.y[i] / valueAt(l, t - 365.25 * 86400) - 1);
